@@ -14,11 +14,13 @@
       Field Tester
     </a>
     {%- else %}
+    {#- In-page anchors on the landing page; links back to it from other pages. #}
+    {%- set home = "" if nav == "landing" else "/" %}
     <nav class="header-nav" aria-label="Main">
-      <a href="#what">Program</a>
-      <a href="#new">What's new</a>
+      <a href="{{ home }}#what">Program</a>
+      <a href="{{ home }}#new">What's new</a>
       <a href="/expeditions/">Expeditions</a>
-      <a href="#contact">Contact</a>
+      <a href="{{ home }}#contact">Contact</a>
     </nav>
     <span class="ft-tag">Field Tester</span>
     {%- endif %}
