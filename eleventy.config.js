@@ -1,7 +1,22 @@
+import { mkdir } from "node:fs/promises";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import sharp from "sharp";
+import { absoluteUrl } from "./lib/urls.js";
 
 export default function (eleventyConfig) {
+  eleventyConfig.addFilter("absoluteUrl", absoluteUrl);
+
+  // Social preview image: 1200 × 630 crop of the hero, metadata stripped.
+  eleventyConfig.on("eleventy.before", async ({ directories }) => {
+    const dir = `${directories.output}assets`;
+    await mkdir(dir, { recursive: true });
+    await sharp("src/assets/img/hero.jpg")
+      .resize(1200, 630, { fit: "cover", position: "centre" })
+      .jpeg({ quality: 85, mozjpeg: true })
+      .toFile(`${dir}/og.jpg`);
+  });
+
   // Rewrites every root-relative URL ("/expeditions/") to sit under pathPrefix.
   eleventyConfig.addPlugin(HtmlBasePlugin);
 

@@ -1,0 +1,29 @@
+<header>
+  <a href="/" class="wordmark">Seamount</a>
+  <div class="header-right">
+    {%- if nav == "expeditions" %}
+    <nav class="header-nav" aria-label="Years">
+      {%- if expeditions and expeditions.years %}
+      {%- for entry in expeditions.years %}
+      <a href="#{{ entry.anchor }}">{{ entry.year }}</a>
+      {%- endfor %}
+      {%- endif %}
+    </nav>
+    <a href="/" class="back-link">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Field Tester
+    </a>
+    {%- else %}
+    <nav class="header-nav" aria-label="Main">
+      <a href="#what">Program</a>
+      <a href="#new">What's new</a>
+      <a href="/expeditions/">Expeditions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="ft-tag">Field Tester</span>
+    {%- endif %}
+    {#- Without JavaScript this opens the Google Form; join.js turns it into the pop-up.
+        On pages without the pop-up, joinHref sends people to the landing page with it open. #}
+    <a href="{{ joinHref or site.form.viewform }}" class="ft-tag join-link" data-join{% if not joinHref %} rel="noopener"{% endif %}>Join</a>
+  </div>
+</header>
