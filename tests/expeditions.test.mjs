@@ -117,3 +117,19 @@ test("validates drafts too, so a broken draft can't hide", () => {
   const dir = dirWith({ "x.json": expedition("x", { published: false, blocks: [] }) });
   assert.throws(() => loadExpeditions(dir), /x\.json/);
 });
+
+import { firstImage } from "../lib/expeditions.js";
+
+test("firstImage finds the first photo on the page, skipping text blocks", () => {
+  const list = [
+    { blocks: [{ type: "text", title: "Intro" }, { type: "pair", images: [{ image: "/p1.jpg", alt: "1" }, { image: "/p2.jpg", alt: "2" }] }] },
+    { blocks: [{ type: "full", image: "/later.jpg", alt: "L" }] },
+  ];
+  assert.equal(firstImage(list), "/p1.jpg");
+  assert.equal(firstImage([{ blocks: [{ type: "image-left", image: "/a.jpg", alt: "A" }] }]), "/a.jpg");
+});
+
+test("firstImage is null when there are no photos", () => {
+  assert.equal(firstImage([]), null);
+  assert.equal(firstImage([{ blocks: [{ type: "text", title: "Only words" }] }]), null);
+});

@@ -1,0 +1,54 @@
+---
+layout: base.njk
+permalink: /expeditions/
+title: Seamount — Expeditions
+description: Dispatches from the field. Places we've been, things we've observed, conditions we've run in.
+nav: expeditions
+joinHref: /?join=1
+footerLabel: Seamount Project · Field Archive
+stylesheets:
+  - /assets/css/expeditions.css
+---
+{%- set eagerImage = expeditions.published | firstImage -%}
+<main>
+<!-- Page hero -->
+<div class="page-hero">
+  <div>
+    <p class="page-eyebrow">Seamount · Field Archive</p>
+    <h1 class="page-title">Expeditions.</h1>
+  </div>
+  <p class="page-desc">Dispatches from the field. Places we've been, things we've observed, conditions we've run in.</p>
+</div>
+
+<div class="gallery">
+{%- for expedition in expeditions.published %}
+  <section class="expedition" id="{{ expedition.slug }}" aria-labelledby="{{ expedition.slug }}-title">
+    <div class="expedition-header">
+      <div class="entry-meta">
+        <span class="entry-location">{{ expedition.location }}</span>
+        <span class="entry-date">{{ expedition.start_date | formatDateRange(expedition.end_date) }}</span>
+      </div>
+      <h2 class="expedition-title" id="{{ expedition.slug }}-title">{{ expedition.title }}</h2>
+      {%- set coords = expedition.lat | formatCoords(expedition.lon, expedition.elevation_m) %}
+      {%- if coords %}
+      <div class="entry-coord">{{ coords }}</div>
+      {%- endif %}
+      {%- if expedition.intro %}
+      <p class="entry-caption expedition-intro">{{ expedition.intro }}</p>
+      {%- endif %}
+    </div>
+    {%- for block in expedition.blocks %}
+    {% include "expedition-block.njk" %}
+    {%- endfor %}
+  </section>
+{%- endfor %}
+</div>
+
+<div class="load-more-wrap">
+  {%- if expeditions.latest %}
+  <p class="load-more-note">{{ expeditions.latest.location }} · {{ expeditions.latest.start_date | formatMonthYear }} — more expeditions coming.</p>
+  {%- else %}
+  <p class="load-more-note">First dispatches coming soon.</p>
+  {%- endif %}
+</div>
+</main>
