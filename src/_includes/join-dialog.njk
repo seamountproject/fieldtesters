@@ -1,0 +1,81 @@
+{#- Sign-up pop-up (PRD section 5). Opened by join.js: automatically for ?join=1,
+    or from the header's Join link. Content is the v1 sign-up page. -#}
+<dialog id="join-dialog" class="join-dialog" aria-labelledby="join-title">
+  <div class="jd-panel">
+
+    <div class="jd-left">
+      <img class="jd-left-img" src="/assets/img/signup.jpg" alt="" role="presentation" sizes="480px">
+      <div class="jd-left-top">
+        <p class="big-label">Field Tester Program</p>
+        <div class="big-number" aria-hidden="true">FT</div>
+        <p class="headline" aria-hidden="true">Join the people who go outside and tell us straight.</p>
+        <p class="body-text">
+          A small group of people with early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.
+        </p>
+      </div>
+      <div class="jd-left-bottom">
+        <div class="coord-block">
+          <span class="coord-line">Program · West Europe</span>
+          <span class="coord-line">Invitations per member · 2</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="jd-right">
+      <button type="button" class="join-close" aria-label="Close" data-join-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <div class="jd-form-view" data-join-form-view>
+        <h2 id="join-title" class="jd-title">Join the people who go outside and tell us straight.</h2>
+
+        <form class="join-form" novalidate
+              action="{{ site.form.action }}" method="post"
+              data-entry-name="{{ site.form.entries.name }}"
+              data-entry-email="{{ site.form.entries.email }}">
+          <div class="form-group">
+            <div class="form-field">
+              <label for="join-name">Name</label>
+              <input type="text" id="join-name" name="name" placeholder="Your name" autocomplete="given-name" required aria-describedby="join-name-error">
+              <p class="field-error" id="join-name-error"></p>
+            </div>
+            <div class="form-field">
+              <label for="join-email">Email</label>
+              <input type="email" id="join-email" name="email" placeholder="your@email.com" autocomplete="email" required aria-describedby="join-email-error">
+              <p class="field-error" id="join-email-error"></p>
+            </div>
+          </div>
+
+          <div class="form-consent">
+            <input type="checkbox" id="join-consent" name="consent" required aria-describedby="join-consent-error">
+            <label for="join-consent">I'm happy for Seamount to email me about the Field Tester Program. <a href="/privacy/">Privacy</a></label>
+            <p class="field-error" id="join-consent-error"></p>
+          </div>
+
+          <div class="form-hp" aria-hidden="true">
+            <label for="join-website">Website</label>
+            <input type="text" id="join-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="form-submit" type="submit">Join the list</button>
+          <p class="form-error" role="alert"></p>
+          <p class="form-note">No newsletters. We write when there's something worth saying.</p>
+        </form>
+
+        <div class="program-meta">
+          <div class="meta-item"><span class="meta-key">Early access to new products</span><span class="meta-val">✓</span></div>
+          <div class="meta-item"><span class="meta-key">Behind the scenes updates</span><span class="meta-val">✓</span></div>
+          <div class="meta-item"><span class="meta-key">Prototype testing</span><span class="meta-val">✓</span></div>
+          <div class="meta-item"><span class="meta-key">Invitations to share</span><span class="meta-val">2</span></div>
+        </div>
+      </div>
+
+      <div class="jd-success" data-join-success hidden>
+        <h2 class="jd-success-title" tabindex="-1">You're in.<br><em>Here's how it works.</em></h2>
+        <p class="jd-success-body">Thanks for joining. We'll write when there's something worth saying, and you'll be first to hear about new gear and field tests.</p>
+        <button type="button" class="form-submit" data-join-done>Close</button>
+      </div>
+    </div>
+
+  </div>
+</dialog>
