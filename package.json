@@ -1,0 +1,22 @@
+{
+  "name": "seamount-fieldtesters",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Seamount Field Tester Program site",
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "node --test tests/",
+    "check": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^6.0.4",
+    "ajv": "^8.20.0",
+    "node-html-parser": "^9.0.7"
+  }
+}
