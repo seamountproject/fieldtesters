@@ -1,0 +1,436 @@
+/* Landing page styles, lifted unchanged from seamount-field-tester-welcome.html. */
+
+/* ── HERO — full bleed photo, large type bleeding into image (ref 3, 4) ── */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #0a0806;
+}
+
+.hero-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  opacity: 0.85;
+}
+
+/* Gradient: lighter at top, darker at bottom — ref 4 */
+.hero-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8,6,4,0.0) 0%,
+    rgba(8,6,4,0.0) 40%,
+    rgba(8,6,4,0.72) 85%,
+    rgba(8,6,4,0.92) 100%
+  );
+}
+
+/* Top-left metadata block — ref 1 */
+.hero-topleft {
+  position: absolute;
+  top: 32px; left: 40px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.hero-meta-line {
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.35);
+  font-weight: 400;
+}
+
+/* Top-right coords — ref 1, 2 */
+.hero-topright {
+  position: absolute;
+  top: 32px; right: 40px;
+  text-align: right;
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+/* Large type bleeding bottom — ref 3 */
+.hero-bigtype {
+  position: absolute;
+  bottom: -12px; left: -4px;
+  font-family: 'Funnel Display', sans-serif;
+  font-size: clamp(80px, 14vw, 200px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(240,237,230,0.06);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Main hero content — bottom of screen */
+.hero-content {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 0 40px 44px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero-title {
+  font-family: 'Funnel Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: rgba(240,237,230,0.95);
+  max-width: 560px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: rgba(240,237,230,0.5);
+}
+
+/* Stats: sparse list — ref 2 */
+.hero-aside {
+  display: flex; flex-direction: column; gap: 14px;
+  padding-bottom: 4px;
+  flex-shrink: 0;
+}
+
+.hero-aside-item {
+  display: flex; flex-direction: column; gap: 2px;
+  text-align: right;
+}
+
+.hai-label {
+  font-size: 8px; letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.3);
+}
+
+.hai-val {
+  font-size: 12px; font-weight: 500;
+  color: rgba(240,237,230,0.75);
+  letter-spacing: 0.04em;
+}
+
+.hai-val.hot { color: var(--accent); }
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 44px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 8px; letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.25);
+}
+
+/* ── SECTION: What you get — editorial layout (ref 1, 2) ── */
+.section-what {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.swl {
+  padding: 64px 40px;
+  border-right: 1px solid var(--border);
+}
+
+.section-num {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--faint); display: block; margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 40px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.swr {
+  padding: 64px 40px 64px 48px;
+}
+
+/* Benefits as sparse list — ref 1 editorial style */
+.benefit-list {
+  display: flex; flex-direction: column; gap: 0;
+}
+
+.benefit-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.benefit-row:first-child { border-top: 1px solid var(--border); }
+
+.br-content {}
+
+.br-title {
+  font-size: 14px; font-weight: 400;
+  color: var(--ink); margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.br-body {
+  font-size: 12px; line-height: 1.68;
+  color: var(--mid); max-width: 420px;
+  font-weight: 300;
+}
+
+.br-mark {
+  font-size: 13px; color: var(--faint);
+  flex-shrink: 0; padding-top: 1px;
+}
+
+/* Invite — full width band */
+.invite-band {
+  border-bottom: 1px solid var(--border);
+  padding: 36px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  background: var(--ink);
+}
+
+.invite-text {
+  font-size: 15px; font-weight: 300;
+  color: rgba(240,237,230,0.7);
+  line-height: 1.6; max-width: 520px;
+}
+
+.invite-text strong { color: rgba(240,237,230,0.95); font-weight: 500; }
+
+.invite-slots-wrap {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+
+.inv-slot {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(240,237,230,0.15);
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 4px;
+}
+
+.inv-slot span {
+  font-size: 16px; font-weight: 500;
+  color: rgba(240,237,230,0.6);
+}
+
+.invite-label {
+  font-size: 9px; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.25);
+}
+
+.invite-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 24px;
+  background: transparent;
+  border: 1px solid rgba(240,237,230,0.25);
+  color: rgba(240,237,230,0.75);
+  font-family: 'Funnel Sans', sans-serif;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  padding: 13px 22px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.invite-btn:hover {
+  border-color: rgba(240,237,230,0.6);
+  color: rgba(240,237,230,0.95);
+  background: rgba(240,237,230,0.06);
+}
+
+.invite-btn svg {
+  width: 13px; height: 13px;
+  stroke: currentColor; fill: none; stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.invite-copied {
+  display: none;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240,237,230,0.4);
+  margin-top: 10px;
+}
+
+/* ── SECTION: Contact — minimal (ref 4 bottom) ── */
+.section-contact {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.scl {
+  padding: 64px 40px;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+.scr {
+  padding: 64px 40px 64px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+.contact-big {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 52px; font-weight: 300;
+  line-height: 1.05; letter-spacing: -0.03em;
+  color: var(--ink); margin-bottom: 20px;
+}
+
+.contact-body {
+  font-size: 13px; line-height: 1.76;
+  color: var(--mid); margin-bottom: 28px;
+  max-width: 380px; font-weight: 300;
+}
+
+.contact-link {
+  font-size: 15px; font-weight: 400;
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px; display: inline-block;
+  transition: border-color 0.15s;
+  letter-spacing: -0.01em;
+}
+
+.contact-link:hover { border-color: var(--ink); }
+
+.contact-side-label {
+  font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--faint);
+  margin-bottom: 12px;
+}
+
+.contact-side-val {
+  font-size: 13px; color: var(--mid); font-weight: 300;
+}
+
+/* ── Responsive ── */
+@media (max-width: 720px) {
+  .hero-content { padding: 0 20px 36px; grid-template-columns: 1fr; }
+  .hero-aside { display: none; }
+  .hero-title { font-size: 30px; }
+  .section-what { grid-template-columns: 1fr; }
+  .swl { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 20px; }
+  .swr { padding: 40px 20px; }
+  .invite-band { padding: 28px 20px; flex-direction: column; align-items: flex-start; }
+  .section-contact { grid-template-columns: 1fr; }
+  .scl { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 20px; }
+  .scr { padding: 40px 20px; }
+  .contact-big { font-size: 36px; }
+}
+
+/* ── SECTION: What's new ── */
+.section-new {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.snl {
+  padding: 64px 40px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.snr {
+  padding: 64px 40px 64px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.product-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--border);
+}
+
+.product-block {}
+
+.product-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+
+.product-name {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.product-desc {
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--mid);
+  font-weight: 300;
+  margin-bottom: 20px;
+  max-width: 460px;
+}
+
+.product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.product-link:hover {
+  color: var(--green);
+  border-color: var(--green);
+}
+
+.product-link svg {
+  width: 12px; height: 12px;
+  stroke: currentColor; fill: none; stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* Second link under the product card (was an inline style). */
+.product-link-secondary { margin-top: 12px; }
+
+/* The invite band is dark: invert the focus ring. */
+.invite-band :focus-visible { outline-color: var(--paper); }
+
+/* <picture> wrappers from the image pipeline must not add inline gaps. */
+.snr picture { display: block; }
+
+@media (max-width: 720px) {
+  .section-new { grid-template-columns: 1fr; }
+  .snl { border-right: none; border-bottom: 1px solid var(--border); padding: 40px 20px; }
+  .snr { padding: 40px 20px; }
+}

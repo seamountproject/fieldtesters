@@ -1,0 +1,137 @@
+---
+layout: base.njk
+permalink: /
+title: Seamount — Field Tester Program
+nav: landing
+stylesheets:
+  - /assets/css/landing.css
+---
+<main>
+<!-- Full bleed hero -->
+<div class="hero">
+  <img class="hero-img" src="/assets/img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" loading="eager" fetchpriority="high" sizes="100vw" eleventy:widths="800,1600,1920">
+  <div class="hero-grad"></div>
+
+  <!-- Top-left -->
+  <div class="hero-topleft">
+    <span class="hero-meta-line">Seamount · Field Tester Program</span>
+    <span class="hero-meta-line">West Europe · Active</span>
+  </div>
+
+  <!-- Top-right coordinates -->
+  <div class="hero-topright">
+    <span class="hero-meta-line">46.52°N</span>
+    <span class="hero-meta-line">8.01°E</span>
+    <span class="hero-meta-line">Aare River, Swiss Alps</span>
+  </div>
+
+  <!-- Large background type bleeding off -->
+  <div class="hero-bigtype" aria-hidden="true">FIELD</div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      The lab is out there.<br>
+      <em>Here's how it works.</em>
+    </h1>
+    <div class="hero-aside">
+      <div class="hero-aside-item">
+        <span class="hai-label">Region</span>
+        <span class="hai-val">West Europe</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- What you get -->
+<div class="section-what" id="what">
+  <div class="swl">
+    <span class="section-num">01</span>
+    <h2 class="section-title">What you get</h2>
+  </div>
+  <div class="swr">
+    <div class="benefit-list">
+      <div class="benefit-row">
+        <div class="br-content">
+          <div class="br-title">Early access to new products</div>
+          <div class="br-body">Hear about upcoming pieces before public release. Pre-purchase before they go live.</div>
+        </div>
+        <span class="br-mark" aria-hidden="true">→</span>
+      </div>
+      <div class="benefit-row">
+        <div class="br-content">
+          <div class="br-title">Behind the scenes</div>
+          <div class="br-body">Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output.</div>
+        </div>
+        <span class="br-mark" aria-hidden="true">→</span>
+      </div>
+      <div class="benefit-row">
+        <div class="br-content">
+          <div class="br-title">Prototype testing</div>
+          <div class="br-body">When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work.</div>
+        </div>
+        <span class="br-mark" aria-hidden="true">→</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Invite band -->
+<div class="invite-band">
+  <div>
+    <div class="invite-text">
+      Every field tester gets <strong>2 invitations</strong>. If there's someone in your world who goes outside and would give useful feedback, share the link.
+    </div>
+    <button class="invite-btn" type="button" data-invite>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+      <span class="invite-btn-label">Invite a friend</span>
+    </button>
+    <div class="invite-copied" id="invite-copied" role="status" aria-live="polite"></div>
+  </div>
+  <div class="invite-slots-wrap" aria-hidden="true">
+    <div class="inv-slot"><span>1</span></div>
+    <div class="inv-slot"><span>2</span></div>
+    <span class="invite-label">slots</span>
+  </div>
+</div>
+
+<!-- What's new -->
+<div class="section-new" id="new">
+  <div class="snl">
+    <div>
+      <span class="section-num">02</span>
+      <h2 class="section-title">What's new</h2>
+    </div>
+  </div>
+  <div class="snr">
+    <img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="(max-width: 720px) 100vw, calc(100vw - 368px)">
+    <div class="product-block">
+      <div class="product-label">{{ whatsnew.label }}</div>
+      <div class="product-name">{{ whatsnew.name }}</div>
+      <p class="product-desc">{{ whatsnew.description }}</p>
+      <a href="{{ whatsnew.link_url }}" class="product-link" target="_blank" rel="noopener">
+        {{ whatsnew.link_label }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="/expeditions/" class="product-link product-link-secondary">
+        Field archive
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Contact -->
+<div class="section-contact" id="contact">
+  <div class="scl">
+    <div>
+      <div class="contact-side-label">Contact</div>
+      <div class="contact-side-val">Challenge completions, gear feedback, something you noticed outside — send it directly. We read and reply to everything.</div>
+    </div>
+  </div>
+  <div class="scr">
+    <h2 class="contact-big">Get in touch.</h2>
+    <p class="contact-body">Gear feedback, challenge completions, something you noticed outside that we should know about.</p>
+    <a href="mailto:{{ site.email }}" class="contact-link">{{ site.email }}</a>
+  </div>
+</div>
+</main>
