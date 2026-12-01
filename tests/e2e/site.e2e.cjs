@@ -116,6 +116,34 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     assert(!(await dialogOpen(page)), "dialog is open");
   });
 
+  for (const width of [1440, 375]) {
+    await check(`the Expeditions button replaces the Field Tester tag and opens Expeditions (${width} px)`, async () => {
+      const page = await newPage({ width, height: 812 });
+      await page.goto(base);
+      const tags = await page.$$eval("header .ft-tag", (els) => els.map((e) => e.textContent.trim()));
+      assert(!tags.includes("Field Tester"), `still shows: ${tags.join(", ")}`);
+      assert(await page.isVisible("header .expeditions-link"), "button not visible");
+      const navLinks = await page.$$eval("header .header-nav a", (as) => as.map((a) => a.textContent.trim()));
+      assert(!navLinks.includes("Expeditions"), "Expeditions shown twice (nav and button)");
+      await page.click("header .expeditions-link");
+      await page.waitForURL((u) => u.pathname === `${PREFIX}expeditions/`);
+    });
+  }
+
+  await check("on a phone the pop-up is a card over the home page, closed by tapping outside", async () => {
+    const page = await newPage({ width: 375, height: 812 });
+    await page.goto(`${base}?join=1`);
+    await settle(page);
+    const box = await page.$eval("#join-dialog", (d) => { const r = d.getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, bottom: r.bottom }; });
+    assert(box.left >= 12 && box.right <= 375 - 12, `card fills the width: ${box.left}–${box.right}`);
+    assert(box.top >= 12 && box.bottom <= 812 - 12, `card fills the height: ${box.top}–${box.bottom}`);
+    await page.mouse.click(187, Math.max(4, box.top / 2));
+    await settle(page);
+    assert(!(await dialogOpen(page)), "tap outside did not close");
+    const hero = await page.$eval(".hero-title", (h) => h.getBoundingClientRect().height > 0);
+    assert(hero, "home page not shown");
+  });
+
   for (const how of ["×", "Esc", "backdrop"]) {
     await check(`${how} closes the pop-up and focus returns to Join`, async () => {
       const page = await newPage();
@@ -152,8 +180,9 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     await page.click("header [data-join]");
     await settle(page);
     assert(await dialogOpen(page), "dialog not open");
-    const box = await page.$eval("#join-dialog", (d) => { const r = d.getBoundingClientRect(); return [r.width, r.height]; });
-    assert(box[0] >= 374 && box[1] >= 800, `dialog is not full screen: ${box}`);
+    // Owner change (Dec 2026): a card with the page visible around it, not full screen.
+    const width = await page.$eval("#join-dialog", (d) => d.getBoundingClientRect().width);
+    assert(width >= 330 && width <= 351, `dialog width ${width}`);
   });
 
   await check("Join on Expeditions goes to the landing page with the pop-up open", async () => {

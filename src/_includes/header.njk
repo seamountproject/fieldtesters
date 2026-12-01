@@ -19,10 +19,9 @@
     <nav class="header-nav" aria-label="Main">
       <a href="{{ home }}#what">Program</a>
       <a href="{{ home }}#new">What's new</a>
-      <a href="/expeditions/">Expeditions</a>
       <a href="{{ home }}#contact">Contact</a>
     </nav>
-    <span class="ft-tag">Field Tester</span>
+    <a href="/expeditions/" class="ft-tag expeditions-link">Expeditions</a>
     {%- endif %}
     {#- Without JavaScript this opens the Google Form; join.js turns it into the pop-up.
         On pages without the pop-up, joinHref sends people to the landing page with it open. #}
