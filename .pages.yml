@@ -1,0 +1,173 @@
+# Pages CMS configuration (https://pagescms.org/docs/configuration/).
+# Every save commits to main; the "Deploy site" workflow rebuilds the site.
+# Field names and rules must match content/expeditions.schema.json:
+# tests/pages-cms.test.mjs checks that they do.
+
+media:
+  - name: expeditions
+    label: Expedition photos
+    input: src/media/expeditions
+    output: /media/expeditions
+    # HEIC isn't listed: the image library in the build can't read it.
+    # Export iPhone photos as JPEG ("Most Compatible") before uploading.
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+  - name: site
+    label: Site images
+    input: src/assets/img
+    output: /assets/img
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: expeditions
+    label: Expeditions
+    type: collection
+    path: content/expeditions
+    filename: "{fields.slug}.json"
+    view:
+      fields: [title, start_date, published]
+      primary: title
+      sort: [start_date, title]
+      search: [title, location]
+      default:
+        sort: start_date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: 'Shown as the expedition heading, e.g. "Vallandry, French Alps".'
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: Lowercase letters, numbers and hyphens, e.g. vallandry-2026-09. Used for the link to this expedition and the file name; don't change it after creating the entry.
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: Use lowercase letters, numbers and single hyphens, e.g. vallandry-2026-09
+      - name: location
+        label: Location
+        type: string
+        required: true
+      - name: region
+        label: Region
+        type: string
+        description: Optional, e.g. West Europe.
+      - name: start_date
+        label: Start date
+        type: date
+        required: true
+      - name: end_date
+        label: End date
+        type: date
+        default: ""
+        description: Leave empty for a one-day trip.
+      - name: lat
+        label: Latitude
+        type: number
+        options: { min: -90, max: 90 }
+        description: Decimal degrees, e.g. 45.5. South is negative.
+      - name: lon
+        label: Longitude
+        type: number
+        options: { min: -180, max: 180 }
+        description: Decimal degrees, e.g. 6.7. West is negative.
+      - name: elevation_m
+        label: Elevation (m)
+        type: number
+      - name: intro
+        label: Intro
+        type: text
+        description: Optional short paragraph under the heading.
+      - name: cover
+        label: Cover image
+        type: image
+        options: { media: expeditions }
+        description: Not shown yet; reserved for a future index card and social preview.
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Off = draft. Only published expeditions appear on the site.
+      - name: blocks
+        label: Blocks
+        type: block
+        blockKey: type
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {title}"
+        blocks:
+          - name: full
+            label: Full-width photo
+            fields:
+              - { name: image, label: Photo, type: image, required: true, options: { media: expeditions } }
+              - { name: alt, label: Alt text, type: string, required: true, description: "Describe the photo for people who can't see it." }
+              - { name: height, label: Height, type: select, default: full, options: { values: [full, tall, mid, short] } }
+              - { name: place, label: Place, type: string }
+              - { name: date, label: Date, type: date, default: "" }
+              - { name: title, label: Title, type: string }
+              - { name: caption, label: Caption, type: text }
+              - { name: coords, label: Coordinates line, type: string, description: "e.g. 45.5°N · 6.7°E · 1800m" }
+          - name: image-left
+            label: Photo left, text right
+            fields:
+              - { name: image, label: Photo, type: image, required: true, options: { media: expeditions } }
+              - { name: alt, label: Alt text, type: string, required: true, description: "Describe the photo for people who can't see it." }
+              - { name: height, label: Height, type: select, default: tall, options: { values: [full, tall, mid, short] } }
+              - { name: place, label: Place, type: string }
+              - { name: date, label: Date, type: date, default: "" }
+              - { name: title, label: Title, type: string }
+              - { name: caption, label: Caption, type: text }
+              - { name: coords, label: Coordinates line, type: string, description: "e.g. 45.5°N · 6.7°E · 1800m" }
+          - name: image-right
+            label: Text left, photo right
+            fields:
+              - { name: image, label: Photo, type: image, required: true, options: { media: expeditions } }
+              - { name: alt, label: Alt text, type: string, required: true, description: "Describe the photo for people who can't see it." }
+              - { name: height, label: Height, type: select, default: tall, options: { values: [full, tall, mid, short] } }
+              - { name: place, label: Place, type: string }
+              - { name: date, label: Date, type: date, default: "" }
+              - { name: title, label: Title, type: string }
+              - { name: caption, label: Caption, type: text }
+              - { name: coords, label: Coordinates line, type: string, description: "e.g. 45.5°N · 6.7°E · 1800m" }
+          - name: pair
+            label: Two photos side by side
+            fields:
+              - name: images
+                label: Photos
+                type: object
+                list: { min: 2, max: 2 }
+                fields:
+                  - { name: image, label: Photo, type: image, required: true, options: { media: expeditions } }
+                  - { name: alt, label: Alt text, type: string, required: true, description: "Describe the photo for people who can't see it." }
+              - { name: height, label: Height, type: select, default: mid, options: { values: [full, tall, mid, short] } }
+              - { name: place, label: Place, type: string }
+              - { name: date, label: Date, type: date, default: "" }
+              - { name: title, label: Title, type: string }
+              - { name: caption, label: Caption, type: text }
+              - { name: coords, label: Coordinates line, type: string, description: "e.g. 45.5°N · 6.7°E · 1800m" }
+          - name: text
+            label: Text only
+            fields:
+              - { name: place, label: Place, type: string }
+              - { name: date, label: Date, type: date, default: "" }
+              - { name: title, label: Title, type: string, description: "A text block needs a title or a caption." }
+              - { name: caption, label: Text, type: text }
+              - { name: coords, label: Coordinates line, type: string }
+
+  - name: whatsnew
+    label: What's new (landing page)
+    type: file
+    path: src/_data/whatsnew.json
+    fields:
+      - { name: label, label: Small label, type: string, required: true, description: "e.g. New release · Early access" }
+      - { name: name, label: Product name, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: image, label: Product photo, type: image, required: true, options: { media: site } }
+      - { name: image_alt, label: Photo alt text, type: string, required: true }
+      - { name: link_url, label: Product link, type: string, required: true }
+      - { name: link_label, label: Link text, type: string, required: true, default: View product }
