@@ -8,6 +8,8 @@ joinHref: /?join=1
 footerLabel: Seamount Project · Field Archive
 stylesheets:
   - /assets/css/expeditions.css
+scripts:
+  - /assets/js/lightbox.js
 ---
 {%- set eagerImage = expeditions.published | firstImage -%}
 <main>
@@ -51,4 +53,13 @@ stylesheets:
   <p class="load-more-note">First dispatches coming soon.</p>
   {%- endif %}
 </div>
+
+<dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+  <figure class="lb-figure">
+    <figcaption class="lb-caption"><span class="lb-text"></span><span class="lb-count"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button type="button" class="lb-close" data-lb-close aria-label="Close photo viewer">&times;</button>
+</dialog>
 </main>

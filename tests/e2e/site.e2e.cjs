@@ -339,12 +339,102 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
       for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
     });
     await page.waitForTimeout(800);
-    const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt));
+    // Gallery photos only: the lightbox's own <img> has no src until it opens.
+    const broken = await page.$$eval(".gallery img", (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt));
     assert(broken.length === 0, `not loaded: ${broken.join(", ")}`);
+    assert((await page.$$(".gallery img")).length === 5, "gallery photos not found");
   });
 
-  // Placeholder for the lightbox checks (Task 10).
-  if (typeof module.exports.lightboxChecks === "function") await module.exports.lightboxChecks({ check, assert, newPage, base, settle });
+  console.log("Lightbox");
+
+  const lb = (page) => page.$eval("#lightbox", (d) => ({
+    open: d.open,
+    src: d.querySelector(".lb-img")?.getAttribute("src") || "",
+    alt: d.querySelector(".lb-img")?.alt || "",
+    caption: d.querySelector(".lb-text").textContent,
+    count: d.querySelector(".lb-count").textContent,
+  }));
+  const sectionAlts = (page) => page.$$eval("#vallandry-2026-09 .photo-btn img", (imgs) => imgs.map((i) => i.alt));
+  async function openFirst(page) {
+    await page.goto(`${base}expeditions/`);
+    await page.click("#vallandry-2026-09 .photo-btn >> nth=0");
+    await settle(page);
+  }
+
+  await check("clicking a photo opens the lightbox at the 2400 px file with its caption", async () => {
+    const page = await newPage();
+    await openFirst(page);
+    const alts = await sectionAlts(page);
+    const state = await lb(page);
+    assert(state.open, "lightbox not open");
+    assert(/-2400\.jpeg$/.test(state.src), `src ${state.src}`);
+    assert(state.alt === alts[0] && state.caption === alts[0], `caption ${state.caption}`);
+    assert(state.count === `1 / ${alts.length}`, `count ${state.count}`);
+    const loaded = await page.$eval("#lightbox .lb-img", (i) => new Promise((ok) => (i.complete ? ok(i.naturalWidth) : i.addEventListener("load", () => ok(i.naturalWidth)))));
+    assert(loaded === 2400, `natural width ${loaded}`);
+    assert(page.errors.length === 0, page.errors.join());
+  });
+
+  await check("next and previous stay within the expedition (arrows, keys, ends)", async () => {
+    const page = await newPage();
+    await openFirst(page);
+    const alts = await sectionAlts(page);
+    await page.keyboard.press("ArrowLeft");
+    assert((await lb(page)).caption === alts[0], "moved before the first photo");
+    await page.keyboard.press("ArrowRight");
+    assert((await lb(page)).caption === alts[1], "ArrowRight");
+    await page.click("#lightbox [data-lb-next]");
+    assert((await lb(page)).caption === alts[2], "next button");
+    await page.click("#lightbox [data-lb-prev]");
+    assert((await lb(page)).caption === alts[1], "prev button");
+    await page.keyboard.press("ArrowLeft");
+    for (let i = 0; i < alts.length + 2; i++) await page.keyboard.press("ArrowRight");
+    const last = await lb(page);
+    assert(last.caption === alts[alts.length - 1] && last.count === `${alts.length} / ${alts.length}`, `past the end: ${last.count}`);
+  });
+
+  await check("× and Esc close the lightbox and return focus to the photo", async () => {
+    const page = await newPage();
+    await openFirst(page);
+    await page.click("#lightbox [data-lb-close]");
+    assert(!(await lb(page)).open, "× did not close");
+    await page.focus("#vallandry-2026-09 .photo-btn >> nth=1");
+    await page.keyboard.press("Enter");
+    await settle(page);
+    assert((await lb(page)).open, "Enter did not open");
+    await page.keyboard.press("Escape");
+    await settle(page);
+    assert(!(await lb(page)).open, "Esc did not close");
+    const focused = await page.evaluate(() => {
+      const all = [...document.querySelectorAll("#vallandry-2026-09 .photo-btn")];
+      return all.indexOf(document.activeElement);
+    });
+    assert(focused === 1, `focus on photo ${focused}`);
+  });
+
+  await check("swiping left and right changes photo; a tap outside the photo closes", async () => {
+    const page = await newPage({ width: 375, height: 812 });
+    await openFirst(page);
+    const alts = await sectionAlts(page);
+    const swipe = async (from, to) => {
+      await page.mouse.move(from, 400);
+      await page.mouse.down();
+      await page.mouse.move((from + to) / 2, 402);
+      await page.mouse.move(to, 404);
+      await page.mouse.up();
+      await settle(page);
+    };
+    await swipe(300, 100);
+    assert((await lb(page)).caption === alts[1], "swipe left did not go next");
+    assert((await lb(page)).open, "swipe closed the lightbox");
+    await swipe(100, 300);
+    assert((await lb(page)).caption === alts[0], "swipe right did not go back");
+    await swipe(200, 230);
+    assert((await lb(page)).caption === alts[0], "a 30 px drag changed photo");
+    await page.mouse.click(187, 20);
+    await settle(page);
+    assert(!(await lb(page)).open, "tap outside did not close");
+  });
 
   console.log("Accessibility (axe-core, report only)");
   const axeSource = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
@@ -352,6 +442,7 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     ["landing", base, null],
     ["landing with pop-up", `${base}?join=1`, null],
     ["expeditions", `${base}expeditions/`, null],
+    ["expeditions with lightbox", `${base}expeditions/`, async (page) => { await page.click(".photo-btn >> nth=1"); await settle(page); }],
     ["privacy", `${base}privacy/`, null],
   ]) {
     const page = await newPage();

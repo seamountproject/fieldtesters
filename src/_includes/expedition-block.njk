@@ -2,7 +2,9 @@
     image path that loads eagerly). Layouts and classes are the v1 page's. -#}
 {%- macro photo(image, alt, heightClass, sizes, eager) -%}
 <div class="entry-img-wrap {{ heightClass }}">
-  <img src="{{ image }}" alt="{{ alt }}" sizes="{{ sizes }}"{% if image == eager %} loading="eager" fetchpriority="high"{% endif %}>
+  <button type="button" class="photo-btn" aria-haspopup="dialog">
+    <img src="{{ image }}" alt="{{ alt }}" sizes="{{ sizes }}"{% if image == eager %} loading="eager" fetchpriority="high"{% endif %}>
+  </button>
 </div>
 {%- endmacro -%}
 
