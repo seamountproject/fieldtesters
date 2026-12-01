@@ -1,0 +1,25 @@
+{#- Redirect page (PRD R-4.8). GitHub Pages can't send server redirects, so this
+    page uses three layers: redirect.js (keeps query and hash), a meta refresh
+    for no-JS visitors, and a visible link as the last resort.
+    Front matter: redirectTo (root-relative), mergeQuery (bool).
+    HtmlBasePlugin prefixes href/src/meta-refresh URLs itself; only the data-
+    attribute, which it doesn't touch, goes through the url filter. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ title or "Redirecting…" }}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ redirectTo | absoluteUrl(site.url) }}">
+<meta http-equiv="refresh" content="0; url={{ redirectTo }}">
+<script type="module" src="/assets/js/redirect.js"></script>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f0ede6; color: #181816; padding: 40px 20px; }
+  a { color: #181816; }
+</style>
+</head>
+<body data-redirect-to="{{ redirectTo | url }}" data-merge-query="{{ 'true' if mergeQuery else 'false' }}">
+<p>This page has moved. <a href="{{ redirectTo }}">Continue to the Seamount Field Tester page</a>.</p>
+</body>
+</html>

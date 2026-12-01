@@ -1,0 +1,56 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# The build job runs npm ci (third-party code), so it only reads; the Pages
+# write and OIDC token are granted to the deploy job alone.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # Resized photos are cached so unchanged images aren't re-encoded on every
+      # deploy: eleventy-img skips any rendition already in _site/img (file names
+      # hash the photo's content and quality settings, so a replaced photo gets
+      # new files). The prune step below removes renditions of deleted photos.
+      - uses: actions/cache@v6
+        with:
+          path: _site/img
+          key: img-${{ hashFiles('src/media/**', 'src/assets/img/**', 'eleventy.config.js', 'package-lock.json') }}
+          restore-keys: img-
+      - run: npm ci
+      - run: npm test               # unit tests: data, URLs, checks
+      - run: npm run build          # eleventy -> _site/
+      - run: npm run prune          # drop renditions of photos no page uses
+      - run: npm run check          # links, sizes, alt text, metadata, expedition schema
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

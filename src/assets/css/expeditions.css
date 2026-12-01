@@ -1,0 +1,346 @@
+/* Expeditions page styles, lifted unchanged from seamount-expeditions.html,
+   plus the expedition header and text block added in v2. */
+
+/* ── Hero text band ── */
+.page-hero {
+  padding: 56px 40px 48px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.page-eyebrow {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 16px;
+}
+
+.page-title {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 52px; font-weight: 300;
+  letter-spacing: -0.03em; line-height: 1.0;
+  color: var(--ink);
+}
+
+.page-desc {
+  font-size: 13px; line-height: 1.72;
+  color: var(--mid); max-width: 360px;
+  text-align: right;
+}
+
+/* ── Gallery grid ── */
+.gallery {
+  padding: 0 40px 80px;
+}
+
+/* Entries are generated from content/expeditions/*.json (edit them in Pages CMS). */
+
+/* Full-width entry */
+.entry {
+  border-bottom: 1px solid var(--border);
+  padding: 48px 0;
+}
+
+.entry:first-child { padding-top: 48px; }
+
+/* Layout A: image left, text right */
+.entry-grid-lr {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Layout B: image right, text left */
+.entry-grid-rl {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Layout C: full-width image, text below */
+.entry-grid-full {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Layout D: two images side by side */
+.entry-grid-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+/* Image containers */
+.entry-img-wrap {
+  position: relative;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.entry-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.entry-img-wrap:hover img { transform: scale(1.02); }
+
+/* Fixed height variants */
+.entry-img-wrap.h-tall  { height: 520px; }
+.entry-img-wrap.h-mid   { height: 380px; }
+.entry-img-wrap.h-short { height: 280px; }
+.entry-img-wrap.h-full  { height: 560px; }
+
+/* Placeholder styles (unused since v2; kept for parity) */
+.img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px dashed var(--faint);
+}
+
+.img-placeholder-label {
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--faint);
+}
+
+.img-placeholder-hint {
+  font-size: 11px; color: var(--faint);
+  text-align: center; max-width: 200px;
+  line-height: 1.5;
+}
+
+/* Text content */
+.entry-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+/* For layout B, text comes first in DOM so we use order */
+.entry-grid-rl .entry-content { order: 1; }
+.entry-grid-rl .entry-img-wrap { order: 2; }
+
+.entry-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.entry-location {
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ink);
+}
+
+.entry-date {
+  font-size: 9px; letter-spacing: 0.12em;
+  color: var(--faint);
+}
+
+.entry-title {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 26px; font-weight: 300;
+  letter-spacing: -0.02em; line-height: 1.1;
+  color: var(--ink); margin-bottom: 14px;
+}
+
+.entry-caption {
+  font-size: 13px; line-height: 1.74;
+  color: var(--mid); font-weight: 300;
+  max-width: 280px;
+}
+
+/* Coord tag — decorative detail */
+.entry-coord {
+  margin-top: 20px;
+  font-size: 9px; letter-spacing: 0.14em;
+  color: var(--faint); text-transform: uppercase;
+}
+
+/* For full-width layout: text in a row below */
+.entry-grid-full .entry-content {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: start;
+  padding-top: 0;
+}
+
+.entry-grid-full .entry-content-left {}
+.entry-grid-full .entry-content-right .entry-caption { max-width: 460px; }
+
+/* ── Load more (future use) ── */
+.load-more-wrap {
+  padding: 48px 40px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.load-more-note {
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--faint);
+}
+
+/* ── Responsive ── */
+@media (max-width: 760px) {
+  .page-hero { padding: 40px 20px 36px; grid-template-columns: 1fr; }
+  .page-title { font-size: 36px; }
+  .page-desc { text-align: left; max-width: 100%; }
+  .gallery { padding: 0 20px 60px; }
+  .entry-grid-lr,
+  .entry-grid-rl,
+  .entry-grid-full .entry-content { grid-template-columns: 1fr; }
+  .entry-grid-rl .entry-content { order: 2; }
+  .entry-grid-rl .entry-img-wrap { order: 1; }
+  .entry-grid-pair { grid-template-columns: 1fr; }
+  .entry-img-wrap.h-tall  { height: 320px; }
+  .entry-img-wrap.h-mid   { height: 260px; }
+  .entry-img-wrap.h-full  { height: 340px; }
+  .entry-caption { max-width: 100% !important; }
+  .load-more-wrap { padding: 36px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry-img-wrap img { transition: none; }
+}
+
+/* ── v2 additions ── */
+
+/* Pair block: v1 inline styles as classes */
+.entry-pair > .entry-meta { margin-bottom: 14px; }
+.entry-pair > .entry-title { margin-bottom: 16px; }
+.entry-pair .entry-grid-pair { margin-bottom: 20px; }
+.entry-pair > .entry-coord { margin-top: 12px; }
+
+/* The image pipeline wraps each <img> in <picture>; let it fill the frame. */
+.entry-img-wrap picture { display: block; width: 100%; height: 100%; }
+
+/* Expedition header: opens each expedition section (R-6.3) */
+.expedition + .expedition { border-top: 1px solid var(--ink); }
+
+.expedition-header {
+  padding: 48px 0 0;
+}
+
+.expedition-title {
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 40px; font-weight: 300;
+  letter-spacing: -0.02em; line-height: 1.05;
+  color: var(--ink);
+}
+
+.expedition-header .entry-coord { margin-top: 14px; }
+
+.expedition-intro {
+  margin-top: 20px;
+  max-width: 560px;
+}
+
+/* Text-only block */
+.entry-text .entry-caption { max-width: 560px; }
+.entry-text .entry-coord { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .expedition-header { padding-top: 36px; }
+  .expedition-title { font-size: 30px; }
+}
+
+/* ── Lightbox (T12) ── */
+
+/* Each photo is a button that opens the lightbox. */
+.photo-btn {
+  display: block; width: 100%; height: 100%;
+  padding: 0; border: 0; background: none;
+  font: inherit; color: inherit;
+  cursor: zoom-in;
+}
+/* The frame clips overflow, so draw the focus ring inside it. */
+.photo-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: -6px; }
+.photo-btn:focus-visible img { transform: scale(1.02); }
+
+html:has(.lightbox[open]) { overflow: hidden; }
+
+.lightbox {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #0e0e0c;
+  color: var(--paper);
+  /* Horizontal drags reach the swipe handler; vertical pan and pinch-zoom stay native. */
+  touch-action: pan-y pinch-zoom;
+}
+.lightbox[open] { display: grid; place-items: center; }
+.lightbox::backdrop { background: rgba(14,14,12,0.6); }
+
+.lb-figure {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px; padding: 56px 88px 24px;
+}
+
+.lb-img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - 40px);
+  object-fit: contain;
+  user-select: none; -webkit-user-select: none;
+}
+
+.lb-caption {
+  display: flex; gap: 16px; align-items: baseline;
+  max-width: 720px;
+  font-size: 12px; line-height: 1.5; text-align: center;
+  color: rgba(240,237,230,0.86);
+}
+.lb-count {
+  flex: none;
+  font-size: 10px; letter-spacing: 0.16em;
+  color: rgba(240,237,230,0.7);
+}
+
+.lb-btn, .lb-close {
+  position: absolute;
+  display: grid; place-items: center;
+  border: 0; background: none; color: var(--paper);
+  cursor: pointer;
+  opacity: 0.8; transition: opacity 0.15s;
+}
+.lb-btn:hover, .lb-close:hover { opacity: 1; }
+.lightbox :focus-visible { outline-color: var(--paper); }
+
+.lb-btn { top: 50%; width: 56px; height: 72px; margin-top: -36px; }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+.lb-btn svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.lb-btn[aria-disabled="true"] { opacity: 0.2; cursor: default; }
+.lightbox.lb-single .lb-btn,
+.lightbox.lb-single .lb-count { display: none; }
+
+.lb-close {
+  top: 8px; right: 12px;
+  width: 44px; height: 44px;
+  font-size: 30px; font-weight: 300; line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .lb-figure { padding: 56px 0 16px; }
+  .lb-caption { padding: 0 20px; font-size: 11px; }
+  /* On phones the arrows sit over the photo's edges; swiping is the main way. */
+  .lb-btn { width: 44px; height: 56px; margin-top: -28px; background: rgba(14,14,12,0.35); }
+  .lb-prev { left: 0; }
+  .lb-next { right: 0; }
+}

@@ -1,0 +1,77 @@
+{#- One expedition block (PRD R-6.4). Expects `block` and `eagerImage` (the one
+    image path that loads eagerly). Layouts and classes are the v1 page's. -#}
+{%- macro photo(image, alt, heightClass, sizes, eager) -%}
+<div class="entry-img-wrap {{ heightClass }}">
+  <button type="button" class="photo-btn" aria-haspopup="dialog">
+    <img src="{{ image }}" alt="{{ alt }}" sizes="{{ sizes }}"{% if image == eager %} loading="eager" fetchpriority="high"{% endif %}>
+  </button>
+</div>
+{%- endmacro -%}
+
+{%- macro meta(block) -%}
+{%- if block.place or block.date %}
+<div class="entry-meta">
+  {%- if block.place %}<span class="entry-location">{{ block.place }}</span>{% endif %}
+  {%- if block.date %}<span class="entry-date">{{ block.date | formatDate }}</span>{% endif %}
+</div>
+{%- endif %}
+{%- endmacro -%}
+
+{%- set sideSizes = "(max-width: 760px) 100vw, calc(100vw - 440px)" -%}
+
+{%- if block.type == "full" %}
+<div class="entry">
+  <div class="entry-grid-full">
+    {{ photo(block.image, block.alt, "h-" + (block.height or "full"), "100vw", eagerImage) }}
+    <div class="entry-content">
+      <div class="entry-content-left">
+        {{ meta(block) }}
+        {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
+        {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
+      </div>
+      <div class="entry-content-right">
+        {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{%- elif block.type == "image-left" or block.type == "image-right" %}
+<div class="entry">
+  <div class="{{ 'entry-grid-lr' if block.type == 'image-left' else 'entry-grid-rl' }}">
+    {%- if block.type == "image-left" %}
+    {{ photo(block.image, block.alt, "h-" + (block.height or "tall"), sideSizes, eagerImage) }}
+    {%- endif %}
+    <div class="entry-content">
+      {{ meta(block) }}
+      {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
+      {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
+      {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
+    </div>
+    {%- if block.type == "image-right" %}
+    {{ photo(block.image, block.alt, "h-" + (block.height or "tall"), sideSizes, eagerImage) }}
+    {%- endif %}
+  </div>
+</div>
+
+{%- elif block.type == "pair" %}
+<div class="entry entry-pair">
+  {{ meta(block) }}
+  {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
+  <div class="entry-grid-pair">
+    {%- for item in block.images %}
+    {{ photo(item.image, item.alt, "h-" + (block.height or "mid"), "(max-width: 760px) 100vw, 50vw", eagerImage) }}
+    {%- endfor %}
+  </div>
+  {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
+  {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
+</div>
+
+{%- elif block.type == "text" %}
+<div class="entry entry-text">
+  {{ meta(block) }}
+  {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
+  {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
+  {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
+</div>
+{%- endif %}
