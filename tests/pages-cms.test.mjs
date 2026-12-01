@@ -25,6 +25,13 @@ test("media library stores originals in src/media/expeditions and writes /media/
   assert.ok(existsSync(library.input));
 });
 
+test("the CMS folders stay in Git when the admin deletes every entry or photo", () => {
+  // Git drops empty folders; a .gitkeep keeps them (the CMS ignores it: wrong extension).
+  for (const dir of ["src/media/expeditions", "content/expeditions"]) {
+    assert.ok(existsSync(`${dir}/.gitkeep`), `${dir}/.gitkeep missing`);
+  }
+});
+
 test("expeditions collection points at content/expeditions and names files by the slug field", () => {
   assert.equal(collection.type, "collection");
   assert.equal(collection.path, "content/expeditions");

@@ -133,3 +133,8 @@ test("firstImage is null when there are no photos", () => {
   assert.equal(firstImage([]), null);
   assert.equal(firstImage([{ blocks: [{ type: "text", title: "Only words" }] }]), null);
 });
+
+test("a missing expeditions folder (every entry deleted) gives the empty state, not a crash", () => {
+  const result = loadExpeditions(join(mkdtempSync(join(tmpdir(), "exp-")), "expeditions"));
+  assert.deepEqual(result, { published: [], years: [], latest: null });
+});

@@ -37,7 +37,6 @@ export default function (eleventyConfig) {
     widths: [800, 1600, 2400],
     urlPath: "/img/",
     outputDir: "_site/img/",
-    cacheOptions: { directory: ".cache" },
     sharpJpegOptions: { quality: 85, mozjpeg: true },
     sharpWebpOptions: { quality: 82 },
     sharpAvifOptions: { quality: 60 },

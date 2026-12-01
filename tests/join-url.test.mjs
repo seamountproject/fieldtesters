@@ -32,3 +32,13 @@ test("stripJoinParam leaves a URL without join untouched", () => {
   assert.equal(stripJoinParam("https://x.io/ft/?a=b%20c#x"), "https://x.io/ft/?a=b%20c#x");
   assert.equal(stripJoinParam("https://x.io/ft/"), "https://x.io/ft/");
 });
+
+test("shouldAutoOpen opens for join=open (a deliberate Join click) even after joining", () => {
+  assert.equal(shouldAutoOpen("?join=open", true), true);
+  assert.equal(shouldAutoOpen("?join=open", false), true);
+  assert.equal(shouldAutoOpen("?join=OPEN", true), false);
+});
+
+test("stripJoinParam removes join=open too", () => {
+  assert.equal(stripJoinParam("https://x.io/ft/?join=open#new"), "https://x.io/ft/#new");
+});

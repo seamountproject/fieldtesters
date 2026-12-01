@@ -20,13 +20,15 @@ function partKey(part) {
 
 /**
  * Should the pop-up open on page load?
- * Only when the query carries join=1 exactly and the visitor hasn't joined yet.
+ * join=1 (shared links, /join/): only while the visitor hasn't joined yet.
+ * join=open (the Join button on other pages, R-5.4): always.
  * @param {string} search location.search
  * @param {boolean} joined whether localStorage holds ft_joined
  */
 export function shouldAutoOpen(search, joined) {
-  if (joined) return false;
-  return new URLSearchParams(search).get(JOIN_KEY) === "1";
+  const value = new URLSearchParams(search).get(JOIN_KEY);
+  if (value === "open") return true;
+  return !joined && value === "1";
 }
 
 /**

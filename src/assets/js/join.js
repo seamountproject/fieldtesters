@@ -2,6 +2,8 @@
 import { shouldAutoOpen, stripJoinParam } from "./join-url.js";
 
 const JOINED_KEY = "ft_joined";
+const SEND_TIMEOUT = 15000; // ms
+
 const MESSAGES = {
   failure: "That didn't send. Check your connection and try again.",
   sending: "Sending…",
@@ -135,7 +137,14 @@ if (dialog) {
     submit.textContent = MESSAGES.sending;
     try {
       // The response is opaque under no-cors: a resolved fetch counts as success (R-5.9).
-      await fetch(form.action, { method: "POST", body: data, mode: "no-cors" });
+      // A stalled connection gives up after SEND_TIMEOUT and shows the failure message.
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), SEND_TIMEOUT);
+      try {
+        await fetch(form.action, { method: "POST", body: data, mode: "no-cors", signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
       writeJoined();
       form.reset();
       fields.forEach((input) => input.removeAttribute("aria-invalid"));

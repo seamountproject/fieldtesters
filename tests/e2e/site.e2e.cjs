@@ -66,6 +66,7 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     await page.route(/fonts\.(googleapis|gstatic)\.com/, (route) => route.abort());
     await page.route(`${FORM}**`, (route) => {
       page.formPosts.push(route.request().postData() || "");
+      if (form === "hang") return; // never answers, like a stalled mobile connection
       return form === "offline" ? route.abort("internetdisconnected") : route.fulfill({ status: 200, body: "" });
     });
     return page;
@@ -268,6 +269,30 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     assert((await page.inputValue("#join-name")) === "Test Person", "name lost");
     assert((await page.inputValue("#join-email")) === "test@example.com", "email lost");
     assert(await page.isEnabled(".join-form .form-submit"), "button still disabled");
+  });
+
+  await check("a submit that never answers gives up after 15 s with the error", async () => {
+    const page = await newPage({ form: "hang" });
+    await page.clock.install();
+    await page.goto(`${base}?join=1`);
+    await settle(page);
+    await fill(page);
+    await page.click(".join-form .form-submit");
+    await page.clock.runFor(16000);
+    await page.waitForFunction(() => document.querySelector(".join-form .form-error").textContent.trim() !== "", null, { timeout: 5000 });
+    assert(await page.isEnabled(".join-form .form-submit"), "button still disabled");
+    assert((await page.inputValue("#join-email")) === "test@example.com", "email lost");
+  });
+
+  await check("after joining, Join on Expeditions still opens the pop-up", async () => {
+    const page = await newPage();
+    await page.addInitScript(() => localStorage.setItem("ft_joined", "1"));
+    await page.goto(`${base}expeditions/`);
+    await page.click("header [data-join]");
+    await page.waitForURL((u) => u.pathname === PREFIX);
+    await settle(page);
+    assert(await dialogOpen(page), "dialog not open");
+    assert(new URL(page.url()).search === "", `join left in URL: ${page.url()}`);
   });
 
   await check("Invite a friend copies the /join/ link", async () => {
