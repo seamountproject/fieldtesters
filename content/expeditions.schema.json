@@ -1,0 +1,253 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://seamountproject.github.io/fieldtesters/expeditions.schema.json",
+  "title": "Expedition",
+  "description": "One expedition on the Expeditions page. Files live in content/expeditions/<slug>.json and are edited through Pages CMS (.pages.yml).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "slug",
+    "location",
+    "start_date",
+    "published",
+    "blocks"
+  ],
+  "properties": {
+    "title": {
+      "$ref": "#/definitions/text"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Lowercase letters, numbers and single hyphens. Used as the anchor and the file name."
+    },
+    "location": {
+      "$ref": "#/definitions/text"
+    },
+    "region": {
+      "type": "string"
+    },
+    "start_date": {
+      "$ref": "#/definitions/date"
+    },
+    "end_date": {
+      "$ref": "#/definitions/date"
+    },
+    "lat": {
+      "type": "number",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "lon": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "elevation_m": {
+      "type": "number"
+    },
+    "intro": {
+      "type": "string"
+    },
+    "cover": {
+      "type": "string"
+    },
+    "published": {
+      "type": "boolean"
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/block"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "height": {
+      "enum": [
+        "full",
+        "tall",
+        "mid",
+        "short"
+      ]
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "image",
+        "alt"
+      ],
+      "properties": {
+        "image": {
+          "$ref": "#/definitions/text"
+        },
+        "alt": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "full",
+            "image-left",
+            "image-right",
+            "pair",
+            "text"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "full",
+                  "image-left",
+                  "image-right"
+                ]
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "image",
+              "alt"
+            ],
+            "properties": {
+              "type": true,
+              "image": {
+                "$ref": "#/definitions/text"
+              },
+              "alt": {
+                "$ref": "#/definitions/text"
+              },
+              "height": {
+                "$ref": "#/definitions/height"
+              },
+              "place": {
+                "type": "string"
+              },
+              "date": {
+                "$ref": "#/definitions/date"
+              },
+              "title": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "coords": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "pair"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "required": [
+              "images"
+            ],
+            "properties": {
+              "type": true,
+              "images": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "#/definitions/photo"
+                }
+              },
+              "height": {
+                "$ref": "#/definitions/height"
+              },
+              "place": {
+                "type": "string"
+              },
+              "date": {
+                "$ref": "#/definitions/date"
+              },
+              "title": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "coords": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "additionalProperties": false,
+            "anyOf": [
+              {
+                "required": [
+                  "title"
+                ]
+              },
+              {
+                "required": [
+                  "caption"
+                ]
+              }
+            ],
+            "properties": {
+              "type": true,
+              "place": {
+                "type": "string"
+              },
+              "date": {
+                "$ref": "#/definitions/date"
+              },
+              "title": {
+                "$ref": "#/definitions/text"
+              },
+              "caption": {
+                "$ref": "#/definitions/text"
+              },
+              "coords": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

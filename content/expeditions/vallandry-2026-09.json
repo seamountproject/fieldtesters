@@ -1,0 +1,64 @@
+{
+  "title": "Vallandry, French Alps",
+  "slug": "vallandry-2026-09",
+  "location": "Vallandry, French Alps",
+  "start_date": "2026-09-26",
+  "lat": 45.5,
+  "lon": 6.7,
+  "elevation_m": 1800,
+  "published": true,
+  "blocks": [
+    {
+      "type": "full",
+      "height": "full",
+      "image": "/media/expeditions/dji_20260926170353_0082_d.jpg",
+      "alt": "Vallandry valley view, French Alps",
+      "place": "Vallandry, French Alps",
+      "date": "2026-09-26",
+      "title": "Above the valley",
+      "caption": "Late September in the Tarentaise. The alpine chalets still holding the last of the summer sun, the valley floor already in shadow. At this altitude the temperature drops fast once the light goes — the kind of shift that makes you understand why the animals up here don't wait for it. You either adapt or you descend.",
+      "coords": "45.5°N · 6.7°E · 1800m"
+    },
+    {
+      "type": "image-left",
+      "height": "tall",
+      "image": "/media/expeditions/dji_20260926174114_0126_d.jpg",
+      "alt": "Trail approaching the chapel, Vallandry",
+      "place": "Vallandry · Chapelle de Prariond",
+      "date": "2026-09-26",
+      "title": "The trail to the chapel",
+      "caption": "A single track worn into dry grass, the kind of path made by people going to the same place for a long time. The larch forest on the slope above, the chapel just coming into view on the ridge. Late afternoon, the light already flattening. The mountain behind had been in shadow for an hour.",
+      "coords": "45.51°N · 6.68°E · 1920m"
+    },
+    {
+      "type": "pair",
+      "height": "mid",
+      "images": [
+        {
+          "image": "/media/expeditions/dji_20260926174008_0122_d.jpg",
+          "alt": "Chapelle Notre-Dame de la Vie, Vallandry"
+        },
+        {
+          "image": "/media/expeditions/dji_20260926174932_0140_d.jpg",
+          "alt": "Cross and ridge above Vallandry"
+        }
+      ],
+      "place": "Chapelle Notre-Dame de la Vie",
+      "date": "2026-09-26",
+      "title": "The chapel and the ridge",
+      "caption": "The chapel sits at 1930m on an open shelf of ground, the rock face of the Aiguille Rouge rising behind it. Built in the seventeenth century, surrounded now by dry grass and the smell of larch resin. The cross to the east marks the edge of the flat ground before the slope drops away into the valley. You notice how still it is up here when the wind stops.",
+      "coords": "45.51°N · 6.68°E · 1930m"
+    },
+    {
+      "type": "image-right",
+      "height": "tall",
+      "image": "/media/expeditions/dji_20260926174314_0129_d.jpg",
+      "alt": "Seamount field testers at the chapel, Vallandry",
+      "place": "Vallandry · Chapelle de Prariond",
+      "date": "2026-09-26",
+      "title": "Field Testers at the chapel",
+      "caption": "The group stopped here on the way back down. The sun was still catching the south face of the building, the rest of the mountain already cold. This is the kind of place that doesn't announce itself — you have to go looking for it, and most people don't. The ones who do tend to stay longer than they planned.",
+      "coords": "45.51°N · 6.68°E · 1930m"
+    }
+  ]
+}
