@@ -16,6 +16,9 @@
 
 html { scroll-behavior: smooth; }
 
+/* Anchor targets land below the 52 px sticky header, not under it. */
+[id] { scroll-margin-top: 52px; }
+
 body {
   background: var(--paper);
   color: var(--ink);
