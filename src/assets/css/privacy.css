@@ -1,7 +1,7 @@
-/* Privacy page: the Expeditions hero band and the landing page's two-column idiom. */
+/* Privacy page: a two-column reading page in the glasshouse language. */
 .privacy {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 320px 1fr;
   border-bottom: 1px solid var(--border);
 }
 
@@ -11,21 +11,20 @@
 }
 
 .page-eyebrow {
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--dim); margin-bottom: 16px;
+  font-size: 16px; font-style: italic;
+  color: var(--lichen); margin-bottom: 14px;
 }
 
 .privacy-title {
   font-family: 'Funnel Display', sans-serif;
-  font-size: 40px; font-weight: 300;
-  letter-spacing: -0.02em; line-height: 1.05;
+  font-size: clamp(40px, 5vw, 64px); font-weight: 300;
+  letter-spacing: -0.03em; line-height: 1;
   color: var(--ink);
 }
 
 .privacy-updated {
   margin-top: 16px;
-  font-size: 11px; color: var(--mid);
+  font-size: 13px; font-style: italic; color: var(--mid);
 }
 
 .privacy-body {
@@ -34,20 +33,21 @@
 }
 
 .privacy-body h2 {
-  font-size: 14px; font-weight: 500;
-  letter-spacing: -0.01em;
+  font-family: 'Funnel Display', sans-serif;
+  font-size: 22px; font-weight: 400;
+  letter-spacing: -0.015em;
   color: var(--ink);
-  margin: 32px 0 8px;
+  margin: 40px 0 10px;
 }
 .privacy-body h2:first-child { margin-top: 0; }
 
 .privacy-body p {
-  font-size: 13px; line-height: 1.76;
+  font-size: 15.5px; line-height: 1.7;
   color: var(--mid);
 }
 
-.privacy-body a { color: var(--ink); }
-.privacy-body code { font-size: 12px; }
+.privacy-body a { color: var(--lichen); }
+.privacy-body code { font-size: 13px; color: var(--ink); }
 
 @media (max-width: 720px) {
   .privacy { grid-template-columns: 1fr; }

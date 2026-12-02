@@ -1,5 +1,5 @@
-/* Sign-up pop-up. Panel and form styles are lifted from the v1 sign-up page
-   (index.html); its --ink-mid/--ink-dim/--ink-faint map to --mid/--dim/--faint. */
+/* Sign-up pop-up, in the glasshouse palette (Notion: Design System v1.0).
+   Layout and behaviour are the v1 sign-up page's. */
 
 html.join-open { overflow: hidden; }
 
@@ -12,11 +12,13 @@ html.join-open { overflow: hidden; }
   max-height: calc(100dvh - 48px);
   background: var(--paper);
   color: var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 0 0 1px rgba(231,239,226,.14), 0 60px 120px -40px rgba(0,0,0,.7);
   overflow: auto;
   overscroll-behavior: contain;
 }
 
-.join-dialog::backdrop { background: rgba(10,10,8,0.6); }
+.join-dialog::backdrop { background: rgba(6,10,7,0.7); }
 
 .join-dialog[open] { animation: jd-in 180ms ease-out; }
 .join-dialog[open]::backdrop { animation: jd-fade 180ms ease-out; }
@@ -42,7 +44,7 @@ html.join-open { overflow: hidden; }
   flex-direction: column;
   justify-content: space-between;
   border-right: 1px solid var(--border);
-  background: var(--ink);
+  background: var(--moss-0);
 }
 
 .jd-left picture,
@@ -62,9 +64,9 @@ html.join-open { overflow: hidden; }
   z-index: 1;
   background: linear-gradient(
     160deg,
-    rgba(10,10,8,0.35) 0%,
-    rgba(10,10,8,0.25) 50%,
-    rgba(10,10,8,0.15) 100%
+    rgba(10,15,11,0.55) 0%,
+    rgba(10,15,11,0.35) 50%,
+    rgba(10,15,11,0.55) 100%
   );
   pointer-events: none;
 }
@@ -72,9 +74,8 @@ html.join-open { overflow: hidden; }
 .jd-left-top, .jd-left-bottom { position: relative; z-index: 2; }
 
 .big-label {
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.26em; text-transform: uppercase;
-  color: rgba(255,255,255,0.55);
+  font-size: 16px; font-style: italic;
+  color: var(--lichen);
   margin-bottom: 20px;
 }
 
@@ -82,36 +83,35 @@ html.join-open { overflow: hidden; }
   font-family: 'Funnel Display', sans-serif;
   font-size: 120px; font-weight: 300;
   line-height: 1; letter-spacing: -0.04em;
-  color: rgba(255,255,255,0.12);
+  color: rgba(231,239,226,0.12);
   margin-bottom: 32px;
   user-select: none;
 }
 
 .headline {
-  font-family: 'Funnel Sans', sans-serif;
+  font-family: 'Funnel Display', sans-serif;
   font-size: 36px; font-weight: 300;
   letter-spacing: -0.02em; line-height: 1.1;
-  color: #ffffff;
+  color: var(--ink);
   margin-bottom: 20px;
 }
 
 .body-text {
   font-size: 14px; line-height: 1.74;
-  color: rgba(255,255,255,0.75);
+  color: #c3d0c1;
   max-width: 340px; font-weight: 300;
 }
 
 .jd-left-bottom {
   padding-top: 40px;
-  border-top: 1px solid rgba(255,255,255,0.18);
+  border-top: 1px solid rgba(231,239,226,0.18);
 }
 
 .coord-block { display: flex; flex-direction: column; gap: 4px; }
 
 .coord-line {
-  font-size: 10px; letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.45);
-  text-transform: uppercase;
+  font-size: 13px; font-style: italic;
+  color: #c3d0c1;
 }
 
 /* ── Right: form ── */
@@ -128,12 +128,12 @@ html.join-open { overflow: hidden; }
   top: 6px; right: 6px;
   width: 44px; height: 44px;
   display: flex; align-items: center; justify-content: center;
-  background: transparent; border: none; border-radius: 4px;
+  background: transparent; border: none; border-radius: 999px;
   color: var(--mid);
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
-.join-close:hover { color: var(--ink); background: rgba(24,24,22,0.06); }
+.join-close:hover { color: var(--ink); background: rgba(231,239,226,0.08); }
 .join-close svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
 
 /* The visible title is the photo panel's headline on wide screens. */
@@ -153,9 +153,8 @@ html.join-open { overflow: hidden; }
 
 .form-field label {
   display: block;
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--dim);
+  font-size: 13px; font-style: italic;
+  color: var(--lichen);
   padding: 16px 0 0;
 }
 
@@ -172,12 +171,12 @@ html.join-open { overflow: hidden; }
 }
 .form-field input:focus { outline: none; }
 .form-field:focus-within { border-bottom-color: var(--ink); }
-.form-field input::placeholder { color: var(--faint); }
-.form-field input[aria-invalid="true"] { color: #8a2b12; }
+.form-field input::placeholder { color: var(--faint); opacity: 1; }
+.form-field input[aria-invalid="true"] { color: var(--error); }
 
 .field-error {
-  font-size: 11px; line-height: 1.5;
-  color: #8a2b12;
+  font-size: 12px; line-height: 1.5;
+  color: var(--error);
   min-height: 0;
 }
 .form-field .field-error:not(:empty) { padding-bottom: 10px; margin-top: -8px; }
@@ -192,7 +191,7 @@ html.join-open { overflow: hidden; }
 .form-consent input {
   width: 16px; height: 16px;
   margin-top: 2px;
-  accent-color: var(--ink);
+  accent-color: var(--lichen);
 }
 .form-consent label {
   font-size: 12px; line-height: 1.6;
@@ -212,24 +211,23 @@ html.join-open { overflow: hidden; }
 .form-submit {
   display: block;
   width: 100%;
-  background: var(--ink);
+  background: var(--lichen);
   border: none;
-  color: var(--paper);
+  color: var(--moss-0);
   font-family: 'Funnel Sans', sans-serif;
-  font-size: 11px; font-weight: 500;
-  letter-spacing: 0.22em; text-transform: uppercase;
-  padding: 18px 24px;
+  font-size: 15px; font-weight: 400;
+  padding: 17px 24px;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 999px;
   transition: background 0.2s;
   margin-bottom: 16px;
 }
-.form-submit:hover { background: var(--green); }
+.form-submit:hover { background: var(--ink); }
 .form-submit:disabled { background: var(--dim); cursor: wait; }
 
 .form-error {
-  font-size: 12px; line-height: 1.6;
-  color: #8a2b12;
+  font-size: 13px; line-height: 1.6;
+  color: var(--error);
 }
 .form-error:not(:empty) { margin-bottom: 12px; }
 
@@ -251,18 +249,18 @@ html.join-open { overflow: hidden; }
   align-items: baseline; gap: 16px;
 }
 .meta-key { font-size: 11px; color: var(--mid); font-weight: 300; }
-.meta-val { font-size: 11px; font-weight: 500; color: var(--ink); text-align: right; }
+.meta-val { font-size: 12px; font-weight: 500; color: var(--lichen); text-align: right; }
 
 /* ── Success state ── */
 .jd-success-title {
-  font-family: 'Funnel Sans', sans-serif;
+  font-family: 'Funnel Display', sans-serif;
   font-size: 36px; font-weight: 300;
   letter-spacing: -0.02em; line-height: 1.1;
   color: var(--ink);
   margin-bottom: 20px;
 }
 .jd-success-title:focus { outline: none; }
-.jd-success-title em { font-style: italic; color: var(--dim); }
+.jd-success-title em { font-style: normal; color: var(--lichen); }
 
 .jd-success-body {
   font-size: 14px; line-height: 1.74;
@@ -288,7 +286,7 @@ html.join-open { overflow: hidden; }
     width: auto; height: auto;
     overflow: visible; clip: auto;
     white-space: normal;
-    font-family: 'Funnel Sans', sans-serif;
+    font-family: 'Funnel Display', sans-serif;
     font-size: 28px; font-weight: 300;
     letter-spacing: -0.02em; line-height: 1.1;
     color: var(--ink);
