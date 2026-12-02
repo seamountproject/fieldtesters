@@ -220,7 +220,7 @@ img { display:block; max-width:100%; }
 @media (max-width:760px) { .slices { grid-template-columns:1fr; } .slices svg { height:280px; } }
 
 /* ═══════════ 3 · CORRIDOR — walk-through glasshouse ═══════════ */
-.v3 { --vfont: var(--f-bricolage); background:#0e1611; color:var(--mist); }
+.v3 { --vfont: var(--f-funnel); background:#0e1611; color:var(--mist); }
 .v3 .mh { position:absolute; left:0; right:0; top:0; }
 .v3 .mh .join { background:var(--lichen); color:var(--moss-0); }
 .v3 .mh nav { color:var(--mist-dim); }
@@ -228,55 +228,59 @@ img { display:block; max-width:100%; }
 .v3-intro .bg { position:absolute; inset:0; }
 .v3-intro .bg img { width:100%; height:100%; object-fit:cover; filter:saturate(.7) hue-rotate(-8deg) brightness(.55); }
 .v3-intro .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,22,17,.2), rgba(14,22,17,.35) 50%, #0e1611 96%), radial-gradient(60% 40% at 50% 0%, rgba(231,239,226,.25), transparent 70%); }
-.v3-intro h1 { position:relative; font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(54px,10vw,168px); line-height:.86; letter-spacing:-.04em; margin:0 0 24px; font-variation-settings:"wdth" 78; transition:font-variation-settings 1.2s var(--ease-organic); }
-.v3-intro h1:hover { font-variation-settings:"wdth" 100; }
+.v3-intro h1 { position:relative; font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(54px,10vw,160px); line-height:.9; letter-spacing:-.04em; margin:0 0 24px; }
 .v3-intro h1 span { display:block; font-weight:600; color:var(--lichen); }
 .v3-intro .row { position:relative; display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:end; }
 .v3-intro p { max-width:42ch; color:var(--mist-dim); line-height:1.55; margin:0; font-size:18px; }
 .scrollcue { display:flex; align-items:center; gap:10px; color:var(--mist-dim); }
 .scrollcue i { width:1px; height:46px; background:linear-gradient(var(--mist), transparent); animation:breathe 3s var(--ease-organic) infinite; transform-origin:top; }
 
-/* corridor: calm stack by default, 3D walk where scroll timelines exist */
+/* corridor: rooms you walk through. Flat layers, transform + opacity only. Calm stack where unsupported. */
 .corridor { position:relative; padding:20px var(--gutter) 80px; }
 .corridor .stage { position:relative; }
-.corridor .world { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; }
-.corridor .deco, .corridor .hud { display:none; }
-.pane { position:relative; padding:28px; border-radius:28px 28px 6px 6px; background:linear-gradient(160deg, rgba(231,239,226,.12), rgba(231,239,226,.03)); border:1px solid rgba(231,239,226,.22); color:var(--mist); display:grid; gap:12px; align-content:start; justify-items:start; }
-.pane .n { font:500 12px var(--f-mono); color:var(--lichen); letter-spacing:.08em; }
-.pane h3 { font-family:var(--type-override, var(--vfont)); font-weight:500; font-size:32px; line-height:1; letter-spacing:-.02em; margin:0; }
-.pane p { margin:0; color:var(--mist-dim); line-height:1.5; font-size:15px; }
-.pane img { border-radius:18px; aspect-ratio:16/10; object-fit:cover; width:100%; }
-.pane .chip { color:var(--lichen); }
-.pane .chip.test { color:var(--accent); }
+.corridor .hall, .corridor .hud { display:none; }
+.corridor .rooms { display:grid; gap:clamp(48px,8vw,96px); }
+.room { display:grid; grid-template-columns:minmax(0,min(34vw,400px)) minmax(0,360px); justify-content:center; align-items:center; gap:clamp(24px,4vw,56px); }
+.room .arch { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:999px 999px 22px 22px; box-shadow:0 0 0 1px rgba(231,239,226,.2), 0 50px 100px -40px rgba(143,181,122,.35); background:var(--moss-2); }
+.room .arch img { width:100%; height:100%; object-fit:cover; filter:saturate(.85); }
+.room .arch::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(231,239,226,.14), transparent 35%, rgba(10,15,11,.35)), linear-gradient(100deg, transparent 16%, rgba(255,255,255,.08) 20%, transparent 28%); }
+.room .arch .chip { position:absolute; left:16px; bottom:16px; z-index:1; background:rgba(10,15,11,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:var(--lichen); }
+.room .arch .chip.test { color:var(--accent); }
+.room .walllabel { margin:0; gap:8px; justify-items:start; }
+.room .walllabel .n { color:var(--lichen); margin:0 0 4px; }
+.room .walllabel b { font-size:clamp(28px,3vw,40px); line-height:1.02; font-weight:400; letter-spacing:-.02em; }
+.room .walllabel p { margin:0; font-size:15.5px; line-height:1.55; color:var(--mist-dim); max-width:36ch; }
+.room .walllabel .btn { margin-top:10px; }
+@media (max-width:720px) { .room { grid-template-columns:minmax(0,300px); } }
+
 @supports (animation-timeline: view()) {
-@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
-  .corridor { height:560vh; padding:0; view-timeline-name:--walk; }
-  .corridor .stage { position:sticky; top:0; height:100vh; overflow:hidden; perspective:900px; perspective-origin:50% 42%; }
-  .corridor .world { display:block; position:absolute; inset:0; transform-style:preserve-3d; animation:walk linear both; animation-timeline:--walk; animation-range:contain 0% contain 100%; }
-  @keyframes walk { from { transform:translateZ(0); } to { transform:translateZ(3300px); } }
-  .corridor .deco { display:block; position:absolute; left:50%; top:50%; transform-style:preserve-3d; }
-  .floorplane { position:absolute; width:1400px; height:5200px; left:-700px; top:-2600px; transform:translateY(360px) rotateX(90deg); background:
-      repeating-linear-gradient(180deg, transparent 0 640px, rgba(231,239,226,.10) 640px 642px),
-      linear-gradient(0deg, #0b120d, #2a3a2c); }
-  .ceil { position:absolute; width:1400px; height:5200px; left:-700px; top:-2600px; transform:translateY(-380px) rotateX(90deg); background:
-      radial-gradient(9% 2.2% at 26% 10%, rgba(240,245,235,.5), transparent 75%), radial-gradient(9% 2.2% at 74% 10%, rgba(240,245,235,.5), transparent 75%),
-      radial-gradient(9% 2.2% at 26% 30%, rgba(240,245,235,.6), transparent 75%), radial-gradient(9% 2.2% at 74% 30%, rgba(240,245,235,.6), transparent 75%),
-      radial-gradient(9% 2.2% at 26% 50%, rgba(240,245,235,.7), transparent 75%), radial-gradient(9% 2.2% at 74% 50%, rgba(240,245,235,.7), transparent 75%),
-      radial-gradient(9% 2.2% at 26% 70%, rgba(240,245,235,.8), transparent 75%), radial-gradient(9% 2.2% at 74% 70%, rgba(240,245,235,.8), transparent 75%),
-      radial-gradient(9% 2.2% at 26% 90%, rgba(240,245,235,.9), transparent 75%), radial-gradient(9% 2.2% at 74% 90%, rgba(240,245,235,.9), transparent 75%),
-      #18231b; }
-  .wall { position:absolute; width:5200px; height:760px; top:-380px; left:-2600px; background:url(img/hero.jpg) center/900px auto repeat-x; filter:brightness(.72) saturate(.85) hue-rotate(-10deg); }
-  .wall::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(231,239,226,.18) 0 2px, transparent 2px 520px), linear-gradient(180deg, rgba(14,22,17,.35), transparent 30%, rgba(14,22,17,.55)); }
-  .wall.l { transform:translateX(-700px) rotateY(90deg); }
-  .wall.r { transform:translateX(700px) rotateY(-90deg); }
-  .fog { position:absolute; width:1800px; height:1000px; left:-900px; top:-500px; transform:translateZ(-2600px); background:radial-gradient(closest-side, rgba(200,220,195,.55), rgba(14,22,17,0)); }
-  .pane { position:absolute; left:50%; top:50%; width:420px; margin:-220px 0 0 -210px; background:linear-gradient(160deg, rgba(20,32,23,.94), rgba(14,22,17,.9)); box-shadow:0 0 0 1px rgba(231,239,226,.25), 0 40px 80px -30px rgba(0,0,0,.6); }
-  .pane:nth-of-type(odd)  { transform:translate3d(-300px,0,calc(var(--z) * -1px)) rotateY(22deg); }
-  .pane:nth-of-type(even) { transform:translate3d(300px,0,calc(var(--z) * -1px)) rotateY(-22deg); }
-  .corridor .hud { display:flex; position:absolute; left:var(--gutter); bottom:24px; z-index:5; gap:14px; align-items:center; color:var(--mist-dim); }
+@media (prefers-reduced-motion: no-preference) {
+  .corridor { height:600vh; padding:0; view-timeline-name:--walk; }
+  .corridor .stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+  .corridor .hall { display:block; position:absolute; inset:0; width:100%; height:100%; }
+  .hall .arches { transform-origin:500px 300px; transform-box:view-box; animation:hall linear both; animation-timeline:--walk; animation-range:contain 0% contain 100%; animation-iteration-count:4; will-change:transform; }
+  @keyframes hall { from { transform:scale(1); } to { transform:scale(1.5); } }
+  .corridor .rooms { display:block; position:absolute; inset:0; }
+  .room { position:absolute; inset:0; padding:56px var(--gutter) 64px; opacity:0; transform-origin:50% 50%; will-change:transform, opacity;
+          animation:pass linear both; animation-timeline:--walk; animation-range:contain calc(var(--i) * 25% - 25%) contain calc(var(--i) * 25% + 25%); }
+  .room:first-child { animation-name:leave; animation-range:contain 0% contain 25%; }
+  .room:last-child  { animation-name:arrive; animation-range:contain 75% contain 100%; }
+  @keyframes pass {
+    0%, 20% { opacity:0; transform:scale(.5); }
+    40%, 60% { opacity:1; transform:scale(1); }
+    75%  { opacity:0; transform:scale(1.6); }
+    100% { opacity:0; transform:scale(1.8); }
+  }
+  @keyframes leave  { 0%, 20% { opacity:1; transform:scale(1); } 50% { opacity:0; transform:scale(1.6); } 100% { opacity:0; transform:scale(1.8); } }
+  @keyframes arrive { 0%, 40% { opacity:0; transform:scale(.5); } 80%, 100% { opacity:1; transform:scale(1); } }
+  .corridor .hud { display:flex; position:absolute; left:var(--gutter); bottom:22px; z-index:5; gap:14px; align-items:center; color:var(--mist-dim); }
   .corridor .hud .bar { width:160px; height:2px; background:rgba(231,239,226,.2); border-radius:2px; overflow:hidden; }
   .corridor .hud .bar i { display:block; height:100%; background:var(--lichen); transform-origin:left; animation:prog linear both; animation-timeline:--walk; animation-range:contain 0% contain 100%; }
   @keyframes prog { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width:720px) {
+  .room { align-content:center; gap:20px; }
+  .room .arch { width:min(62vw,300px); }
 }}
 .v3-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:radial-gradient(80% 120% at 50% 0%, rgba(201,211,106,.12), transparent 60%); }
 .v3-end h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 16px; }
@@ -293,7 +297,7 @@ img { display:block; max-width:100%; }
   <nav aria-label="Design directions">
     <a href="#vitrine" data-route="vitrine">1 · Vitrine</a>
     <a href="#fissure" data-route="fissure">2 · Fissure</a>
-    <a href="#corridor" data-route="corridor">3 · Corridor</a>
+    <a href="#corridor" data-route="corridor">3 · Corridor (chosen)</a>
   </nav>
   <span class="sp"></span>
   <label>Display type
@@ -426,13 +430,47 @@ img { display:block; max-width:100%; }
 
   <section class="corridor">
     <div class="stage">
-      <div class="world">
-        <div class="deco" aria-hidden="true"><div class="floorplane"></div><div class="ceil"></div><div class="wall l"></div><div class="wall r"></div><div class="fog"></div></div>
-        <article class="pane" style="--z:200"><span class="n">ROOM 01 · IDEA</span><h3>What you get</h3><p>Early access to new products, the process behind them, and first call on prototypes.</p><span class="chip">Open</span></article>
-        <article class="pane" style="--z:850"><span class="n">ROOM 02 · PROTOTYPE</span><img src="img/runner.jpg" alt="Oreamnos base layer prototype" loading="lazy"><h3>Oreamnos Base Layer</h3><p>Prototype 03. Fabric blend: to decide.</p><span class="chip test">In test</span></article>
-        <article class="pane" style="--z:1500"><span class="n">ROOM 03 · EXPEDITION</span><img src="img/peaks.jpg" alt="Dolomite peaks" loading="lazy"><h3>Vallandry, Sept 2026</h3><p>Testers on the trail, logging conditions, fit and what breaks.</p><span class="chip">Live</span></article>
-        <article class="pane" style="--z:2150"><span class="n">ROOM 04 · FIELD LOG</span><h3>Every find, named carefully</h3><p>Full lineage when we're sure; genus or family when we're not.</p><span class="chip">Logging</span></article>
-        <article class="pane" style="--z:2800"><span class="n">ROOM 05 · YOU</span><h3>Step inside</h3><p>Honest feedback, including the parts that don't work.</p><a class="btn lichen" href="#corridor">Join the field testers</a></article>
+      <svg class="hall" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><radialGradient id="hall-fog" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9dcc2" stop-opacity=".32"/><stop offset="1" stop-color="#0e1611" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="500" cy="300" rx="260" ry="190" fill="url(#hall-fog)"/>
+      <g class="arches" fill="none" stroke="#e7efe2">
+      <line x1="500" y1="300" x2="-200" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
+      <line x1="500" y1="300" x2="180" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
+      <line x1="500" y1="300" x2="820" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
+      <line x1="500" y1="300" x2="1200" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
+      <line x1="500" y1="300" x2="-200" y2="0" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
+      <line x1="500" y1="300" x2="1200" y2="0" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
+      <path d="M180.0,622.4V297.6A320.0,320.0 0 0 1 820.0,297.6V622.4" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M286.7,514.9V298.4A213.3,213.3 0 0 1 713.3,298.4V514.9" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M357.8,443.3V298.9A142.2,142.2 0 0 1 642.2,298.9V443.3" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M405.2,395.5V299.3A94.8,94.8 0 0 1 594.8,299.3V395.5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M436.8,363.7V299.5A63.2,63.2 0 0 1 563.2,299.5V363.7" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M457.9,342.5V299.7A42.1,42.1 0 0 1 542.1,299.7V342.5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M471.9,328.3V299.8A28.1,28.1 0 0 1 528.1,299.8V328.3" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M481.3,318.9V299.9A18.7,18.7 0 0 1 518.7,299.9V318.9" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      <path d="M487.5,312.6V299.9A12.5,12.5 0 0 1 512.5,299.9V312.6" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
+      </g></svg>
+      <div class="rooms">
+        <article class="room" style="--i:0">
+          <div class="arch"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="eager"><span class="chip">Open</span></div>
+          <div class="walllabel"><span class="mono n">Room 01 · Idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div>
+        </article>
+        <article class="room" style="--i:1">
+          <div class="arch"><img src="img/runner.jpg" alt="Oreamnos base layer prototype on a runner" loading="lazy"><span class="chip test">In test</span></div>
+          <div class="walllabel"><span class="mono n">Room 02 · Prototype</span><b>Oreamnos Base Layer</b><p>Prototype 03. Fabric blend: to decide. Worn on real trails before anything is final.</p></div>
+        </article>
+        <article class="room" style="--i:2">
+          <div class="arch"><img src="img/peaks.jpg" alt="Dolomite peaks above the tree line" loading="lazy"><span class="chip">Live</span></div>
+          <div class="walllabel"><span class="mono n">Room 03 · Expedition</span><b>Vallandry, Sept 2026</b><p>Testers on the trail, logging conditions, fit and what breaks.</p></div>
+        </article>
+        <article class="room" style="--i:3">
+          <div class="arch"><img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" loading="lazy"><span class="chip">Logging</span></div>
+          <div class="walllabel"><span class="mono n">Room 04 · Field log</span><b>Every find, named carefully</b><p>Full lineage when we're sure. Genus or family when we're not, and we say so.</p></div>
+        </article>
+        <article class="room" style="--i:4">
+          <div class="arch"><img src="img/valley.jpg" alt="Chalet in a green alpine valley" loading="lazy"></div>
+          <div class="walllabel"><span class="mono n">Room 05 · You</span><b>Step inside</b><p>Honest feedback is welcome, including the parts that don't work.</p><a class="btn lichen" href="#corridor">Join the field testers</a></div>
+        </article>
       </div>
       <div class="hud mono"><span>Glasshouse</span><span class="bar"><i></i></span><span>5 rooms</span></div>
     </div>
@@ -444,10 +482,10 @@ img { display:block; max-width:100%; }
   </section>
 
   <aside class="why"><b>Why</b><ul>
-    <li>The glass corridor, made walkable: scrolling moves you forward through a greenhouse hall with ceiling lights, glass walls of foliage and fog at the far end. Each room is one stage of the program.</li>
-    <li>Pure CSS 3D on a scroll timeline, with no JavaScript per frame. On phones, in browsers without support, or with reduced motion on, it becomes a calm stack of glass panes.</li>
-    <li>Bricolage Grotesque has a width axis. The headline relaxes from narrow to wide on hover, which gives organic movement without decoration.</li>
-    <li>This is the most immersive of the three and the hardest to keep fast. I'd use it once (on home or the expedition page), not everywhere.</li>
+    <li>The glass corridor, made walkable. As you scroll, each room grows toward you and you pass through it into the next. Behind them, a hall of arches loops endlessly toward a misty glow. Each room is one stage of the program.</li>
+    <li>Kept light on purpose: no 3D scene, only flat layers that grow and fade, driven by scroll in CSS with no JavaScript per frame. It works on phones too. In browsers without support, or with reduced motion on, the rooms become a calm vertical list.</li>
+    <li>Room tiles reuse the same pieces as the rest of the UI: an arched glass frame, a status chip, a wall label, and Funnel Display and Funnel Sans type.</li>
+    <li>Use the walk once per page, for the program story. Lists, the field log and forms use the same arches and labels without the walk.</li>
   </ul></aside>
 </main>
 
@@ -458,8 +496,8 @@ img { display:block; max-width:100%; }
   const views = [...document.querySelectorAll('[data-view]')];
   const links = [...document.querySelectorAll('[data-route]')];
   function route() {
-    const id = (location.hash || '#vitrine').slice(1);
-    const name = ['vitrine','fissure','corridor'].includes(id) ? id : 'vitrine';
+    const id = (location.hash || '#corridor').slice(1);
+    const name = ['vitrine','fissure','corridor'].includes(id) ? id : 'corridor';
     views.forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
     links.forEach(a => a.dataset.route === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
     window.scrollTo(0, 0);
