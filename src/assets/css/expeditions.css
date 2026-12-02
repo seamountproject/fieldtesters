@@ -1,5 +1,5 @@
-/* Expeditions page styles, lifted unchanged from seamount-expeditions.html,
-   plus the expedition header and text block added in v2. */
+/* Expeditions page: the v1 layout and v2 additions, in the glasshouse
+   language (Notion: Design System v1.0): soft notes, rounded photo frames. */
 
 /* ── Hero text band ── */
 .page-hero {
@@ -12,21 +12,20 @@
 }
 
 .page-eyebrow {
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.24em; text-transform: uppercase;
-  color: var(--dim); margin-bottom: 16px;
+  font-size: 16px; font-style: italic;
+  color: var(--lichen); margin-bottom: 14px;
 }
 
 .page-title {
   font-family: 'Funnel Display', sans-serif;
-  font-size: 52px; font-weight: 300;
-  letter-spacing: -0.03em; line-height: 1.0;
+  font-size: clamp(44px, 6vw, 84px); font-weight: 300;
+  letter-spacing: -0.035em; line-height: .95;
   color: var(--ink);
 }
 
 .page-desc {
-  font-size: 13px; line-height: 1.72;
-  color: var(--mid); max-width: 360px;
+  font-size: 15px; line-height: 1.65;
+  color: var(--mid); max-width: 380px;
   text-align: right;
 }
 
@@ -72,14 +71,16 @@
 .entry-grid-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2px;
+  gap: 14px;
 }
 
 /* Image containers */
 .entry-img-wrap {
   position: relative;
   overflow: hidden;
-  background: var(--border);
+  background: var(--moss-2);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(231,239,226,.14);
 }
 
 .entry-img-wrap img {
@@ -87,10 +88,10 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 1.4s var(--ease-organic);
 }
 
-.entry-img-wrap:hover img { transform: scale(1.02); }
+.entry-img-wrap:hover img { transform: scale(1.03); }
 
 /* Fixed height variants */
 .entry-img-wrap.h-tall  { height: 520px; }
@@ -109,8 +110,7 @@
 }
 
 .img-placeholder-label {
-  font-size: 9px; letter-spacing: 0.2em;
-  text-transform: uppercase; color: var(--faint);
+  font-size: 13px; font-style: italic; color: var(--faint);
 }
 
 .img-placeholder-hint {
@@ -139,34 +139,33 @@
 }
 
 .entry-location {
-  font-size: 9px; font-weight: 500;
-  letter-spacing: 0.2em; text-transform: uppercase;
-  color: var(--ink);
+  font-size: 15px; font-style: italic;
+  color: var(--lichen);
 }
 
 .entry-date {
-  font-size: 9px; letter-spacing: 0.12em;
+  font-size: 13px;
   color: var(--faint);
 }
 
 .entry-title {
   font-family: 'Funnel Display', sans-serif;
-  font-size: 26px; font-weight: 300;
-  letter-spacing: -0.02em; line-height: 1.1;
+  font-size: 30px; font-weight: 400;
+  letter-spacing: -0.02em; line-height: 1.08;
   color: var(--ink); margin-bottom: 14px;
 }
 
 .entry-caption {
-  font-size: 13px; line-height: 1.74;
+  font-size: 15px; line-height: 1.65;
   color: var(--mid); font-weight: 300;
-  max-width: 280px;
+  max-width: 300px;
 }
 
-/* Coord tag — decorative detail */
+/* Coordinates: a quiet italic note */
 .entry-coord {
   margin-top: 20px;
-  font-size: 9px; letter-spacing: 0.14em;
-  color: var(--faint); text-transform: uppercase;
+  font-size: 13px; font-style: italic;
+  color: var(--faint);
 }
 
 /* For full-width layout: text in a row below */
@@ -189,14 +188,13 @@
 }
 
 .load-more-note {
-  font-size: 11px; letter-spacing: 0.14em;
-  text-transform: uppercase; color: var(--faint);
+  font-size: 15px; font-style: italic;
+  color: var(--faint);
 }
 
 /* ── Responsive ── */
 @media (max-width: 760px) {
   .page-hero { padding: 40px 20px 36px; grid-template-columns: 1fr; }
-  .page-title { font-size: 36px; }
   .page-desc { text-align: left; max-width: 100%; }
   .gallery { padding: 0 20px 60px; }
   .entry-grid-lr,
@@ -228,7 +226,7 @@
 .entry-img-wrap picture { display: block; width: 100%; height: 100%; }
 
 /* Expedition header: opens each expedition section (R-6.3) */
-.expedition + .expedition { border-top: 1px solid var(--ink); }
+.expedition + .expedition { border-top: 1px solid rgba(231,239,226,.25); }
 
 .expedition-header {
   padding: 48px 0 0;
@@ -236,8 +234,8 @@
 
 .expedition-title {
   font-family: 'Funnel Display', sans-serif;
-  font-size: 40px; font-weight: 300;
-  letter-spacing: -0.02em; line-height: 1.05;
+  font-size: clamp(34px, 4vw, 56px); font-weight: 300;
+  letter-spacing: -0.03em; line-height: 1;
   color: var(--ink);
 }
 
@@ -254,7 +252,6 @@
 
 @media (max-width: 760px) {
   .expedition-header { padding-top: 36px; }
-  .expedition-title { font-size: 30px; }
 }
 
 /* ── Lightbox (T12) ── */
@@ -267,7 +264,7 @@
   cursor: zoom-in;
 }
 /* The frame clips overflow, so draw the focus ring inside it. */
-.photo-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: -6px; }
+.photo-btn:focus-visible { outline: 2px solid var(--lichen); outline-offset: -6px; }
 .photo-btn:focus-visible img { transform: scale(1.02); }
 
 html:has(.lightbox[open]) { overflow: hidden; }
@@ -277,13 +274,13 @@ html:has(.lightbox[open]) { overflow: hidden; }
   width: 100vw; height: 100vh; height: 100dvh;
   max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0;
-  background: #0e0e0c;
-  color: var(--paper);
+  background: var(--moss-0);
+  color: var(--ink);
   /* Horizontal drags reach the swipe handler; vertical pan and pinch-zoom stay native. */
   touch-action: pan-y pinch-zoom;
 }
 .lightbox[open] { display: grid; place-items: center; }
-.lightbox::backdrop { background: rgba(14,14,12,0.6); }
+.lightbox::backdrop { background: rgba(6,10,7,0.7); }
 
 .lb-figure {
   width: 100%; height: 100%;
@@ -294,6 +291,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 .lb-img {
   display: block;
+  border-radius: 14px;
   max-width: 100%;
   max-height: calc(100% - 40px);
   object-fit: contain;
@@ -315,12 +313,12 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .lb-btn, .lb-close {
   position: absolute;
   display: grid; place-items: center;
-  border: 0; background: none; color: var(--paper);
+  border: 0; background: none; color: var(--ink);
   cursor: pointer;
   opacity: 0.8; transition: opacity 0.15s;
 }
 .lb-btn:hover, .lb-close:hover { opacity: 1; }
-.lightbox :focus-visible { outline-color: var(--paper); }
+.lightbox :focus-visible { outline-color: var(--lichen); }
 
 .lb-btn { top: 50%; width: 56px; height: 72px; margin-top: -36px; }
 .lb-prev { left: 16px; }
@@ -340,7 +338,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .lb-figure { padding: 56px 0 16px; }
   .lb-caption { padding: 0 20px; font-size: 11px; }
   /* On phones the arrows sit over the photo's edges; swiping is the main way. */
-  .lb-btn { width: 44px; height: 56px; margin-top: -28px; background: rgba(14,14,12,0.35); }
+  .lb-btn { width: 44px; height: 56px; margin-top: -28px; background: rgba(10,15,11,0.45); border-radius: 999px; }
   .lb-prev { left: 0; }
   .lb-next { right: 0; }
 }
