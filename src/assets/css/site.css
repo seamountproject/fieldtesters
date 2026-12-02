@@ -85,6 +85,13 @@ header {
 }
 .join-link:hover { background: var(--ink); color: var(--paper); }
 
+/* Expeditions: the grey .ft-tag pill (where "Field Tester" sat in v1), as a link. */
+.expeditions-link {
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+.expeditions-link:hover { color: var(--ink); border-color: var(--ink); }
+
 .back-link {
   font-size: 10px; letter-spacing: 0.16em;
   text-transform: uppercase; color: var(--dim);

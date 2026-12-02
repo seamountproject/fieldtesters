@@ -271,17 +271,18 @@ html.join-open { overflow: hidden; }
   margin-bottom: 32px;
 }
 
-/* ── Small screens: form only, full screen, headline above it ── */
+/* ── Small screens: a card over the home page (form only, headline above it).
+   The page stays visible around it, so it reads as a pop-up you can close. ── */
 @media (max-width: 720px) {
   .join-dialog {
-    width: 100vw;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
+    width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
   }
-  .jd-panel { display: block; min-height: 100%; }
+  .jd-panel { display: block; min-height: 0; }
   .jd-left { display: none; }
-  .jd-right { padding: 64px 20px 40px; justify-content: flex-start; }
+  .jd-right { padding: 56px 20px 28px; justify-content: flex-start; }
+  .jd-right .program-meta { display: none; }
   .jd-title {
     position: static !important;
     width: auto; height: auto;
