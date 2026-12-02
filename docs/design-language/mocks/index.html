@@ -5,7 +5,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..700,0..100,0..1;1,9..144,200..700,0..100,0..1&family=Funnel+Display:wght@300;400;600&family=Funnel+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Glasshouse gallery: three takes on one concept (greenhouse laboratory × futuristic art gallery).
-   1 Vitrine (night glasshouse) · 2 Fissure (white gallery) · 3 Corridor (walk-through glasshouse). */
+   1 Vitrine (night glasshouse) · 2 Fissure (white gallery) · 3 Corridor (walk-through glasshouse)
+   · 4 The approach (brutalist lab in the mountains). */
 :root {
   --paper:#f0ede6; --wall:#f4f2ec; --ink:#181816; --mid:#5a5a52; --dim:#9a9a8e; --faint:#ccc8be; --border:#d8d4ca;
   --green:#2e4a2e; --accent:#ff8030; --lichen:#c9d36a; --rust:#a4450e;
@@ -290,6 +291,158 @@ img { display:block; max-width:100%; }
 .v3-end h2 b { font-weight:600; color:var(--lichen); }
 .v3-end p { margin:0; color:var(--mist-dim); max-width:46ch; line-height:1.55; }
 @media (max-width:720px) { .v3-end { grid-template-columns:1fr; } }
+
+/* ═══════════ 4 · THE APPROACH — a brutalist lab in the mountains ═══════════
+   Act 1: walk up to the building and through its door (scroll-driven, transform + opacity only).
+   Act 2: the atrium, a skylit concrete hall with glass columns, one per room.
+   Act 3: the rooms, each an opening cut into concrete. Calm static page where unsupported. */
+.v4 { --vfont: var(--f-funnel); --c0:#141612; --c1:#1c1f1a; --c2:#242822; --c3:#363a33;
+  --formwork: repeating-linear-gradient(180deg, transparent 0 79px, rgba(255,255,255,.035) 79px 80px),
+              radial-gradient(circle, rgba(0,0,0,.5) 0 2.5px, rgba(255,255,255,.05) 3px, transparent 4px) 60px 40px / 180px 80px;
+  background:var(--c1); color:var(--mist); overflow-x:clip; }
+.v4 .mh { position:absolute; left:0; right:0; top:0; }
+.v4 .mh .join { background:var(--lichen); color:var(--moss-0); }
+.v4 .mh nav { color:#d3ddd0; }
+.v4 .n { font:italic 300 16px/1.3 var(--f-body); color:var(--lichen); }
+
+/* Act 1: the approach */
+.approach { position:relative; }
+.ap-stage { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; background:#18201b; isolation:isolate; }
+.ap-sky { position:absolute; inset:0; }
+.ap-sky img { width:100%; height:100%; object-fit:cover; object-position:50% 25%; filter:saturate(.5) brightness(.6) contrast(1.05); }
+.ap-sky::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(24,32,27,.55), rgba(24,32,27,0) 35%, rgba(24,32,27,.2) 60%, #121611 96%); }
+.ap-mist { position:absolute; left:-25%; width:150%; height:42%; bottom:10%; pointer-events:none;
+  background:radial-gradient(38% 45% at 28% 55%, rgba(222,232,222,.30), transparent 70%), radial-gradient(34% 40% at 74% 50%, rgba(222,232,222,.24), transparent 70%); }
+.ap-mist.front { bottom:-12%; height:34%; z-index:1; opacity:.8; }
+.ap-bldg { position:absolute; left:0; right:0; margin:0 auto; bottom:3%; width:min(980px,150vw); aspect-ratio:1200/700; transform-origin:50% 69.7%; }
+.ap-bldg svg { display:block; width:100%; height:100%; overflow:visible; }
+.ap-title { position:absolute; left:var(--gutter); right:var(--gutter); top:clamp(84px,13vh,140px); z-index:2; }
+.ap-title h1 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(46px,7.6vw,124px); line-height:.9; letter-spacing:-.04em; margin:0 0 18px; }
+.ap-title h1 span { display:block; font-weight:600; color:var(--lichen); }
+.ap-title p { margin:0; max-width:40ch; font-size:18px; line-height:1.55; color:#d3ddd0; }
+.ap-cue { position:absolute; right:var(--gutter); bottom:26px; z-index:2; color:#d3ddd0; }
+.ap-light, .ap-dark, .ap-where { display:none; }
+
+/* Act 2: the atrium */
+.atrium { position:relative; min-height:100vh; min-height:100svh; padding:clamp(100px,15vh,160px) var(--gutter) 0; background:var(--formwork), var(--c1); overflow:hidden; isolation:isolate; display:grid; grid-template-rows:auto 1fr; grid-template-columns:minmax(0,1fr); }
+.skylight { position:absolute; top:0; left:50%; width:min(40vw,500px); height:18px; transform:translateX(-50%); background:#eef3e4; box-shadow:0 0 70px 24px rgba(231,239,226,.32); z-index:-1; }
+.beam { position:absolute; top:0; left:50%; width:min(96vw,1200px); height:100%; transform:translateX(-50%); z-index:-1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(238,243,228,.26), rgba(238,243,228,.08) 60%, transparent 92%);
+  clip-path:polygon(33% 0, 67% 0, 100% 100%, 0 100%); animation:shimmer 9s var(--ease-organic) infinite alternate; }
+@keyframes shimmer { from { opacity:.7 } to { opacity:1 } }
+.motes { position:absolute; inset:0; z-index:-1; pointer-events:none; }
+.motes span { position:absolute; width:3px; height:3px; border-radius:50%; background:#f1f5e6; opacity:0; animation:mote 16s linear infinite; }
+@keyframes mote { 0% { opacity:0; transform:translate3d(0,0,0); } 15% { opacity:.75; } 85% { opacity:.4; } 100% { opacity:0; transform:translate3d(26px,-200px,0); } }
+.labfloor { position:absolute; left:0; right:0; bottom:0; height:22%; z-index:-1; background:radial-gradient(40% 60% at 50% 0%, rgba(238,243,228,.14), transparent 70%), linear-gradient(180deg, #121410, #0d0f0c); border-top:1px solid rgba(255,255,255,.06); }
+.drape { position:absolute; top:0; left:0; width:100%; height:min(34vh,320px); pointer-events:none; z-index:-1; }
+.atrium-head { justify-self:center; text-align:center; display:grid; gap:12px; justify-items:center; max-width:min(100%,760px); }
+.atrium-head p { max-width:40ch; }
+.atrium-head h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(36px,5vw,72px); line-height:.95; letter-spacing:-.03em; margin:0; }
+.atrium-head p { margin:0; color:var(--mist-dim); line-height:1.55; }
+.columns { align-self:end; display:flex; justify-content:center; align-items:flex-end; gap:clamp(10px,1.6vw,22px); height:min(60vh,540px); padding:40px 0 calc(min(22vh,22%) - 6px); }
+.column { position:relative; flex:0 1 176px; height:var(--h); min-height:220px; border-radius:999px 999px 6px 6px; overflow:hidden; text-decoration:none; color:var(--mist);
+  display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding:0 16px 18px;
+  background:linear-gradient(180deg, rgba(170,205,160,.08), rgba(110,160,105,.22) 55%, rgba(46,74,46,.62));
+  border:1px solid rgba(231,239,226,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), inset 14px 0 30px rgba(231,239,226,.05), 0 40px 70px -40px rgba(143,181,122,.5);
+  transition:transform .7s var(--ease-organic), border-color .4s, box-shadow .4s; }
+.column::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(100deg, transparent 18%, rgba(255,255,255,.1) 23%, transparent 31%); }
+.column::after { content:""; position:absolute; left:0; right:0; bottom:0; height:52%; pointer-events:none; background:linear-gradient(180deg, transparent, rgba(10,15,11,.78)); }
+.column .plant { position:absolute; inset:0; width:100%; height:100%; }
+.column .n, .column b { position:relative; z-index:1; }
+.column .n { font-size:14px; }
+.column b { font:400 21px/1.1 var(--f-funnel); letter-spacing:-.01em; }
+.column:hover, .column:focus-visible { transform:translateY(-10px); border-color:rgba(231,239,226,.5); box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 14px 0 30px rgba(231,239,226,.08), 0 50px 90px -40px rgba(201,211,106,.6); }
+.column:focus-visible { outline:2px solid var(--lichen); outline-offset:4px; }
+
+/* Act 3: the rooms */
+.bay { position:relative; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); align-items:center; gap:clamp(28px,5vw,80px); padding:clamp(80px,11vw,150px) var(--gutter); background:var(--formwork), var(--c2); border-top:1px solid rgba(0,0,0,.45); overflow:hidden; }
+.bay.alt { background:var(--formwork), var(--c1); }
+.bay.flip { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+.bay.flip > :first-child { order:2; }
+.bay .walllabel { display:grid; gap:10px; justify-items:start; padding-left:18px; border-left:1px solid rgba(231,239,226,.2); }
+.bay h3 { font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:clamp(30px,3.4vw,48px); line-height:1.02; letter-spacing:-.02em; margin:0; }
+.bay .walllabel p { margin:0; color:var(--mist-dim); line-height:1.6; font-size:16px; max-width:38ch; }
+.bay .back { margin-top:6px; font:italic 300 15px var(--f-body); color:var(--mist-dim); text-decoration:none; }
+.bay .back:hover { color:var(--mist); }
+/* An opening cut into the wall: the four inner faces catch the skylight differently. */
+.opening { position:relative; border:clamp(14px,2vw,26px) solid; border-color:#0e100d #22251f #545950 #1a1d18; background:#0b0e0b; }
+.opening .view { position:relative; overflow:hidden; aspect-ratio:var(--ar,4/3); }
+.opening .view img { width:100%; height:118%; object-fit:cover; filter:saturate(.85); }
+.opening .view::after { content:""; position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 26px 40px -10px rgba(0,0,0,.55), inset 0 -10px 30px -10px rgba(238,243,228,.12); }
+.opening::after { content:""; position:absolute; left:6%; right:6%; top:calc(100% + clamp(14px,2vw,26px)); height:70px; background:radial-gradient(50% 100% at 50% 0%, rgba(238,243,228,.12), transparent 70%); pointer-events:none; }
+.overgrowth { position:absolute; z-index:1; left:clamp(-34px,-2.4vw,-20px); top:clamp(-40px,-3vw,-26px); width:clamp(200px,24vw,320px); aspect-ratio:2/1; pointer-events:none; overflow:visible; }
+.slot { --ar:21/9; }
+.slot .view::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:repeating-linear-gradient(90deg, transparent 0 calc(25% - 3px), #22251f calc(25% - 3px) 25%); }
+.bay.wide { grid-template-columns:minmax(0,1fr); }
+.bay.wide .walllabel { max-width:720px; grid-template-columns:auto; }
+/* A specimen case on a concrete plinth. */
+.labcase { justify-self:center; width:min(100%,340px); display:grid; }
+.labcase .case { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:999px 999px 4px 4px; border:1px solid rgba(231,239,226,.32); box-shadow:0 0 90px -10px rgba(201,211,106,.28); }
+.labcase .case img { width:100%; height:100%; object-fit:cover; filter:saturate(.85); }
+.labcase .case::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(231,239,226,.16), transparent 35%, rgba(10,15,11,.3)), linear-gradient(100deg, transparent 16%, rgba(255,255,255,.1) 20%, transparent 28%); }
+.labcase .plinth { height:110px; margin:0 -22px; background:var(--formwork), linear-gradient(180deg, #646860, #3a3e37); box-shadow:inset 0 2px 0 rgba(255,255,255,.18), 0 30px 50px -20px rgba(0,0,0,.6); }
+/* The way out: a wide opening onto the valley. */
+.exit { position:relative; padding:clamp(80px,11vw,150px) var(--gutter) clamp(60px,8vw,110px); background:var(--formwork), var(--c1); border-top:1px solid rgba(0,0,0,.45); display:grid; gap:clamp(28px,4vw,48px); overflow:hidden; }
+.exit .opening { --ar:16/7; }
+.exit .row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:20px; }
+.exit h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 14px; }
+.exit h2 b { font-weight:600; color:var(--lichen); }
+.exit p { margin:0; color:var(--mist-dim); max-width:46ch; line-height:1.55; }
+.sway { animation:sway 7s var(--ease-organic) infinite alternate; transform-box:view-box; }
+@keyframes sway { from { rotate:-2.5deg; } to { rotate:2.5deg; } }
+
+@media (max-width:760px) {
+  .ap-title p { font-size:16px; }
+  .columns { justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(-1 * var(--gutter)); padding-left:var(--gutter); padding-right:var(--gutter); height:440px; scrollbar-width:none; }
+  .column { flex:0 0 150px; scroll-snap-align:center; }
+  .bay, .bay.flip { grid-template-columns:minmax(0,1fr); }
+  .bay.flip > :first-child { order:0; }
+  .slot { --ar:4/3; }
+  .exit .opening { --ar:4/3; }
+}
+
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) {
+  .approach { height:420vh; view-timeline-name:--approach; }
+  .ap-stage { position:sticky; top:0; }
+  .ap-sky img { animation:ap-sky linear both; animation-timeline:--approach; animation-range:contain 0% contain 100%; }
+  @keyframes ap-sky { to { transform:scale(1.4) translateY(5%); } }
+  .ap-mist { animation:ap-mist linear both; animation-timeline:--approach; animation-range:contain 0% contain 80%; }
+  .ap-mist.front { animation-name:ap-mist-front; }
+  @keyframes ap-mist { to { transform:scale(1.6) translateY(-8%); opacity:.3; } }
+  @keyframes ap-mist-front { to { transform:scale(2.2) translateY(30%); opacity:0; } }
+  .ap-bldg { will-change:transform; animation:ap-walk linear both; animation-timeline:--approach; animation-range:contain 0% contain 100%; }
+  /* Close to exponential, so the walk feels steady rather than rushing at the end. */
+  @keyframes ap-walk { 0% { transform:scale(.86); } 35% { transform:scale(1.45); } 60% { transform:scale(2.8); } 78% { transform:scale(6); } 92% { transform:scale(14); } 100% { transform:scale(24); } }
+  .ap-title, .ap-cue { animation:ap-fade linear both; animation-timeline:--approach; animation-range:contain 0% contain 18%; }
+  @keyframes ap-fade { to { opacity:0; transform:translateY(-40px); } }
+  .ap-light, .ap-dark { display:block; position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; animation:linear both; animation-timeline:--approach; }
+  .ap-light { z-index:4; background:radial-gradient(55% 65% at 50% 62%, #f6f8ec, #d9e6bf 45%, rgba(185,207,149,.0) 100%); animation-name:ap-light; animation-range:contain 62% contain 100%; }
+  @keyframes ap-light { 0% { opacity:0; } 62% { opacity:1; } 100% { opacity:0; } }
+  .ap-dark { background:var(--formwork), var(--c1); animation-name:ap-dark; animation-range:contain 84% contain 100%; }
+  @keyframes ap-dark { to { opacity:1; } }
+  .ap-where { display:block; position:absolute; right:var(--gutter); bottom:26px; z-index:2; font:italic 300 15px/1 var(--f-body); color:#d3ddd0; }
+  .ap-where span { position:absolute; right:0; bottom:0; white-space:nowrap; opacity:0; animation:ap-note linear both; animation-timeline:--approach; }
+  .ap-where span:nth-child(1) { animation-range:contain 14% contain 42%; }
+  .ap-where span:nth-child(2) { animation-range:contain 40% contain 66%; }
+  .ap-where span:nth-child(3) { animation-range:contain 62% contain 84%; }
+  @keyframes ap-note { 0% { opacity:0; } 25%, 75% { opacity:1; } 100% { opacity:0; } }
+
+  /* Atrium: the glass columns rise out of the floor as you arrive. */
+  .column { animation:rise-col linear both; animation-timeline:view(); animation-range:entry calc(var(--i) * 6%) entry calc(60% + var(--i) * 6%); }
+  @keyframes rise-col { from { translate:0 46%; } to { translate:0 0; } }
+  .atrium-head { animation:settle linear both; animation-timeline:view(); animation-range:entry 0% entry 80%; }
+  @keyframes settle { from { translate:0 30px; } }
+  .opening .view img, .labcase .case img { animation:drift-img linear both; animation-timeline:view(); animation-range:cover 0% cover 100%; }
+  @keyframes drift-img { from { transform:translateY(-15%); } to { transform:translateY(0); } }
+  .labcase .case img { height:118%; }
+}}
+@media (prefers-reduced-motion: reduce) {
+  .v4 .sway, .beam, .motes span { animation:none; }
+  .motes { display:none; }
+}
+.v4 [id] { scroll-margin-top:56px; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -301,6 +454,7 @@ img { display:block; max-width:100%; }
     <a href="#vitrine" data-route="vitrine">1 · Vitrine</a>
     <a href="#fissure" data-route="fissure">2 · Fissure</a>
     <a href="#corridor" data-route="corridor">3 · Corridor (chosen)</a>
+    <a href="#lab" data-route="lab">4 · The approach (new)</a>
   </nav>
   <span class="sp"></span>
   <label>Display type
@@ -490,6 +644,111 @@ img { display:block; max-width:100%; }
   </ul></aside>
 </main>
 
+<!-- ═══════════ 4 · THE APPROACH ═══════════ -->
+<main class="v4" id="v-lab" data-view>
+  <div class="mh"><span class="wm">Seamount</span><nav><span>Program</span><span>Expeditions</span><span>What's new</span></nav><span class="join">Join</span></div>
+
+  <section class="approach">
+    <div class="ap-stage">
+      <div class="ap-sky"><img src="img/peaks.jpg" alt=""></div>
+      <div class="ap-mist" aria-hidden="true"></div>
+      <div class="ap-bldg" aria-hidden="true">
+        <svg id="lab-bldg" viewBox="0 0 1200 700">
+          <defs>
+            <linearGradient id="lb-cc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f9187"/><stop offset="1" stop-color="#63665d"/></linearGradient>
+            <linearGradient id="lb-ccd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c4f47"/><stop offset="1" stop-color="#33362f"/></linearGradient>
+            <linearGradient id="lb-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbf92" stop-opacity=".55"/><stop offset=".6" stop-color="#d3e1a0" stop-opacity=".8"/><stop offset="1" stop-color="#eef0c8" stop-opacity=".95"/></linearGradient>
+            <radialGradient id="lb-door" cx=".5" cy=".75" r=".85"><stop offset="0" stop-color="#fbfcf0"/><stop offset=".55" stop-color="#e3ecc4"/><stop offset="1" stop-color="#b9cf95"/></radialGradient>
+            <pattern id="lb-form" width="60" height="14" patternUnits="userSpaceOnUse"><path d="M0,13.5H60" stroke="#000" stroke-opacity=".14"/><circle cx="30" cy="7" r="1.2" fill="#000" fill-opacity=".22"/></pattern>
+            <linearGradient id="lb-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e120e" stop-opacity=".7"/><stop offset="1" stop-color="#0e120e" stop-opacity="0"/></linearGradient>
+            <radialGradient id="lb-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e7efc8" stop-opacity=".38"/><stop offset="1" stop-color="#e7efc8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="lb-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2c21"/><stop offset="1" stop-color="#121611"/></linearGradient>
+          </defs>
+          <ellipse cx="600" cy="420" rx="580" ry="240" fill="url(#lb-halo)"/>
+          <path d="M-400,610 C-100,540 300,566 600,566 S 1250,530 1600,610 V 800 H -400 Z" fill="url(#lb-hill)"/>
+          <rect x="330" y="150" width="430" height="96" fill="url(#lb-cc)"/>
+          <rect x="360" y="188" width="370" height="14" fill="#e4ecc0" opacity=".7"/>
+          <rect x="130" y="240" width="940" height="58" fill="url(#lb-cc)"/>
+          <rect x="130" y="298" width="940" height="10" fill="#1f211c" opacity=".75"/>
+          <rect x="250" y="308" width="700" height="250" fill="url(#lb-glass)"/>
+          <rect x="250" y="308" width="700" height="70" fill="url(#lb-shade)"/>
+          <g id="lab-inner"></g>
+          <g stroke="#2d312a" stroke-width="5"><path d="M330,308V556M410,308V556M490,308V556M710,308V556M790,308V556M870,308V556"/></g>
+          <rect x="222" y="298" width="44" height="262" fill="url(#lb-cc)"/>
+          <rect x="934" y="298" width="44" height="262" fill="url(#lb-cc)"/>
+          <rect x="505" y="372" width="190" height="186" fill="url(#lb-ccd)"/>
+          <rect x="566" y="420" width="68" height="136" fill="url(#lb-door)"/>
+          <path d="M566,420L577,429V556H566Z" fill="#2a2d27" opacity=".5"/>
+          <rect x="190" y="556" width="820" height="24" fill="url(#lb-cc)"/>
+          <rect x="550" y="582" width="100" height="9" fill="#74776d"/>
+          <rect x="532" y="595" width="136" height="9" fill="#6a6d63"/>
+          <rect x="512" y="608" width="176" height="9" fill="#5f6259"/>
+          <g fill="url(#lb-form)"><rect x="330" y="150" width="430" height="96"/><rect x="130" y="240" width="940" height="58"/><rect x="222" y="308" width="44" height="250"/><rect x="934" y="308" width="44" height="250"/><rect x="505" y="372" width="190" height="186"/><rect x="190" y="556" width="820" height="24"/></g>
+          <g stroke="#c9ccbf" stroke-opacity=".35"><path d="M330,150.5H760M130,240.5H1070M190,556.5H1010"/></g>
+          <g id="lab-green"></g>
+        </svg>
+      </div>
+      <div class="ap-mist front" aria-hidden="true"></div>
+      <div class="ap-title">
+        <h1>Step into <span>the lab.</span></h1>
+        <p>Walk up the hill, go through the door, and see what we're working on with our field testers.</p>
+      </div>
+      <span class="scrollcue ap-cue"><i></i>Scroll to walk up</span>
+      <div class="ap-where" aria-hidden="true"><span>Above the tree line</span><span>The lab, half in the hillside</span><span>The door is open</span></div>
+      <div class="ap-light" aria-hidden="true"></div>
+      <div class="ap-dark" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="atrium" id="lab-atrium" aria-labelledby="atrium-h">
+    <div class="skylight" aria-hidden="true"></div>
+    <div class="beam" aria-hidden="true"></div>
+    <div class="motes" aria-hidden="true"></div>
+    <svg class="drape" id="lab-drape" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <div class="labfloor" aria-hidden="true"></div>
+    <div class="atrium-head"><span class="n">Inside the lab</span><h2 id="atrium-h">Five rooms off the atrium.</h2><p>Pick one, or keep walking and see them all.</p></div>
+    <nav class="columns" aria-label="Rooms">
+      <a class="column" href="#lab-what" style="--h:66%;--i:0"><svg class="plant" data-plant="11" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><span class="n">Room 1</span><b>What you get</b></a>
+      <a class="column" href="#lab-proto" style="--h:88%;--i:1"><svg class="plant" data-plant="23" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><span class="n">Room 2</span><b>Prototypes</b></a>
+      <a class="column" href="#lab-exp" style="--h:76%;--i:2"><svg class="plant" data-plant="37" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><span class="n">Room 3</span><b>Expeditions</b></a>
+      <a class="column" href="#lab-log" style="--h:94%;--i:3"><svg class="plant" data-plant="41" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><span class="n">Room 4</span><b>Field log</b></a>
+      <a class="column" href="#lab-join" style="--h:60%;--i:4"><svg class="plant" data-plant="53" viewBox="0 0 100 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg><span class="n">The way out</span><b>Join</b></a>
+    </nav>
+  </section>
+
+  <section class="bay" id="lab-what">
+    <div class="opening"><svg class="overgrowth" data-moss="5" viewBox="0 0 400 200" aria-hidden="true"></svg><div class="view"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="lazy"></div></div>
+    <div class="walllabel"><span class="n">Room 1</span><h3>What you get</h3><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p><a class="back" href="#lab-atrium">Back to the atrium</a></div>
+  </section>
+
+  <section class="bay alt flip" id="lab-proto">
+    <div class="labcase"><div class="case"><img src="img/runner.jpg" alt="Oreamnos base layer prototype on a runner" loading="lazy"></div><div class="plinth"></div></div>
+    <div class="walllabel"><span class="n">Room 2, under glass</span><h3>Oreamnos Base Layer</h3><p>Prototype 03. Fabric blend: to decide. Worn on real trails before anything is final.</p><a class="back" href="#lab-atrium">Back to the atrium</a></div>
+  </section>
+
+  <section class="bay wide" id="lab-exp">
+    <div class="opening slot"><svg class="overgrowth" data-moss="9" viewBox="0 0 400 200" preserveAspectRatio="xMinYMin meet" aria-hidden="true"></svg><div class="view"><img src="img/trail.jpg" alt="Two hikers on a grassy trail toward a small chapel below the forest" loading="lazy"></div></div>
+    <div class="walllabel"><span class="n">Room 3, the long window</span><h3>Vallandry, Sept 2026</h3><p>Testers on the trail, logging conditions, fit and what breaks.</p><a class="back" href="#lab-atrium">Back to the atrium</a></div>
+  </section>
+
+  <section class="bay alt flip" id="lab-log">
+    <div class="opening" style="--ar:1/1"><svg class="overgrowth" data-moss="14" viewBox="0 0 400 200" aria-hidden="true"></svg><div class="view"><img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" loading="lazy"></div></div>
+    <div class="walllabel"><span class="n">Room 4, the water room</span><h3>Every find, named carefully</h3><p>Full lineage when we're sure. Genus or family when we're not, and we say so.</p><a class="back" href="#lab-atrium">Back to the atrium</a></div>
+  </section>
+
+  <section class="exit" id="lab-join">
+    <div class="opening"><svg class="overgrowth" data-moss="21" viewBox="0 0 400 200" preserveAspectRatio="xMinYMin meet" aria-hidden="true"></svg><div class="view"><img src="img/valley.jpg" alt="Chalet in a green alpine valley" loading="lazy"></div></div>
+    <div class="row"><div><span class="n">The way out</span><h2>Back outside, <b>as a field tester.</b></h2><p>Get early access, see how things are made, and test what isn't finished yet. Honest feedback is welcome, including the parts that don't work.</p></div><div class="btns"><a class="btn lichen" href="#lab">Join the field testers</a></div></div>
+  </section>
+
+  <aside class="why"><b>Why</b><ul>
+    <li>An arrival, not a corridor. You see the Seamount lab from across the valley: a concrete block half in the hillside, a lit glass band full of plants. Scrolling walks you up to it and through its open door, into the light.</li>
+    <li>Inside is a hub. The atrium is a skylit concrete hall with glass columns rising from the floor, one per room, so people choose where to go instead of walking a fixed line. Scrolling on still visits every room.</li>
+    <li>Brutalism and nature: board-formed concrete with tie holes for walls, openings cut deep into them, and planting that grows over the edges and hangs from the ceiling. The glass, arches and plants keep the hard lines from feeling cold.</li>
+    <li>Same rules as before: only transform and opacity move, driven by scroll in CSS. No 3D scene, no chips, no progress bars. Without support, or with reduced motion on, it is a still view of the lab followed by the rooms.</li>
+  </ul></aside>
+</main>
+
 <script>
 (() => {
   const root = document.documentElement;
@@ -497,11 +756,12 @@ img { display:block; max-width:100%; }
   const views = [...document.querySelectorAll('[data-view]')];
   const links = [...document.querySelectorAll('[data-route]')];
   function route() {
-    const id = (location.hash || '#corridor').slice(1);
-    const name = ['vitrine','fissure','corridor'].includes(id) ? id : 'corridor';
+    const id = (location.hash || '#lab').slice(1);
+    let name = ['vitrine','fissure','corridor','lab'].includes(id) ? id : null, target = null;
+    if (!name) { target = document.getElementById(id); const v = target && target.closest('[data-view]'); name = v ? v.id.slice(2) : 'lab'; }
     views.forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
     links.forEach(a => a.dataset.route === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
-    window.scrollTo(0, 0);
+    if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); else window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();
 
@@ -598,6 +858,59 @@ img { display:block; max-width:100%; }
   slices(document.getElementById('slices'));
   document.querySelectorAll('[data-specimen]').forEach(s => specimen(s, +s.dataset.specimen));
   cutA();
+
+  // ── the lab (view 4): planting, all seeded so it looks the same on every load
+  const greens = ['#34502f','#3f5f37','#4b6d40','#587a4a','#2a4229','#6f8f55'];
+  function leafy(parent, cx, cy, w, h, seed, n, colors = greens) { // a mound of small leaves
+    const r = rng(seed), g = el('g', {}, parent);
+    for (let i = 0; i < n; i++) {
+      const u = r() * 2 - 1, x = cx + u * w, y = cy - r() * h * Math.pow(1 - Math.abs(u), .6), s = 2.4 + r() * 3.4;
+      el('ellipse', { cx:x.toFixed(1), cy:y.toFixed(1), rx:s.toFixed(1), ry:(s * .45).toFixed(1), transform:`rotate(${(r() * 180).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`, fill:colors[Math.floor(r() * colors.length)] }, g);
+    }
+  }
+  function vine(parent, x, y, len, seed, o = {}) {
+    const r = rng(seed), dir = o.dir || 1, h = harmonics(seed, 3, o.wig || 8), n = Math.max(5, Math.round(len / (o.step || 9))), pts = [];
+    for (let i = 0; i <= n; i++) { const t = i / n; pts.push([x + h.reduce((s, q) => s + q.a * Math.sin(q.k * t * 2 + q.p), 0) * t, y + dir * t * len]); }
+    const g = el('g', o.sway ? { class:'sway', style:`transform-origin:${x}px ${y}px;animation-delay:${(-r() * 7).toFixed(1)}s;animation-duration:${(6 + r() * 5).toFixed(1)}s` } : {}, parent);
+    el('path', { d:'M' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('L'), fill:'none', stroke:o.stem || '#4a7a3c', 'stroke-width':o.w || 1.6, 'stroke-linecap':'round', 'stroke-linejoin':'round' }, g);
+    for (let i = 1; i < pts.length; i++) {
+      if (r() > (o.leaves ?? .9)) continue;
+      const [px, py] = pts[i], side = i % 2 ? 1 : -1, s = (o.leaf || 5) * (.6 + r() * .6) * (1 - .35 * i / pts.length);
+      el('ellipse', { cx:(px + side * s * .9).toFixed(1), cy:py.toFixed(1), rx:s.toFixed(1), ry:(s * .42).toFixed(1), transform:`rotate(${(side * 35 * dir + (r() - .5) * 30).toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})`, fill:(o.colors || greens)[Math.floor(r() * (o.colors || greens).length)], 'fill-opacity':(.75 + r() * .25).toFixed(2) }, g);
+    }
+  }
+  function lab() {
+    const inner = document.getElementById('lab-inner'), green = document.getElementById('lab-green'), r = rng(77);
+    // inside the glass: thin hanging strands and planting along the floor
+    for (let i = 0; i < 34; i++) { const x = 256 + i * 20.5 + r() * 8; if (x > 545 && x < 655) continue; vine(inner, x, 309, 30 + r() * 170, 300 + i, { w:1.3, stem:'#2c4a2a', leaves:.95, leaf:4, wig:4, step:6, colors:['#2c4a2a','#365a31','#24402a','#41633a'] }); }
+    for (let i = 0; i < 12; i++) { const x = 270 + i * 58 + r() * 20; if (x > 500 && x < 700) continue; leafy(inner, x, 556, 34, 26 + r() * 30, 400 + i, 70, ['#22391f','#2d4a28','#3a5c31','#47683b']); }
+    // reclaimed roof, strands over the slab edge, planting along the plinth
+    for (let i = 0; i < 16; i++) leafy(green, 150 + i * 58 + r() * 20, 242, 34, 10 + r() * 16, 500 + i, 40);
+    for (let i = 0; i < 7; i++) leafy(green, 350 + i * 62 + r() * 10, 152, 30, 8 + r() * 12, 600 + i, 26);
+    for (let i = 0; i < 26; i++) { const x = 140 + r() * 920; if (x > 500 && x < 700) continue; vine(green, x, 300, 20 + r() * 110, 700 + i, { w:1.2, leaf:3.6, leaves:.95, wig:3, step:6 }); }
+    for (let i = 0; i < 16; i++) { const x = 200 + i * 52 + r() * 16; if (x > 490 && x < 710) continue; leafy(green, x, 580, 36, 16 + r() * 22, 800 + i, 60, ['#1e3320','#29452a','#345530','#3f6a37','#55783f']); }
+    leafy(green, 524, 612, 18, 8, 901, 18); leafy(green, 676, 612, 18, 8, 902, 18);
+
+    // atrium ceiling: strands hanging toward the floor, the skylight kept clear
+    const drape = document.getElementById('lab-drape'), d = rng(91);
+    for (let i = 0; i < 48; i++) { const x = 6 + i * 25 + d() * 12; if (Math.abs(x - 600) < 230) continue; vine(drape, x, -2, 40 + d() * (Math.abs(x - 600) > 420 ? 280 : 150), 1000 + i, { w:1.3, leaf:5, leaves:.95, wig:5, step:7, sway:i % 3 === 0 }); }
+    for (let i = 0; i < 16; i++) { const x = 30 + i * 76; if (Math.abs(x - 600) < 240) continue; leafy(drape, x, -6, 46, -18 - d() * 14, 1100 + i, 60); }
+
+    // glass columns: stems growing up from the floor
+    document.querySelectorAll('[data-plant]').forEach(svg => { const s = +svg.dataset.plant, q = rng(s); for (let i = 0; i < 6; i++) vine(svg, 14 + i * 14 + q() * 8, 302, 70 + q() * 190, s * 10 + i, { dir:-1, w:1.1, leaf:4.6, leaves:.95, wig:8, step:7 }); });
+
+    // overgrowth on the room openings: leaves along the top edge, strands over the glass
+    document.querySelectorAll('[data-moss]').forEach(svg => {
+      const s = +svg.dataset.moss, q = rng(s);
+      for (let i = 0; i < 6; i++) leafy(svg, 30 + i * 46 + q() * 16, 46, 34 - i * 3, 14 + q() * 16 - i * 2, s * 20 + i, 46 - i * 5);
+      for (let i = 0; i < 7; i++) vine(svg, 20 + i * 22 + q() * 10, 44, 30 + q() * (120 - i * 12), s * 30 + i, { w:1.2, leaf:4.5, leaves:.95, wig:4, step:6, sway:i % 2 === 1 });
+    });
+
+    // light motes in the skylight beam
+    const motes = document.querySelector('.motes'), m = rng(5);
+    for (let i = 0; i < 16; i++) { const sp = document.createElement('span'); sp.style.cssText = `left:${(38 + m() * 24).toFixed(1)}%;top:${(20 + m() * 70).toFixed(1)}%;animation-delay:${(-m() * 16).toFixed(1)}s;animation-duration:${(12 + m() * 10).toFixed(1)}s`; motes.appendChild(sp); }
+  }
+  lab();
 
   // ── lamp follows pointer (view 1), compositor-only
   const lamp = document.querySelector('.lamp');
