@@ -1,613 +1,582 @@
-<title>Field Lab Mocks</title>
+<title>Glasshouse Gallery Mocks</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;600;800&family=Funnel+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,200..700,0..100,0..1;1,9..144,200..700,0..100,0..1&family=Funnel+Display:wght@300;400;600&family=Funnel+Sans:ital,wght@0,300;0,400;0,500;1,300&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-/* Layout: three full-page directions for the Seamount field tester landing page, switched by a sticky selector bar.
-   Each direction is a deliberate single look, so colours are set explicitly per direction. */
+/* Glasshouse gallery: three takes on one concept (greenhouse laboratory × futuristic art gallery).
+   1 Vitrine (night glasshouse) · 2 Fissure (white gallery) · 3 Corridor (walk-through glasshouse). */
 :root {
-  /* Brand tokens (site.css, unchanged) */
-  --paper: #f0ede6; --ink: #181816; --mid: #5a5a52; --dim: #9a9a8e; --faint: #ccc8be; --border: #d8d4ca;
-  --green: #2e4a2e; --accent: #ff8030;
-  /* Proposed additions */
-  --night: #0d0f0c; --night-2: #151813; --night-line: rgba(240,237,230,.14); --moss: #7f9a6a; --lichen: #c9d36a;
-  --therm-1: #5b1a12; --therm-2: #c2361c; --therm-3: #ff8030; --therm-4: #ffd166;
-  --f-display: 'Funnel Display', 'Helvetica Neue', Arial, sans-serif;
-  --f-body: 'Funnel Sans', 'Helvetica Neue', Arial, sans-serif;
-  --f-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --ease-out: cubic-bezier(.2,.7,.1,1);
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  color-scheme: dark;
+  --paper:#f0ede6; --wall:#f4f2ec; --ink:#181816; --mid:#5a5a52; --dim:#9a9a8e; --faint:#ccc8be; --border:#d8d4ca;
+  --green:#2e4a2e; --accent:#ff8030; --lichen:#c9d36a; --rust:#a4450e;
+  --moss-0:#0a0f0b; --moss-1:#111912; --moss-2:#1a261c; --fern:#8fb57a; --mist:#e7efe2; --mist-dim:#a8b8a6;
+  --f-body:"Funnel Sans", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, monospace;
+  --f-fraunces:"Fraunces", Georgia, serif;
+  --f-bricolage:"Bricolage Grotesque", system-ui, sans-serif;
+  --f-instrument:"Instrument Serif", Georgia, serif;
+  --f-funnel:"Funnel Display", system-ui, sans-serif;
+  --ease-organic:cubic-bezier(.45,.05,.25,1);
+  --gutter:clamp(16px,4vw,56px);
 }
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--f-body); font-weight: 300; -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--night); }
-img { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.mono { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
-.tnum { font-variant-numeric: tabular-nums; }
+:root[data-type="fraunces"]   { --type-override: var(--f-fraunces); }
+:root[data-type="bricolage"]  { --type-override: var(--f-bricolage); }
+:root[data-type="instrument"] { --type-override: var(--f-instrument); }
+:root[data-type="funnel"]     { --type-override: var(--f-funnel); }
 
-/* ── Selector bar ───────────────────────────── */
-.switch {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
-  background: rgba(13,15,12,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--night-line);
-  padding: 10px var(--gutter-r) 10px var(--gutter);
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--f-body); font-weight:300; background:var(--moss-0); color:var(--mist); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+img { display:block; max-width:100%; }
+.mono { font-family:var(--f-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+[data-view] { display:none; }
+[data-view].on { display:block; }
+:root.paused *, :root.paused *::before, :root.paused *::after { animation-play-state: paused !important; }
+
+/* ── Selector bar ─────────────────────────────────────── */
+.switch { position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; padding:10px var(--gutter); background:rgba(10,15,11,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(231,239,226,.12); color:var(--mist); }
+.switch nav { display:flex; gap:4px; flex-wrap:wrap; }
+.switch a, .switch button { font:400 13px/1 var(--f-body); color:var(--mist-dim); text-decoration:none; padding:8px 14px; border-radius:999px; border:1px solid transparent; background:none; cursor:pointer; }
+.switch a[aria-current="page"] { color:var(--moss-0); background:var(--mist); }
+.switch a:hover, .switch button:hover { border-color:rgba(231,239,226,.3); color:var(--mist); }
+.switch a[aria-current="page"]:hover { color:var(--moss-0); }
+.switch label { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mist-dim); }
+.switch select { font:400 13px var(--f-body); color:var(--mist); background:var(--moss-2); border:1px solid rgba(231,239,226,.2); border-radius:999px; padding:6px 10px; }
+.switch .sp { flex:1; }
+
+/* ── Shared living bits ───────────────────────────────── */
+.chip { display:inline-flex; align-items:center; gap:8px; width:max-content; padding:6px 12px 6px 10px; border-radius:999px; font:400 12px/1 var(--f-body); border:1px solid currentColor; }
+.chip::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; animation:pulse 2.4s var(--ease-organic) infinite; }
+.chip.idle::before { animation:none; opacity:.5; }
+@keyframes pulse { 0%,100% { transform:scale(1); opacity:1 } 50% { transform:scale(1.7); opacity:.35 } }
+@keyframes breathe { 0%,100% { transform:scale(1) } 50% { transform:scale(1.035) } }
+@keyframes drift { from { transform:translate3d(-6%,0,0) } to { transform:translate3d(6%,-3%,0) } }
+@keyframes spin { to { transform:rotate(360deg) } }
+@keyframes morph {
+  0%,100% { border-radius: 58% 42% 46% 54% / 52% 60% 40% 48%; }
+  33% { border-radius: 44% 56% 60% 40% / 46% 42% 58% 54%; }
+  66% { border-radius: 52% 48% 38% 62% / 60% 50% 50% 40%; }
 }
-.switch-label { color: var(--dim); }
-.switch nav { display: flex; flex-wrap: wrap; gap: 6px; }
-.switch a {
-  color: var(--paper); text-decoration: none; border: 1px solid var(--night-line);
-  padding: 7px 12px; border-radius: 2px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
-  transition: background .2s, border-color .2s, color .2s;
-}
-.switch a:hover { border-color: var(--paper); }
-.switch a[aria-current="page"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-.switch-note { color: var(--dim); margin-left: auto; font-size: 12px; }
-@media (max-width: 720px) { .switch-note { display: none; } }
-
-/* ── Shared lab components ──────────────────── */
-.chip {
-  display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-  font-family: var(--f-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase;
-  padding: 4px 8px; border: 1px solid currentColor; border-radius: 2px; line-height: 1.2;
-  width: max-content; max-width: 100%; align-self: flex-start; justify-self: start;
-}
-.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.chip.live::before { animation: pulse 1.6s var(--ease-out) infinite; }
-.chip.test { color: var(--accent); }
-.chip.proto { color: var(--lichen); }
-.chip.idle::before { background: transparent; border: 1px solid currentColor; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-
-.reg { position: absolute; width: 14px; height: 14px; pointer-events: none; }
-.reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
-.reg::before { left: 50%; top: 0; bottom: 0; width: 1px; }
-.reg::after { top: 50%; left: 0; right: 0; height: 1px; }
-
-.contours { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-
-/* Reticle: follows the pointer on hover-capable devices only */
-[data-reticle] { position: relative; }
-.reticle { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s; overflow: hidden; }
-[data-reticle]:hover .reticle { opacity: 1; }
-.reticle .rx, .reticle .ry { position: absolute; background: rgba(240,237,230,.35); }
-.reticle .rx { left: 0; right: 0; height: 1px; top: 0; }
-.reticle .ry { top: 0; bottom: 0; width: 1px; left: 0; }
-.reticle .rbox { position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 1px solid var(--accent); }
-.reticle .rread { position: absolute; left: 0; top: 0; color: var(--paper); background: rgba(13,15,12,.75); padding: 3px 6px; white-space: nowrap; }
-@media (hover: none) { .reticle { display: none; } }
-
-/* Scroll reveal: visible at rest, animated only where scroll timelines exist */
 @supports (animation-timeline: view()) {
-  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-  @keyframes rise { from { opacity: .4; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes rise { from { opacity:.3; transform: translateY(28px) scale(.985); } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.btn { display:inline-flex; align-items:center; gap:10px; padding:14px 24px; border-radius:999px; font:400 15px/1 var(--f-body); text-decoration:none; transition:transform .5s var(--ease-organic); }
+.btn:hover { transform:translateY(-2px); }
+.btn.lichen { background:var(--lichen); color:var(--moss-0); }
+.btn.ghost { color:var(--mist); border:1px solid rgba(231,239,226,.3); }
+.btns { display:flex; gap:10px; flex-wrap:wrap; }
+.why { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 18px; padding:28px var(--gutter) 34px; background:#070a08; color:rgba(231,239,226,.82); border-top:1px solid rgba(231,239,226,.1); font-size:14px; line-height:1.6; }
+.why b { color:var(--lichen); font-weight:400; }
+.why ul { margin:0; padding-left:18px; display:grid; gap:4px; }
+@media (max-width:640px) { .why { grid-template-columns:1fr; } }
 
-html.paused *, html.paused *::before, html.paused *::after { animation-play-state: paused !important; }
+.mh { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px var(--gutter); position:relative; z-index:3; }
+.mh .wm { font:600 18px/1 var(--f-funnel); letter-spacing:-.01em; }
+.mh nav { display:flex; gap:22px; font-size:14px; }
+.mh .join { padding:9px 18px; border-radius:999px; font-size:14px; }
+@media (max-width:720px) { .mh nav { display:none; } }
 
-/* Mock site header (shared shape, styled per direction) */
-.mh { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px; padding: 0 var(--gutter-r) 0 var(--gutter); border-bottom: 1px solid; }
-.mh .wm { font-family: var(--f-body); font-weight: 700; font-size: 13px; letter-spacing: .26em; text-transform: uppercase; }
-.mh .r { display: flex; align-items: center; gap: 22px; }
-.mh .navl { display: flex; gap: 22px; }
-.mh .navl span { font-size: 11px; letter-spacing: .04em; opacity: .6; }
-.mh .join { font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid currentColor; padding: 5px 10px; border-radius: 2px; }
-@media (max-width: 720px) { .mh .navl { display: none; } }
+/* ═══════════ 1 · VITRINE — night glasshouse ═══════════ */
+.v1 { --vfont: var(--f-fraunces); background:var(--moss-0); color:var(--mist); position:relative; overflow:hidden; }
+.v1 .mh .join { background:var(--mist); color:var(--moss-0); }
+.v1 .mh nav { color:var(--mist-dim); }
+.lamp { position:absolute; left:0; top:0; width:900px; height:900px; margin:-450px 0 0 -450px; border-radius:50%; background:radial-gradient(closest-side, rgba(201,211,106,.09), transparent); pointer-events:none; z-index:1; transform:translate3d(50vw,40vh,0); will-change:transform; }
+.v1-hero { position:relative; min-height:min(100svh,980px); display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); align-items:center; gap:clamp(24px,5vw,80px); padding:20px var(--gutter) 80px; }
+.v1-hero::before { content:""; position:absolute; left:50%; top:-30%; width:120%; height:90%; transform:translateX(-50%); background:radial-gradient(50% 50% at 50% 50%, rgba(231,239,226,.10), transparent 70%); pointer-events:none; }
+.mist { position:absolute; inset:-10% -20%; pointer-events:none; z-index:2; background:
+  radial-gradient(30% 22% at 30% 78%, rgba(231,239,226,.10), transparent 70%),
+  radial-gradient(26% 18% at 70% 86%, rgba(231,239,226,.08), transparent 70%),
+  radial-gradient(40% 20% at 52% 96%, rgba(143,181,122,.10), transparent 70%);
+  animation: drift 38s var(--ease-organic) infinite alternate; will-change:transform; }
+.v1-title { position:relative; z-index:3; }
+.v1-title h1 { font-family:var(--type-override, var(--vfont)); font-weight:340; font-size:clamp(48px,8.4vw,132px); line-height:.92; letter-spacing:-.025em; margin:18px 0 26px; font-variation-settings:"SOFT" 100, "WONK" 1, "opsz" 144; }
+.v1-title h1 em { font-style:italic; color:var(--fern); }
+.v1-title h1 .soft { display:inline-block; animation:soften 9s var(--ease-organic) infinite; }
+@keyframes soften { 0%,100% { font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144,"wght" 340; } 50% { font-variation-settings:"SOFT" 0,"WONK" 0,"opsz" 144,"wght" 430; } }
+.v1-title p { max-width:40ch; font-size:clamp(17px,1.5vw,20px); line-height:1.55; color:var(--mist-dim); margin:0 0 30px; }
+.v1-hero .figure { position:relative; z-index:3; }
+.vitrine { position:relative; aspect-ratio:4/5; border-radius:50% 50% 28px 28px / 34% 34% 28px 28px; overflow:hidden; box-shadow:0 0 0 1px rgba(231,239,226,.22), 0 60px 120px -40px rgba(143,181,122,.35); isolation:isolate; }
+.vitrine img { width:100%; height:100%; object-fit:cover; filter:saturate(.85) contrast(1.05); animation:breathe 14s var(--ease-organic) infinite; }
+.vitrine::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:soft-light; opacity:.9;
+  background:linear-gradient(180deg, rgba(231,239,226,.35), rgba(26,38,28,.2) 40%, rgba(10,15,11,.55)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.vitrine::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:linear-gradient(100deg, transparent 12%, rgba(255,255,255,.10) 15%, transparent 22%, transparent 70%, rgba(255,255,255,.07) 74%, transparent 80%); }
+.sensor { position:absolute; z-index:4; display:flex; align-items:center; gap:8px; padding:7px 12px 7px 9px; border-radius:999px; background:rgba(10,15,11,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid rgba(231,239,226,.18); font:400 12px/1 var(--f-mono); letter-spacing:.04em; color:var(--mist); white-space:nowrap; }
+.sensor i { width:7px; height:7px; border-radius:50%; background:var(--lichen); animation:pulse 3s var(--ease-organic) infinite; }
+.sensor.s2 i { background:var(--accent); animation-delay:-1s; }
 
-.wrap { padding-inline: var(--gutter) var(--gutter-r); }
-
-/* ═════════════ A · SPECIMEN SHEET (light) ═════════════ */
-.va { --dim: #5a5a52; background: var(--paper); color: var(--ink); color-scheme: light; }
-.va .mh { border-color: var(--border); background: rgba(240,237,230,.95); }
-.va-hero { padding-block: 28px 0; }
-.va-plate { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 260px; border: 1px solid var(--ink); }
-.va-figure { position: relative; border-right: 1px solid var(--ink); aspect-ratio: 16/10; overflow: hidden; background: #cfd3c4; }
-.va-figure img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.02); }
-.va-figure .reg { color: var(--paper); }
-.va-figure .r1 { top: 14px; left: 14px; } .va-figure .r2 { top: 14px; right: 14px; } .va-figure .r3 { bottom: 14px; left: 14px; } .va-figure .r4 { bottom: 14px; right: 14px; }
-.va-callout { position: absolute; display: flex; align-items: center; gap: 8px; color: var(--paper); }
-.va-callout i { width: 9px; height: 9px; border: 1px solid var(--paper); border-radius: 50%; flex: none; }
-.va-callout b { font-weight: 400; width: 60px; height: 1px; background: var(--paper); opacity: .7; flex: none; }
-.va-callout span { background: rgba(24,24,22,.65); padding: 3px 6px; }
-.va-side { display: flex; flex-direction: column; min-width: 0; }
-.va-side > div { padding: 16px; border-bottom: 1px solid var(--ink); }
-.va-side > div:last-child { border-bottom: 0; margin-top: auto; }
-.va-k { color: var(--dim); display: block; margin-bottom: 4px; }
-.va-v { font-size: 14px; }
-.va-title { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: end; padding-block: 28px 40px; border-bottom: 1px solid var(--border); }
-.va-title h1 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(40px, 7.4vw, 112px); line-height: .95; letter-spacing: -.035em; text-wrap: balance; }
-.va-title h1 em { font-style: italic; font-family: var(--f-body); font-weight: 300; color: var(--green); }
-.va-title p { margin: 0; max-width: 34ch; font-size: 15px; line-height: 1.6; color: var(--mid); }
-.va-sec { display: grid; grid-template-columns: 260px minmax(0,1fr); border-bottom: 1px solid var(--border); }
-.va-sec > header { padding: 40px 24px 40px 0; border-right: 1px solid var(--border); }
-.va-sec > header h2 { margin: 8px 0 0; font-family: var(--f-display); font-weight: 300; font-size: 36px; letter-spacing: -.02em; line-height: 1.05; }
-.va-sec > div { padding: 40px 0 40px 32px; min-width: 0; }
-.va-proto { display: grid; grid-template-columns: 90px minmax(0,1fr) auto; gap: 16px; padding: 20px 0; border-top: 1px solid var(--border); align-items: start; }
-.va-proto:last-child { border-bottom: 1px solid var(--border); }
-.va-proto .id { color: var(--dim); padding-top: 3px; }
-.va-proto h3 { margin: 0 0 6px; font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
-.va-proto p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--mid); max-width: 58ch; }
-.va .chip.live { color: var(--green); }
-.va .chip.test { color: #a4450e; }
-.va-spec { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); gap: 32px; align-items: start; }
-.va-spec figure { margin: 0; position: relative; border: 1px solid var(--ink); }
-.va-spec figure img { aspect-ratio: 4/3; object-fit: cover; width: 100%; }
-.va-spec figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-top: 1px solid var(--ink); }
-.va-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.va-table th { text-align: left; font-weight: 400; color: var(--dim); padding: 9px 12px 9px 0; vertical-align: top; width: 38%; }
-.va-table td { padding: 9px 0; border-bottom: 1px solid var(--border); }
-.va-table tr:first-child td, .va-table tr:first-child th { border-top: 1px solid var(--ink); }
-.va-table th { border-bottom: 1px solid var(--border); }
-.va-btn { display: inline-flex; gap: 10px; align-items: center; margin-top: 22px; background: var(--ink); color: var(--paper); border: 0; padding: 14px 20px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border-radius: 2px; cursor: pointer; transition: background .2s; }
-.va-btn:hover { background: var(--green); }
-.va-foot { display: flex; justify-content: space-between; gap: 16px; padding-block: 16px; color: var(--dim); flex-wrap: wrap; }
-@media (max-width: 860px) {
-  .va-plate { grid-template-columns: 1fr; }
-  .va-figure { border-right: 0; border-bottom: 1px solid var(--ink); }
-  .va-side { flex-direction: row; flex-wrap: wrap; }
-  .va-side > div { flex: 1 1 140px; border-bottom: 0; border-right: 1px solid var(--ink); }
-  .va-title { grid-template-columns: 1fr; }
-  .va-sec { grid-template-columns: 1fr; }
-  .va-sec > header { border-right: 0; padding: 32px 0 8px; }
-  .va-sec > div { padding: 8px 0 32px; }
-  .va-spec { grid-template-columns: 1fr; }
-  .va-proto { grid-template-columns: 1fr; gap: 8px; }
-  .va-callout.c2 { display: none; }
+.v1-sec { position:relative; z-index:3; padding:clamp(60px,9vw,130px) var(--gutter); }
+.v1-sec > header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px 32px; margin-bottom:clamp(32px,5vw,64px); }
+.v1-sec h2 { font-family:var(--type-override, var(--vfont)); font-weight:340; font-size:clamp(34px,5vw,68px); line-height:1; letter-spacing:-.02em; margin:0; font-variation-settings:"SOFT" 100, "WONK" 1; }
+.v1-sec h2 em { color:var(--fern); }
+.v1-sec header p { max-width:44ch; color:var(--mist-dim); margin:0; line-height:1.55; }
+.exhibits { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:clamp(18px,3vw,40px); align-items:end; }
+.exhibit:nth-child(2) { margin-bottom:48px; }
+.exhibit .case { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:999px 999px 22px 22px; box-shadow:0 0 0 1px rgba(231,239,226,.18); background:var(--moss-2); }
+.exhibit:nth-child(2) .case { border-radius:22px; aspect-ratio:4/5; }
+.exhibit:nth-child(3) .case { border-radius:46% 54% 22px 22px / 30% 30% 22px 22px; }
+.exhibit .case img { width:100%; height:100%; object-fit:cover; transition:transform 1.4s var(--ease-organic), filter 1s; filter:saturate(.8); }
+.exhibit:hover .case img { transform:scale(1.05); filter:saturate(1); }
+.exhibit .case::after { content:""; position:absolute; inset:0; background:linear-gradient(100deg, transparent 18%, rgba(255,255,255,.08) 22%, transparent 30%); pointer-events:none; }
+.exhibit .case .chip { position:absolute; left:14px; bottom:14px; background:rgba(10,15,11,.6); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:var(--lichen); }
+.walllabel { display:grid; gap:4px; margin-top:16px; padding-left:14px; border-left:1px solid rgba(231,239,226,.2); font-size:14px; line-height:1.45; color:var(--mist-dim); }
+.walllabel b { font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:21px; color:var(--mist); letter-spacing:-.01em; }
+.walllabel .mono { font-size:10.5px; margin-top:6px; }
+@media (max-width:860px) {
+  .v1-hero { grid-template-columns:1fr; min-height:0; }
+  .v1-hero .figure { max-width:460px; width:100%; justify-self:center; }
+  .exhibits { grid-template-columns:1fr; } .exhibit:nth-child(2) { margin-bottom:0; }
 }
+.dishes { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px,1fr)); gap:clamp(18px,3vw,36px); }
+.dish { display:grid; gap:12px; justify-items:start; }
+.dish .plate { position:relative; width:100%; max-width:340px; aspect-ratio:1; border-radius:50%; margin-bottom:6px; background:radial-gradient(circle at 50% 42%, #1e2c20, #0d140e 70%); box-shadow:inset 0 0 0 1px rgba(231,239,226,.2), inset 0 0 0 10px rgba(231,239,226,.03), inset 0 -30px 60px rgba(0,0,0,.4); overflow:hidden; }
+.dish .plate svg { position:absolute; inset:10%; width:80%; height:80%; animation:spin 120s linear infinite; }
+.dish:nth-child(2) .plate svg { animation-duration:150s; animation-direction:reverse; }
+.dish .plate::after { content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(120deg, rgba(255,255,255,.12), transparent 30%); pointer-events:none; }
+.dish h3 { font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:24px; margin:0; font-variation-settings:"SOFT" 100; }
+.dish h3 i { color:var(--fern); }
+.dish p { margin:0; color:var(--mist-dim); font-size:14.5px; line-height:1.5; }
+.lineage { font:400 11px/1.6 var(--f-mono); color:var(--mist-dim); letter-spacing:.02em; }
+.lineage b { color:var(--lichen); font-weight:400; }
+.v1-cta { position:relative; z-index:3; margin:0 var(--gutter) clamp(60px,8vw,110px); padding:clamp(32px,6vw,80px); border-radius:clamp(28px,5vw,64px); background:radial-gradient(120% 120% at 80% 0%, #2c4a2c, #142016 60%); overflow:hidden; display:grid; grid-template-columns:minmax(0,1.3fr) auto; gap:28px; align-items:end; }
+.v1-cta .blob { position:absolute; width:min(520px,70vw); aspect-ratio:1; right:-120px; top:-200px; background:radial-gradient(circle at 40% 40%, rgba(201,211,106,.35), rgba(143,181,122,.05) 65%); animation:morph 22s var(--ease-organic) infinite; pointer-events:none; }
+.v1-cta h2 { position:relative; font-family:var(--type-override, var(--vfont)); font-weight:340; font-size:clamp(34px,5vw,64px); line-height:1; margin:0 0 14px; font-variation-settings:"SOFT" 100,"WONK" 1; }
+.v1-cta p { position:relative; margin:0; color:var(--mist-dim); max-width:46ch; line-height:1.55; }
+.v1-cta .btns { position:relative; }
+@media (max-width:720px) { .v1-cta { grid-template-columns:1fr; } }
 
-/* ═════════════ B · NIGHT LAB (dark, thermal) ═════════════ */
-.vb { background: var(--night); color: var(--paper); }
-.vb .mh { border-color: var(--night-line); }
-.vb .mh .join { color: var(--accent); }
-.vb-hero { position: relative; overflow: hidden; min-height: min(86vh, 760px); display: grid; align-content: end; padding-block: 120px 36px; }
-.vb-hero .contours { opacity: .9; }
-.vb-hero .drift { position: absolute; inset: -10%; animation: drift 60s linear infinite alternate; will-change: transform; }
-@keyframes drift { to { transform: translate3d(-4%, 3%, 0) scale(1.04); } }
-.vb-scope { position: absolute; right: max(16px, 6vw); top: 64px; width: min(42vw, 460px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--night-line); }
-.vb-scope img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.2) contrast(1.1) brightness(.8); }
-.vb-scope::after { content: ""; position: absolute; inset: 0; background:
-  linear-gradient(transparent 49.8%, rgba(240,237,230,.5) 50%, transparent 50.2%),
-  linear-gradient(90deg, transparent 49.8%, rgba(240,237,230,.5) 50%, transparent 50.2%),
-  radial-gradient(circle, transparent 58%, rgba(13,15,12,.55) 59%, rgba(13,15,12,.55) 60%, transparent 61%); }
-.vb-scope .sweep { position: absolute; inset: 0; background: conic-gradient(from 0deg, rgba(255,128,48,.0) 0deg, rgba(255,128,48,.28) 40deg, rgba(255,128,48,0) 41deg); animation: spin 7s linear infinite; mix-blend-mode: screen; }
-@keyframes spin { to { transform: rotate(1turn); } }
-.vb-scope-label { position: absolute; right: max(16px, 6vw); top: 40px; color: var(--dim); }
-.vb-hud { position: absolute; left: var(--gutter); top: 24px; display: grid; gap: 4px; color: var(--dim); }
-.vb-hud b { color: var(--paper); font-weight: 400; }
-.vb h1 { position: relative; margin: 0; font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: -.04em; line-height: .86; font-size: clamp(52px, 11.5vw, 184px); max-width: 11ch; }
-.vb h1 span { display: block; color: transparent; -webkit-text-stroke: 1px var(--paper); }
-.vb-sub { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; align-items: end; margin-top: 28px; }
-.vb-sub p { margin: 0; max-width: 46ch; font-size: 16px; line-height: 1.6; color: rgba(240,237,230,.72); }
-.vb-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--ink); padding: 14px 20px; border: 0; border-radius: 2px; font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: transform .25s var(--ease-out), background .2s; }
-.vb-btn:hover { transform: translateY(-2px); background: var(--therm-4); }
-.vb-ticker { overflow: hidden; border-block: 1px solid var(--night-line); white-space: nowrap; }
-.vb-ticker div { display: inline-flex; gap: 40px; padding: 10px 0; animation: tick 40s linear infinite; color: var(--dim); }
-.vb-ticker div b { color: var(--accent); font-weight: 400; }
-@keyframes tick { to { transform: translateX(-50%); } }
-.vb-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-bottom: 1px solid var(--night-line); }
-.vb-cell { padding: 32px 24px 36px; border-right: 1px solid var(--night-line); display: flex; flex-direction: column; gap: 14px; position: relative; }
-.vb-cell:last-child { border-right: 0; }
-.vb-cell:first-child { padding-left: 0; }
-.vb-cell h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 24px; letter-spacing: -.02em; }
-.vb-cell p { margin: 0; color: rgba(240,237,230,.66); line-height: 1.6; font-size: 14px; }
-.vb-cell .chip.live { color: var(--lichen); }
-.vb-cell .meter { height: 3px; background: var(--night-2); margin-top: auto; position: relative; overflow: hidden; }
-.vb-cell .meter i { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(90deg, var(--therm-1), var(--therm-2), var(--therm-3), var(--therm-4)); }
-.vb-exam { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0; border-bottom: 1px solid var(--night-line); }
-.vb-exam-fig { position: relative; overflow: hidden; border-right: 1px solid var(--night-line); min-height: 420px; }
-.vb-exam-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vb-exam-fig .thermal { position: absolute; inset: 0; background: linear-gradient(160deg, var(--therm-1), var(--therm-2) 35%, var(--therm-3) 60%, var(--therm-4)); mix-blend-mode: color; opacity: 0; transition: opacity .6s var(--ease-out); }
-.vb-exam-fig.is-thermal .thermal { opacity: .85; }
-.vb-exam-fig .reg { color: var(--paper); }
-.vb-exam-fig .r1 { top: 16px; left: 16px; } .vb-exam-fig .r2 { bottom: 16px; right: 16px; }
-.vb-toggle { position: absolute; left: 16px; bottom: 16px; background: rgba(13,15,12,.8); color: var(--paper); border: 1px solid var(--night-line); padding: 8px 12px; border-radius: 2px; cursor: pointer; }
-.vb-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
-.vb-exam-body { padding: 40px 0 40px 36px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.vb-exam-body h2 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(32px, 4vw, 52px); letter-spacing: -.03em; line-height: 1; }
-.vb-exam-body p { margin: 0; color: rgba(240,237,230,.7); line-height: 1.65; max-width: 52ch; }
-.vb-log { display: grid; gap: 0; border-top: 1px solid var(--night-line); }
-.vb-log div { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--night-line); font-size: 13px; }
-.vb-log div span:first-child { color: var(--dim); }
-.vb-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,128,48,.4); align-self: flex-start; padding-bottom: 3px; }
-.vb-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 16px; color: var(--dim); }
-@media (max-width: 860px) {
-  .vb-scope { position: relative; right: auto; top: auto; width: 72vw; margin: 0 0 24px auto; }
-  .vb-scope-label { display: none; }
-  .vb-hero { padding-block: 84px 28px; min-height: 0; }
-  .vb-grid { grid-template-columns: 1fr; }
-  .vb-cell, .vb-cell:first-child { padding: 24px 0; border-right: 0; border-bottom: 1px solid var(--night-line); }
-  .vb-exam { grid-template-columns: 1fr; }
-  .vb-exam-fig { border-right: 0; min-height: 320px; }
-  .vb-exam-body { padding: 28px 0; }
+/* ═══════════ 2 · FISSURE — white gallery ═══════════ */
+.v2 { --vfont: var(--f-instrument); background:var(--wall); color:var(--ink); }
+.v2 .mh nav { color:var(--mid); }
+.v2 .mh .join { background:var(--ink); color:var(--wall); }
+.v2-hero { position:relative; padding:0 var(--gutter); }
+.v2-hero .room { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); align-items:center; gap:clamp(20px,4vw,60px); min-height:min(90svh,880px); }
+.v2-hero h1 { font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:clamp(52px,8.6vw,140px); line-height:.9; letter-spacing:-.02em; margin:20px 0 24px; }
+.v2-hero h1 em { font-style:italic; color:var(--green); }
+.v2-hero p { max-width:38ch; font-size:clamp(17px,1.4vw,19px); line-height:1.55; color:var(--mid); margin:0 0 28px; }
+.v2 .btn.ink { background:var(--ink); color:var(--wall); }
+.v2 .btn.line { border:1px solid var(--ink); color:var(--ink); }
+.fissure svg { width:100%; height:auto; max-height:84svh; display:block; overflow:visible; }
+.fissure .layer, .fissure .inside { transform-box:view-box; transform-origin:50% 50%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fissure .layer { animation: strata linear both; animation-timeline: view(); animation-range: cover 10% cover 90%; }
+    .fissure .inside { animation: deepen linear both; animation-timeline: view(); animation-range: cover 10% cover 90%; }
+    @keyframes strata { from { transform: translateY(calc(var(--i) * 6px)); } to { transform: translateY(calc(var(--i) * -6px)); } }
+    @keyframes deepen { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+  }
 }
-
-/* ═════════════ C · LIVING ARCHIVE (hybrid, field log) ═════════════ */
-.vc { --dim: #5a5a52; background: var(--paper); color: var(--ink); color-scheme: light; }
-.vc .mh { border-color: var(--border); }
-.vc-hero, .vc-card.dark { --dim: #9a9a8e; }
-.vc-hero { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); min-height: 560px; background: var(--night); color: var(--paper); }
-.vc-hero-media { position: relative; overflow: hidden; }
-.vc-hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.vc-hero-media .scan { position: absolute; left: 0; right: 0; height: 30%; top: -30%; background: linear-gradient(180deg, transparent, rgba(201,211,106,.18) 85%, rgba(201,211,106,.7) 100%); animation: scan 5.5s var(--ease-out) infinite; mix-blend-mode: screen; }
-@keyframes scan { to { transform: translateY(440%); } }
-.vc-tag { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 6px; }
-.vc-tag .chip { background: rgba(13,15,12,.7); color: var(--lichen); }
-.vc-hero-text { position: relative; overflow: hidden; padding: 48px var(--gutter-r) 40px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
-.vc-hero-text .contours { opacity: .5; }
-.vc-hero-text > * { position: relative; }
-.vc-hero h1 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(40px, 5.6vw, 84px); line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
-.vc-hero h1 em { font-style: normal; color: var(--lichen); }
-.vc-hero p { margin: 0; max-width: 40ch; color: rgba(240,237,230,.72); line-height: 1.6; }
-.vc-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--night-line); }
-.vc-stats div { padding: 14px 12px 0 0; }
-.vc-stats b { display: block; font-family: var(--f-display); font-weight: 300; font-size: 34px; letter-spacing: -.02em; }
-.vc-stats span { color: var(--dim); }
-.vc-sechead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; padding-block: 56px 20px; }
-.vc-sechead h2 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(30px, 4vw, 48px); letter-spacing: -.025em; }
-.vc-sechead p { margin: 0; color: var(--mid); max-width: 48ch; line-height: 1.6; font-size: 14px; }
-.vc-board { columns: 4 220px; column-gap: 14px; }
-.vc-card { break-inside: avoid; margin: 0 0 14px; background: #fbfaf6; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; transition: transform .35s var(--ease-out), box-shadow .35s var(--ease-out); }
-.vc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px -18px rgba(24,24,22,.45); }
-.vc-card img { width: 100%; object-fit: cover; }
-.vc-card .b { padding: 12px 12px 14px; display: grid; gap: 8px; }
-.vc-card h3 { margin: 0; font-size: 15px; font-weight: 500; }
-.vc-card .sci { font-style: italic; color: var(--mid); font-size: 13px; }
-.vc-card .lin { display: flex; flex-wrap: wrap; gap: 3px; }
-.vc-card .lin span { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .03em; padding: 2px 5px; background: #ebe8df; border-radius: 2px; color: var(--mid); }
-.vc-card .lin span:last-child { background: var(--green); color: var(--paper); }
-.vc-card .by { display: flex; justify-content: space-between; gap: 8px; color: var(--dim); }
-.vc-card .conf { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 8px; align-items: center; color: var(--dim); }
-.vc-card .conf i { height: 3px; background: #e4e1d8; position: relative; }
-.vc-card .conf i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--c); background: var(--green); }
-.vc-card.pending .conf i::after { background: #a4450e; }
-.vc-card.pending .lin span:last-child { background: transparent; color: #a4450e; border: 1px dashed #a4450e; }
-.vc-card.dark { background: var(--night); color: var(--paper); border-color: var(--night); }
-.vc-card.dark .b { padding: 16px; }
-.vc-card.dark p { margin: 0; font-size: 14px; line-height: 1.55; color: rgba(240,237,230,.75); }
-.vc-pipe { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 1px solid var(--ink); }
-.vc-col { padding: 16px 16px 24px 0; border-right: 1px solid var(--border); min-width: 0; }
-.vc-col + .vc-col { padding-left: 16px; }
-.vc-col:last-child { border-right: 0; }
-.vc-col > span { display: block; color: var(--dim); margin-bottom: 14px; }
-.vc-item { border: 1px solid var(--border); background: #fbfaf6; padding: 12px; display: grid; gap: 8px; border-radius: 3px; }
-.vc-item h3 { margin: 0; font-size: 14px; font-weight: 500; }
-.vc-item p { margin: 0; font-size: 13px; color: var(--mid); line-height: 1.5; }
-.vc-item.ghost { border-style: dashed; background: transparent; color: var(--dim); }
-.vc .chip.live { color: var(--green); }
-.vc .chip.test { color: #a4450e; }
-.vc .chip.proto { color: #5f6b18; }
-.vc-cta { margin-top: 64px; background: var(--green); color: var(--paper); display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center; padding-block: 36px; }
-.vc-cta h2 { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.02em; }
-.vc-cta p { margin: 8px 0 0; color: rgba(240,237,230,.75); }
-.vc-slots { display: flex; gap: 8px; align-items: center; }
-.vc-slots i { width: 40px; height: 40px; border: 1px solid rgba(240,237,230,.4); display: grid; place-items: center; font-style: normal; font-family: var(--f-mono); }
-.vc-btn { background: var(--paper); color: var(--ink); border: 0; padding: 14px 20px; border-radius: 2px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
-.vc-btn:hover { background: var(--lichen); }
-.vc-foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 16px; color: var(--dim); }
-@media (max-width: 860px) {
-  .vc-hero { grid-template-columns: 1fr; }
-  .vc-hero-media { min-height: 300px; }
-  .vc-hero-text { padding: 32px var(--gutter-r) 32px var(--gutter); }
-  .vc-pipe { grid-template-columns: 1fr 1fr; }
-  .vc-col:nth-child(2) { border-right: 0; }
-  .vc-col:nth-child(3) { padding-left: 0; }
-  .vc-cta { grid-template-columns: 1fr; }
+.placard { display:grid; gap:3px; font-size:13px; color:var(--mid); padding:0 0 16px; justify-items:end; text-align:right; }
+.placard .mono { color:var(--mid); }
+.floor { height:clamp(60px,9vw,120px); margin:0 calc(var(--gutter) * -1); background:linear-gradient(180deg, #e6e2d8, #d9d4c8); border-top:1px solid #cfc9bb; position:relative; overflow:hidden; }
+.floor::after { content:""; position:absolute; left:56%; top:0; width:22%; height:100%; transform:skewX(-24deg); background:linear-gradient(180deg, rgba(24,24,22,.16), transparent); filter:blur(10px); }
+.v2-room { padding:clamp(60px,9vw,130px) var(--gutter); }
+.v2-room header { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 28px; align-items:baseline; margin-bottom:clamp(36px,6vw,80px); }
+.v2-room header .mono { color:var(--mid); }
+.v2-room h2 { font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:clamp(38px,5.6vw,80px); line-height:1; letter-spacing:-.015em; margin:0; }
+.v2-room h2 em { color:var(--green); }
+.hang { display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:clamp(16px,2.4vw,36px); align-items:start; }
+.work { display:grid; gap:14px; margin:0; }
+.work .frame { position:relative; overflow:hidden; background:#e2ded4; }
+.work .frame img { width:100%; height:100%; object-fit:cover; transition:transform 1.6s var(--ease-organic); }
+.work:hover .frame img { transform:scale(1.04); }
+.work.a { grid-column:1 / span 5; }
+.work.a .frame { aspect-ratio:4/5; clip-path:url(#cut-a); }
+.work.b { grid-column:7 / span 6; margin-top:clamp(40px,10vw,160px); }
+.work.b .frame { aspect-ratio:16/10; border-radius:999px; }
+.work.c { grid-column:2 / span 4; margin-top:clamp(20px,4vw,60px); }
+.work.c .frame { aspect-ratio:1; border-radius:50%; }
+.work.d { grid-column:8 / span 5; margin-top:clamp(20px,4vw,60px); }
+.work.d .frame { aspect-ratio:3/4; border-radius:999px 999px 0 0; }
+.tag { display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 14px; font-size:13.5px; line-height:1.45; color:var(--mid); align-items:center; }
+.tag b { grid-column:1 / -1; font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:26px; color:var(--ink); letter-spacing:-.01em; }
+.tag b i { color:var(--green); }
+.tag .mono { font-size:10.5px; color:var(--mid); }
+.v2 .chip { color:var(--green); }
+.v2 .chip.test { color:var(--rust); }
+.v2 .chip.idle { color:var(--mid); }
+@media (max-width:860px) {
+  .v2-hero .room { grid-template-columns:1fr; min-height:0; padding:20px 0 20px; }
+  .placard { justify-items:start; text-align:left; }
+  .hang { grid-template-columns:1fr; } .work.a,.work.b,.work.c,.work.d { grid-column:auto; margin-top:0; }
+  .work.c .frame { max-width:360px; }
+  .v2-room header { grid-template-columns:1fr; }
 }
-@media (max-width: 480px) { .vc-pipe { grid-template-columns: 1fr; } .vc-col, .vc-col + .vc-col { padding-left: 0; border-right: 0; } }
+.slices { position:relative; margin:0 var(--gutter) clamp(60px,9vw,120px); border-radius:clamp(20px,3vw,36px); background:#121310; color:var(--wall); overflow:hidden; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); min-height:520px; }
+.slices svg { width:100%; height:100%; display:block; }
+.slices svg g { transform-origin:300px 280px; animation:spin 240s linear infinite; }
+.slices .txt { padding:clamp(32px,5vw,72px); display:grid; align-content:center; justify-items:start; gap:18px; position:relative; z-index:1; }
+.slices h2 { font-family:var(--type-override, var(--vfont)); font-weight:400; font-size:clamp(36px,4.6vw,64px); line-height:1; margin:0; }
+.slices h2 em { color:var(--lichen); }
+.slices p { margin:0; color:#b9b6ad; line-height:1.55; max-width:42ch; }
+.slices .mono { color:#b9b6ad; }
+.slices .btn { background:var(--wall); color:var(--ink); }
+@media (max-width:760px) { .slices { grid-template-columns:1fr; } .slices svg { height:280px; } }
 
-/* Annotation used in every direction to explain the design choice */
-.why { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 16px; padding: 18px var(--gutter-r) 22px var(--gutter); background: #1d211b; color: rgba(240,237,230,.8); border-top: 1px solid var(--night-line); font-size: 14px; line-height: 1.55; }
-.why b { color: var(--accent); font-weight: 400; }
-.why ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+/* ═══════════ 3 · CORRIDOR — walk-through glasshouse ═══════════ */
+.v3 { --vfont: var(--f-bricolage); background:#0e1611; color:var(--mist); }
+.v3 .mh { position:absolute; left:0; right:0; top:0; }
+.v3 .mh .join { background:var(--lichen); color:var(--moss-0); }
+.v3 .mh nav { color:var(--mist-dim); }
+.v3-intro { position:relative; min-height:88svh; display:grid; align-content:end; padding:120px var(--gutter) clamp(40px,6vw,80px); overflow:hidden; }
+.v3-intro .bg { position:absolute; inset:0; }
+.v3-intro .bg img { width:100%; height:100%; object-fit:cover; filter:saturate(.7) hue-rotate(-8deg) brightness(.55); }
+.v3-intro .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,22,17,.2), rgba(14,22,17,.35) 50%, #0e1611 96%), radial-gradient(60% 40% at 50% 0%, rgba(231,239,226,.25), transparent 70%); }
+.v3-intro h1 { position:relative; font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(54px,10vw,168px); line-height:.86; letter-spacing:-.04em; margin:0 0 24px; font-variation-settings:"wdth" 78; transition:font-variation-settings 1.2s var(--ease-organic); }
+.v3-intro h1:hover { font-variation-settings:"wdth" 100; }
+.v3-intro h1 span { display:block; font-weight:600; color:var(--lichen); }
+.v3-intro .row { position:relative; display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:end; }
+.v3-intro p { max-width:42ch; color:var(--mist-dim); line-height:1.55; margin:0; font-size:18px; }
+.scrollcue { display:flex; align-items:center; gap:10px; color:var(--mist-dim); }
+.scrollcue i { width:1px; height:46px; background:linear-gradient(var(--mist), transparent); animation:breathe 3s var(--ease-organic) infinite; transform-origin:top; }
+
+/* corridor: calm stack by default, 3D walk where scroll timelines exist */
+.corridor { position:relative; padding:20px var(--gutter) 80px; }
+.corridor .stage { position:relative; }
+.corridor .world { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:20px; }
+.corridor .deco, .corridor .hud { display:none; }
+.pane { position:relative; padding:28px; border-radius:28px 28px 6px 6px; background:linear-gradient(160deg, rgba(231,239,226,.12), rgba(231,239,226,.03)); border:1px solid rgba(231,239,226,.22); color:var(--mist); display:grid; gap:12px; align-content:start; justify-items:start; }
+.pane .n { font:500 12px var(--f-mono); color:var(--lichen); letter-spacing:.08em; }
+.pane h3 { font-family:var(--type-override, var(--vfont)); font-weight:500; font-size:32px; line-height:1; letter-spacing:-.02em; margin:0; }
+.pane p { margin:0; color:var(--mist-dim); line-height:1.5; font-size:15px; }
+.pane img { border-radius:18px; aspect-ratio:16/10; object-fit:cover; width:100%; }
+.pane .chip { color:var(--lichen); }
+.pane .chip.test { color:var(--accent); }
+@supports (animation-timeline: view()) {
+@media (prefers-reduced-motion: no-preference) and (min-width: 760px) {
+  .corridor { height:560vh; padding:0; view-timeline-name:--walk; }
+  .corridor .stage { position:sticky; top:0; height:100vh; overflow:hidden; perspective:900px; perspective-origin:50% 42%; }
+  .corridor .world { display:block; position:absolute; inset:0; transform-style:preserve-3d; animation:walk linear both; animation-timeline:--walk; animation-range:contain 0% contain 100%; }
+  @keyframes walk { from { transform:translateZ(0); } to { transform:translateZ(3300px); } }
+  .corridor .deco { display:block; position:absolute; left:50%; top:50%; transform-style:preserve-3d; }
+  .floorplane { position:absolute; width:1400px; height:5200px; left:-700px; top:-2600px; transform:translateY(360px) rotateX(90deg); background:
+      repeating-linear-gradient(180deg, transparent 0 640px, rgba(231,239,226,.10) 640px 642px),
+      linear-gradient(0deg, #0b120d, #2a3a2c); }
+  .ceil { position:absolute; width:1400px; height:5200px; left:-700px; top:-2600px; transform:translateY(-380px) rotateX(90deg); background:
+      radial-gradient(9% 2.2% at 26% 10%, rgba(240,245,235,.5), transparent 75%), radial-gradient(9% 2.2% at 74% 10%, rgba(240,245,235,.5), transparent 75%),
+      radial-gradient(9% 2.2% at 26% 30%, rgba(240,245,235,.6), transparent 75%), radial-gradient(9% 2.2% at 74% 30%, rgba(240,245,235,.6), transparent 75%),
+      radial-gradient(9% 2.2% at 26% 50%, rgba(240,245,235,.7), transparent 75%), radial-gradient(9% 2.2% at 74% 50%, rgba(240,245,235,.7), transparent 75%),
+      radial-gradient(9% 2.2% at 26% 70%, rgba(240,245,235,.8), transparent 75%), radial-gradient(9% 2.2% at 74% 70%, rgba(240,245,235,.8), transparent 75%),
+      radial-gradient(9% 2.2% at 26% 90%, rgba(240,245,235,.9), transparent 75%), radial-gradient(9% 2.2% at 74% 90%, rgba(240,245,235,.9), transparent 75%),
+      #18231b; }
+  .wall { position:absolute; width:5200px; height:760px; top:-380px; left:-2600px; background:url(img/hero.jpg) center/900px auto repeat-x; filter:brightness(.72) saturate(.85) hue-rotate(-10deg); }
+  .wall::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(231,239,226,.18) 0 2px, transparent 2px 520px), linear-gradient(180deg, rgba(14,22,17,.35), transparent 30%, rgba(14,22,17,.55)); }
+  .wall.l { transform:translateX(-700px) rotateY(90deg); }
+  .wall.r { transform:translateX(700px) rotateY(-90deg); }
+  .fog { position:absolute; width:1800px; height:1000px; left:-900px; top:-500px; transform:translateZ(-2600px); background:radial-gradient(closest-side, rgba(200,220,195,.55), rgba(14,22,17,0)); }
+  .pane { position:absolute; left:50%; top:50%; width:420px; margin:-220px 0 0 -210px; background:linear-gradient(160deg, rgba(20,32,23,.94), rgba(14,22,17,.9)); box-shadow:0 0 0 1px rgba(231,239,226,.25), 0 40px 80px -30px rgba(0,0,0,.6); }
+  .pane:nth-of-type(odd)  { transform:translate3d(-300px,0,calc(var(--z) * -1px)) rotateY(22deg); }
+  .pane:nth-of-type(even) { transform:translate3d(300px,0,calc(var(--z) * -1px)) rotateY(-22deg); }
+  .corridor .hud { display:flex; position:absolute; left:var(--gutter); bottom:24px; z-index:5; gap:14px; align-items:center; color:var(--mist-dim); }
+  .corridor .hud .bar { width:160px; height:2px; background:rgba(231,239,226,.2); border-radius:2px; overflow:hidden; }
+  .corridor .hud .bar i { display:block; height:100%; background:var(--lichen); transform-origin:left; animation:prog linear both; animation-timeline:--walk; animation-range:contain 0% contain 100%; }
+  @keyframes prog { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+}}
+.v3-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:radial-gradient(80% 120% at 50% 0%, rgba(201,211,106,.12), transparent 60%); }
+.v3-end h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 16px; }
+.v3-end h2 b { font-weight:600; color:var(--lichen); }
+.v3-end p { margin:0; color:var(--mist-dim); max-width:46ch; line-height:1.55; }
+@media (max-width:720px) { .v3-end { grid-template-columns:1fr; } }
 </style>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><clipPath id="cut-a" clipPathUnits="objectBoundingBox"><path id="cut-a-path" d="M0,0H1V1H0Z"/></clipPath></defs>
+</svg>
+
 <div class="switch">
-  <span class="mono switch-label">Seamount · field tester mocks</span>
   <nav aria-label="Design directions">
-    <a href="#specimen" data-route="specimen">A · Specimen sheet</a>
-    <a href="#nightlab" data-route="nightlab">B · Night lab</a>
-    <a href="#archive" data-route="archive">C · Living archive</a>
+    <a href="#vitrine" data-route="vitrine">1 · Vitrine</a>
+    <a href="#fissure" data-route="fissure">2 · Fissure</a>
+    <a href="#corridor" data-route="corridor">3 · Corridor</a>
   </nav>
-  <span class="switch-note">Hover photos on desktop for the reticle. Everything is real site copy except cards marked “example”.</span>
+  <span class="sp"></span>
+  <label>Display type
+    <select id="typepick">
+      <option value="auto">Direction default</option>
+      <option value="fraunces">Fraunces (soft serif)</option>
+      <option value="instrument">Instrument Serif</option>
+      <option value="bricolage">Bricolage Grotesque</option>
+      <option value="funnel">Funnel Display (current)</option>
+    </select>
+  </label>
+  <button type="button" id="pause" aria-pressed="false">Pause motion</button>
 </div>
 
-<!-- ═══════════ A ═══════════ -->
-<main class="va" id="v-specimen" data-view>
-  <div class="mh"><span class="wm">Seamount</span><div class="r"><div class="navl"><span>Program</span><span>What's new</span><span>Contact</span></div><span class="join mono">Expeditions</span><span class="join">Join</span></div></div>
+<!-- ═══════════ 1 · VITRINE ═══════════ -->
+<main class="v1" id="v-vitrine" data-view>
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="mh"><span class="wm">Seamount</span><nav><span>Program</span><span>Expeditions</span><span>What's new</span></nav><span class="join">Join</span></div>
 
-  <section class="wrap va-hero">
-    <div class="va-plate">
-      <div class="va-figure" data-reticle data-lat="46.52" data-lon="8.01">
-        <img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" fetchpriority="high">
-        <span class="reg r1"></span><span class="reg r2"></span><span class="reg r3"></span><span class="reg r4"></span>
-        <div class="va-callout mono" style="left:18%;top:30%"><i></i><b></b><span>Aquatic grass · ID pending</span></div>
-        <div class="va-callout mono c2" style="left:52%;top:68%"><i></i><b></b><span>Flow · fast, clear</span></div>
-        <div class="reticle"><span class="rx"></span><span class="ry"></span><span class="rbox"></span><span class="rread mono tnum"></span></div>
-      </div>
-      <aside class="va-side">
-        <div><span class="va-k mono">Plate</span><span class="va-v mono tnum">SMNT-FT · 001</span></div>
-        <div><span class="va-k mono">Location</span><span class="va-v">Aare River, Swiss Alps</span></div>
-        <div><span class="va-k mono">Coordinates</span><span class="va-v mono tnum">46.52°N · 8.01°E</span></div>
-        <div><span class="va-k mono">Program</span><span class="chip live">Active · West Europe</span></div>
-        <div><span class="va-k mono">Observed</span><span class="va-v mono tnum" data-clock>--:--:-- UTC</span></div>
-      </aside>
-    </div>
-    <div class="va-title">
-      <h1>The lab is out there. <em>Here's how it works.</em></h1>
+  <section class="v1-hero">
+    <div class="mist" aria-hidden="true"></div>
+    <div class="v1-title">
+      <span class="chip" style="color:var(--lichen)">Field tester program · open</span>
+      <h1><span class="soft">The lab</span> is <em>out there.</em></h1>
       <p>A small group with early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.</p>
+      <div class="btns"><a class="btn lichen" href="#vitrine">Join the field testers</a><a class="btn ghost" href="#vitrine">See the expedition</a></div>
+    </div>
+    <div class="figure">
+      <div class="vitrine"><img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" fetchpriority="high"></div>
+      <span class="sensor" style="left:-4%;top:34%"><i></i><span data-sensor="rh">RH 86%</span></span>
+      <span class="sensor s2" style="right:-3%;top:58%"><i></i><span data-sensor="t">11.4 °C</span></span>
+      <span class="sensor" style="left:8%;bottom:6%"><i></i>Specimen 001 · ID pending</span>
     </div>
   </section>
 
-  <section class="wrap va-sec reveal">
-    <header><span class="mono" style="color:var(--dim)">Protocol</span><h2>What you get</h2></header>
-    <div>
-      <div class="va-proto"><span class="id mono tnum">P-01</span><div><h3>Early access to new products</h3><p>Hear about upcoming pieces before public release. Pre-purchase before they go live.</p></div><span class="chip live">Running</span></div>
-      <div class="va-proto"><span class="id mono tnum">P-02</span><div><h3>Behind the scenes</h3><p>Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output.</p></div><span class="chip live">Logging</span></div>
-      <div class="va-proto"><span class="id mono tnum">P-03</span><div><h3>Prototype testing</h3><p>When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work.</p></div><span class="chip test">In test</span></div>
+  <section class="v1-sec">
+    <header class="reveal"><h2>Now on <em>exhibit</em></h2><p>Every piece is shown at the stage it's really at. Nothing here is finished until the field says so.</p></header>
+    <div class="exhibits">
+      <article class="exhibit reveal">
+        <div class="case"><img src="img/runner.jpg" alt="Oreamnos base layer prototype" loading="lazy"><span class="chip">In test</span></div>
+        <div class="walllabel"><b>Oreamnos Base Layer</b><span>Prototype 03. Fabric blend: to decide.</span><span class="mono">On loan from the field · Vallandry, Sept 2026</span></div>
+      </article>
+      <article class="exhibit reveal">
+        <div class="case"><img src="img/peaks.jpg" alt="Dolomite peaks above the tree line" loading="lazy"><span class="chip">Live</span></div>
+        <div class="walllabel"><b>Vallandry expedition</b><span>Testers on the trail, logging conditions and fit.</span><span class="mono">Room 2 · West Europe</span></div>
+      </article>
+      <article class="exhibit reveal">
+        <div class="case"><img src="img/chapel.jpg" alt="Walkers on a path toward a mountain chapel" loading="lazy"><span class="chip idle" style="color:var(--mist-dim)">Notebook</span></div>
+        <div class="walllabel"><b>Behind the scenes</b><span>Materials we tried, and the ones that didn't work.</span><span class="mono">Ongoing</span></div>
+      </article>
     </div>
   </section>
 
-  <section class="wrap va-sec reveal">
-    <header><span class="mono" style="color:var(--dim)">Specimen</span><h2>What's new</h2></header>
-    <div class="va-spec">
-      <figure data-reticle data-lat="51.60" data-lon="-0.07">
-        <img src="img/runner.jpg" alt="Runner wearing the Oreamnos Base Layer on a rocky moor" loading="lazy">
-        <div class="reticle"><span class="rx"></span><span class="ry"></span><span class="rbox"></span><span class="rread mono tnum"></span></div>
-        <figcaption class="mono"><span>Fig. 2 · Oreamnos Base Layer</span><span>Early access</span></figcaption>
-      </figure>
+  <section class="v1-sec">
+    <header class="reveal"><h2>The <em>field log</em></h2><p>What testers find on the trail, identified with care. When we're not sure of the species, we say so and stop at genus or family.</p></header>
+    <div class="dishes">
+      <div class="dish reveal"><div class="plate"><svg viewBox="0 0 200 200" data-specimen="11" aria-hidden="true"></svg></div><h3><i>Larix decidua</i></h3><p>European larch. Example entry.</p><span class="lineage">Plantae → Pinophyta → Pinopsida → Pinales → Pinaceae → <b>Larix</b></span></div>
+      <div class="dish reveal"><div class="plate"><svg viewBox="0 0 200 200" data-specimen="29" aria-hidden="true"></svg></div><h3>Aquatic grass</h3><p>Under review. Identified to family only.</p><span class="lineage">Plantae → Tracheophyta → Liliopsida → Poales → <b>Poaceae</b></span></div>
+      <div class="dish reveal"><div class="plate"><svg viewBox="0 0 200 200" data-specimen="47" aria-hidden="true"></svg></div><h3>Alpine meadow</h3><p>Habitat note, 1,900 m. Example entry.</p><span class="lineage">Habitat · <b>observed</b></span></div>
+    </div>
+  </section>
+
+  <section class="v1-cta reveal">
+    <div class="blob" aria-hidden="true"></div>
+    <div><h2>Step inside the lab.</h2><p>Get early access, see how things are made, and test what isn't finished yet. Honest feedback welcome, including the parts that don't work.</p></div>
+    <div class="btns"><a class="btn lichen" href="#vitrine">Join the field testers</a></div>
+  </section>
+
+  <aside class="why"><b>Why</b><ul>
+    <li>Night greenhouse: photos sit behind “glass” (arched vitrines, green tint, condensation grain, reflections), like the moss cube and the cylinder terrarium.</li>
+    <li>Alive, but cheap to run: the mist drifts, the photo breathes, sensors pulse, specimens turn slowly, and a soft lamp follows your cursor. Only transform and opacity animate, apart from one headline that softens its letterforms.</li>
+    <li>Fraunces, with its SOFT and WONK axes, gives rounded, slightly irregular letters. Body text stays in Funnel Sans so the brand carries over.</li>
+    <li>Gallery wall labels replace product cards, and every label states the real stage (in test, live, notebook).</li>
+  </ul></aside>
+</main>
+
+<!-- ═══════════ 2 · FISSURE ═══════════ -->
+<main class="v2" id="v-fissure" data-view>
+  <div class="mh"><span class="wm">Seamount</span><nav><span>Program</span><span>Expeditions</span><span>What's new</span></nav><span class="join">Join</span></div>
+
+  <section class="v2-hero">
+    <div class="room">
       <div>
-        <table class="va-table">
-          <tr><th class="mono">Name</th><td>Oreamnos Base Layer</td></tr>
-          <tr><th class="mono">Inspired by</th><td>Mountain goats and how they manage heat at altitude</td></tr>
-          <tr><th class="mono">Status</th><td><span class="chip live">Released</span></td></tr>
-          <tr><th class="mono">Next</th><td><span class="chip test">Next piece in development</span></td></tr>
-        </table>
-        <button class="va-btn" type="button">View product →</button>
+        <span class="chip">Field tester program · open</span>
+        <h1>The lab is <em>out there.</em></h1>
+        <p>A small group with early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.</p>
+        <div class="btns"><a class="btn ink" href="#fissure">Join the field testers</a><a class="btn line" href="#fissure">See the expedition</a></div>
       </div>
+      <div class="fissure"><svg id="fissure" viewBox="0 0 1000 1100" role="img" aria-label="An opening in the gallery wall, cut in stepped contour layers, showing mountain peaks"></svg></div>
+    </div>
+    <div class="placard"><span class="mono">Installation 01</span><span>Opening onto the Dolomites. Paper wall, nine strata.</span></div>
+    <div class="floor" aria-hidden="true"></div>
+  </section>
+
+  <section class="v2-room">
+    <header class="reveal"><span class="mono">Room 2 · In test</span><h2>Work in <em>progress,</em> hung where you can see it.</h2></header>
+    <div class="hang">
+      <figure class="work a reveal"><div class="frame"><img src="img/runner.jpg" alt="Oreamnos base layer prototype" loading="lazy"></div>
+        <figcaption class="tag"><b>Oreamnos <i>Base Layer</i></b><span class="mono">Stage</span><span><span class="chip test">In test</span></span><span class="mono">Fabric</span><span>To decide</span><span class="mono">Tested</span><span>Vallandry, Sept 2026</span></figcaption></figure>
+      <figure class="work b reveal"><div class="frame"><img src="img/valley.jpg" alt="Chalet in a green alpine valley" loading="lazy"></div>
+        <figcaption class="tag"><b>Vallandry <i>expedition</i></b><span class="mono">Stage</span><span><span class="chip">Live</span></span><span class="mono">Where</span><span>Savoie, France</span></figcaption></figure>
+      <figure class="work c reveal"><div class="frame"><img src="img/testers.jpg" alt="Field testers on the trail" loading="lazy"></div>
+        <figcaption class="tag"><b>The testers</b><span class="mono">Who</span><span>Trail runners, hikers, naturalists</span></figcaption></figure>
+      <figure class="work d reveal"><div class="frame"><img src="img/trail.jpg" alt="Wide view of a trail with a mountain cross" loading="lazy"></div>
+        <figcaption class="tag"><b>Behind <i>the scenes</i></b><span class="mono">Stage</span><span><span class="chip idle">Notebook</span></span><span class="mono">What</span><span>Materials we tried, including the ones that failed</span></figcaption></figure>
     </div>
   </section>
 
-  <footer class="wrap va-foot mono"><span>Seamount Project · Field Tester Program</span><span class="tnum" data-elapsed>Session T+00:00:00</span></footer>
-  <div class="why"><b class="mono">Why A</b><ul><li>Keeps today's paper, ink and green. Lowest risk; the brand people already know.</li><li>The lab comes from structure: plates, figure numbers, protocol IDs, registration marks and a monospaced data voice.</li><li>Motion is limited to the reticle, status dots and scroll reveals.</li></ul></div>
+  <section class="slices reveal">
+    <svg id="slices" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="txt"><span class="mono">Field log</span><h2>Every find, <em>layer by layer.</em></h2><p>Species identified with their full lineage. When we're not sure, we stop at genus or family and say so.</p><a class="btn" href="#fissure">Open the field log</a></div>
+  </section>
+
+  <aside class="why"><b>Why</b><ul>
+    <li>Futuristic gallery: a pale wall, a floor line and a placard. The hero photo is seen through a fissure cut in stepped contour layers, taken from the layered-panel and rock-crack installations.</li>
+    <li>The strata are generated from noise, not drawn by hand, and they shift at different depths as you scroll. This is scroll-driven CSS with no JavaScript loop. It stays still where the feature isn't supported or reduced motion is on.</li>
+    <li>Frames vary in shape (cut, pill, circle, arch), so the wall feels curated rather than gridded. Labels read like museum tags.</li>
+    <li>Instrument Serif italic is soft and editorial. Funnel Sans handles everything functional.</li>
+  </ul></aside>
 </main>
 
-<!-- ═══════════ B ═══════════ -->
-<main class="vb" id="v-nightlab" data-view hidden>
-  <div class="mh"><span class="wm">Seamount</span><div class="r"><div class="navl"><span>Program</span><span>What's new</span><span>Contact</span></div><span class="join mono" style="color:var(--paper)">Expeditions</span><span class="join">Join</span></div></div>
-
-  <section class="vb-hero wrap">
-    <div class="drift"><canvas class="contours" data-contours data-color="rgba(240,237,230,0.16)" data-accent="rgba(255,128,48,0.55)"></canvas></div>
-    <div class="vb-hud mono tnum">
-      <span>Station · <b>Aare River, Swiss Alps</b></span>
-      <span>Pos · <b>46.52°N 8.01°E</b></span>
-      <span>Clock · <b data-clock>--:--:-- UTC</b></span>
-    </div>
-    <span class="vb-scope-label mono">Field view · 01</span>
-    <div class="vb-scope" data-reticle data-lat="46.52" data-lon="8.01">
-      <img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" fetchpriority="high">
-      <span class="sweep"></span>
-      <div class="reticle"><span class="rx"></span><span class="ry"></span><span class="rbox"></span><span class="rread mono tnum"></span></div>
-    </div>
+<!-- ═══════════ 3 · CORRIDOR ═══════════ -->
+<main class="v3" id="v-corridor" data-view>
+  <div class="mh"><span class="wm">Seamount</span><nav><span>Program</span><span>Expeditions</span><span>What's new</span></nav><span class="join">Join</span></div>
+  <section class="v3-intro">
+    <div class="bg"><img src="img/hero.jpg" alt=""></div>
     <h1>The lab is <span>out there.</span></h1>
-    <div class="vb-sub">
-      <p>Seamount Field Tester Program. Early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.</p>
-      <button class="vb-btn" type="button">Join the field testers →</button>
-    </div>
+    <div class="row"><p>Walk through the program, one glasshouse at a time. Each room is something we're working on right now.</p><span class="scrollcue mono"><i></i>Scroll to walk in</span></div>
   </section>
 
-  <div class="vb-ticker mono" aria-hidden="true"><div>
-    <span><b>●</b> Program active · West Europe</span><span>Last expedition · Vallandry, French Alps · 1800 m</span><span>Invitations per member · 2</span><span>Nature doesn't care. You do.</span>
-    <span><b>●</b> Program active · West Europe</span><span>Last expedition · Vallandry, French Alps · 1800 m</span><span>Invitations per member · 2</span><span>Nature doesn't care. You do.</span>
-  </div></div>
-
-  <section class="wrap vb-grid">
-    <article class="vb-cell reveal"><span class="chip live">Running</span><h3>Early access</h3><p>Hear about upcoming pieces before public release. Pre-purchase before they go live.</p><span class="meter"><i style="transform:scaleX(.82)"></i></span></article>
-    <article class="vb-cell reveal"><span class="chip live">Logging</span><h3>Behind the scenes</h3><p>Materials we're testing, organisms we're studying, things that haven't worked yet.</p><span class="meter"><i style="transform:scaleX(.6)"></i></span></article>
-    <article class="vb-cell reveal"><span class="chip test">In test</span><h3>Prototype testing</h3><p>Unfinished gear that needs real conditions. Honest feedback, including the parts that don't work.</p><span class="meter"><i style="transform:scaleX(.34)"></i></span></article>
-  </section>
-
-  <section class="wrap vb-exam">
-    <div class="vb-exam-fig" id="vb-fig">
-      <img src="img/runner.jpg" alt="Runner wearing the Oreamnos Base Layer on a rocky moor" loading="lazy">
-      <span class="thermal"></span>
-      <span class="reg r1"></span><span class="reg r2"></span>
-      <button class="vb-toggle mono" type="button" aria-pressed="false" id="vb-thermal">Thermal view</button>
-    </div>
-    <div class="vb-exam-body reveal">
-      <span class="mono" style="color:var(--dim)">Under examination</span>
-      <h2>Oreamnos Base Layer</h2>
-      <p>Our first technical base layer, inspired by mountain goats that use thermal regulation strategies to survive at altitude. Built for the conditions where most gear gives up.</p>
-      <div class="vb-log mono tnum">
-        <div><span>Status</span><span style="color:var(--lichen)">Released · early access</span></div>
-        <div><span>Theme</span><span>Living systems · altitude</span></div>
-        <div><span>Next</span><span style="color:var(--accent)">New piece in development</span></div>
+  <section class="corridor">
+    <div class="stage">
+      <div class="world">
+        <div class="deco" aria-hidden="true"><div class="floorplane"></div><div class="ceil"></div><div class="wall l"></div><div class="wall r"></div><div class="fog"></div></div>
+        <article class="pane" style="--z:200"><span class="n">ROOM 01 · IDEA</span><h3>What you get</h3><p>Early access to new products, the process behind them, and first call on prototypes.</p><span class="chip">Open</span></article>
+        <article class="pane" style="--z:850"><span class="n">ROOM 02 · PROTOTYPE</span><img src="img/runner.jpg" alt="Oreamnos base layer prototype" loading="lazy"><h3>Oreamnos Base Layer</h3><p>Prototype 03. Fabric blend: to decide.</p><span class="chip test">In test</span></article>
+        <article class="pane" style="--z:1500"><span class="n">ROOM 03 · EXPEDITION</span><img src="img/peaks.jpg" alt="Dolomite peaks" loading="lazy"><h3>Vallandry, Sept 2026</h3><p>Testers on the trail, logging conditions, fit and what breaks.</p><span class="chip">Live</span></article>
+        <article class="pane" style="--z:2150"><span class="n">ROOM 04 · FIELD LOG</span><h3>Every find, named carefully</h3><p>Full lineage when we're sure; genus or family when we're not.</p><span class="chip">Logging</span></article>
+        <article class="pane" style="--z:2800"><span class="n">ROOM 05 · YOU</span><h3>Step inside</h3><p>Honest feedback, including the parts that don't work.</p><a class="btn lichen" href="#corridor">Join the field testers</a></article>
       </div>
-      <a class="vb-link mono" href="#nightlab" data-noop>View product →</a>
+      <div class="hud mono"><span>Glasshouse</span><span class="bar"><i></i></span><span>5 rooms</span></div>
     </div>
   </section>
 
-  <footer class="wrap vb-foot mono"><span>Seamount Project · Field Tester Program</span><span class="tnum" data-elapsed>Session T+00:00:00</span></footer>
-  <div class="why"><b class="mono">Why B</b><ul><li>Closest to the Brand Identity mood board: dark field, contour lines, scopes, thermal colour on living subjects.</li><li>Brand orange becomes the thermal accent; a lichen green marks “live”. Paper stays for text.</li><li>Most atmosphere, most risk: needs care so it reads as nature first, not sci‑fi. Contours are drawn once and moved with transforms only.</li></ul></div>
-</main>
-
-<!-- ═══════════ C ═══════════ -->
-<main class="vc" id="v-archive" data-view hidden>
-  <div class="mh"><span class="wm">Seamount</span><div class="r"><div class="navl"><span>Program</span><span>Field log</span><span>In the lab</span></div><span class="join mono">Expeditions</span><span class="join">Join</span></div></div>
-
-  <section class="vc-hero">
-    <div class="vc-hero-media" data-reticle data-lat="45.51" data-lon="6.68">
-      <img src="img/chapel.jpg" alt="Two field testers walking up a dry grass path towards a chapel" fetchpriority="high">
-      <span class="scan"></span>
-      <div class="vc-tag"><span class="chip live">Last expedition · Vallandry</span><span class="chip mono" style="color:var(--paper)">45.51°N · 6.68°E · 1930 m</span></div>
-      <div class="reticle"><span class="rx"></span><span class="ry"></span><span class="rbox"></span><span class="rread mono tnum"></span></div>
-    </div>
-    <div class="vc-hero-text">
-      <canvas class="contours" data-contours data-color="rgba(201,211,106,0.18)"></canvas>
-      <span class="mono" style="color:var(--dim)">Seamount · Field Tester Program · <span data-clock class="tnum">--:--:-- UTC</span></span>
-      <div style="display:grid;gap:18px">
-        <h1>The lab is out there. <em>So is everything we're still testing.</em></h1>
-        <p>Early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.</p>
-      </div>
-      <div class="vc-stats mono tnum">
-        <div><b>1</b><span>Expedition logged</span></div>
-        <div><b>2</b><span>Invites each</span></div>
-        <div><b>3</b><span>Pieces in the lab</span></div>
-      </div>
-    </div>
+  <section class="v3-end">
+    <div><h2>You walked through <b>the lab.</b></h2><p>Get early access, see how things are made, and test what isn't finished yet.</p></div>
+    <div class="btns"><a class="btn lichen" href="#corridor">Join the field testers</a></div>
   </section>
 
-  <div class="wrap">
-    <header class="vc-sechead reveal">
-      <h2>Field log</h2>
-      <p>What field testers spotted on the last expedition. Each card is named from a recognition service, checked against GBIF, and stays at genus or family level when we're not sure.</p>
-    </header>
-    <div class="vc-board">
-      <article class="vc-card"><img src="img/trail.jpg" alt="Larch forest on the slope above the chapel" loading="lazy"><div class="b"><span class="chip live">Confirmed</span><h3>European larch</h3><span class="sci">Larix decidua</span><div class="lin"><span>Plantae</span><span>Pinophyta</span><span>Pinopsida</span><span>Pinales</span><span>Pinaceae</span><span>Larix</span></div><div class="conf mono"><span>Conf.</span><i style="--c:92%"></i><span>High</span></div><div class="by mono"><span>Logged by A. · 17:41</span><span>Example</span></div></div></article>
-      <article class="vc-card dark"><div class="b"><span class="mono" style="color:var(--lichen)">Habitat · Example</span><p>Open subalpine grassland on a shelf at 1930 m, larch forest above, the Aiguille Rouge rock face behind. Dry by late September.</p><span class="mono" style="color:var(--dim)">Vallandry · 26 Sep 2026</span></div></article>
-      <article class="vc-card pending"><img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" loading="lazy"><div class="b"><span class="chip test">Under review</span><h3>Aquatic grass</h3><span class="sci">Family level only</span><div class="lin"><span>Plantae</span><span>Tracheophyta</span><span>Liliopsida</span><span>Poales</span><span>Poaceae?</span></div><div class="conf mono"><span>Conf.</span><i style="--c:38%"></i><span>Low</span></div><div class="by mono"><span>Logged by M. · 11:02</span><span>Example</span></div></div></article>
-      <article class="vc-card"><img src="img/peaks.jpg" alt="Jagged limestone peaks with a snow-covered summit behind" loading="lazy"><div class="b"><span class="chip live">Landscape</span><h3>High limestone ridges</h3><div class="by mono"><span>Logged by A. · 09:15</span><span>Example</span></div></div></article>
-      <article class="vc-card"><img src="img/cross.jpg" alt="Wooden cross on the ridge above Vallandry" loading="lazy"><div class="b"><span class="chip idle">Place</span><h3>Cross on the ridge</h3><div class="by mono"><span>45.51°N 6.68°E</span><span>1930 m</span></div></div></article>
-      <article class="vc-card"><img src="img/testers.jpg" alt="Seamount field testers resting outside the chapel" loading="lazy"><div class="b"><span class="chip idle">Crew</span><h3>Field testers at the chapel</h3><div class="by mono"><span>26 Sep 2026</span><span>Vallandry</span></div></div></article>
-    </div>
-
-    <header class="vc-sechead reveal">
-      <h2>In the lab</h2>
-      <p>Where each piece stands. Field testers see things from the second column onwards.</p>
-    </header>
-    <div class="vc-pipe">
-      <div class="vc-col"><span class="mono">01 · Idea</span><div class="vc-item ghost"><p>Next ideas stay private until they reach a prototype.</p></div></div>
-      <div class="vc-col"><span class="mono">02 · Prototype</span><div class="vc-item"><span class="chip proto">Prototype</span><h3>Next piece</h3><p>Samples in progress. Field testers get first look.</p></div></div>
-      <div class="vc-col"><span class="mono">03 · In test</span><div class="vc-item ghost"><p>Nothing in the field right now. You'll hear when there is.</p></div></div>
-      <div class="vc-col"><span class="mono">04 · Released</span><div class="vc-item"><span class="chip live">Released</span><h3>Oreamnos Base Layer</h3><p>Inspired by mountain goats at altitude.</p></div></div>
-    </div>
-  </div>
-
-  <section class="vc-cta wrap">
-    <div><h2>Every field tester gets 2 invitations.</h2><p>Know someone who goes outside and would give useful feedback? Share the link.</p></div>
-    <div class="vc-slots"><i>1</i><i>2</i><button class="vc-btn" type="button">Invite a friend</button></div>
-  </section>
-  <footer class="wrap vc-foot mono"><span>Seamount Project · Field Archive</span><span class="tnum" data-elapsed>Session T+00:00:00</span></footer>
-  <div class="why"><b class="mono">Why C</b><ul><li>A light archive with dark “lab” inserts. The site becomes a place that grows: Field Log cards, a pipeline of what's in test.</li><li>Takes the Pinterest board idea literally for the Field Log, and ties into the Live Field Log plan (confidence, GBIF lineage, review state).</li><li>Needs the most content and some backend later; works today with hand-edited data.</li></ul></div>
+  <aside class="why"><b>Why</b><ul>
+    <li>The glass corridor, made walkable: scrolling moves you forward through a greenhouse hall with ceiling lights, glass walls of foliage and fog at the far end. Each room is one stage of the program.</li>
+    <li>Pure CSS 3D on a scroll timeline, with no JavaScript per frame. On phones, in browsers without support, or with reduced motion on, it becomes a calm stack of glass panes.</li>
+    <li>Bricolage Grotesque has a width axis. The headline relaxes from narrow to wide on hover, which gives organic movement without decoration.</li>
+    <li>This is the most immersive of the three and the hardest to keep fast. I'd use it once (on home or the expedition page), not everywhere.</li>
+  </ul></aside>
 </main>
 
 <script>
 (() => {
+  const root = document.documentElement;
+  // ── routing
   const views = [...document.querySelectorAll('[data-view]')];
   const links = [...document.querySelectorAll('[data-route]')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   function route() {
-    const id = (location.hash || '#specimen').slice(1);
-    const target = views.find(v => v.id === 'v-' + id) || views[0];
-    views.forEach(v => { v.hidden = v !== target; });
-    links.forEach(a => a.setAttribute('aria-current', 'v-' + a.dataset.route === target.id ? 'page' : 'false'));
-    drawContours(target);
+    const id = (location.hash || '#vitrine').slice(1);
+    const name = ['vitrine','fissure','corridor'].includes(id) ? id : 'vitrine';
+    views.forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
+    links.forEach(a => a.dataset.route === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+    window.scrollTo(0, 0);
   }
-  addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+  addEventListener('hashchange', route); route();
 
-  // Clock + session timer (one interval for the whole page)
-  const t0 = Date.now();
-  const pad = n => String(n).padStart(2, '0');
-  function tick() {
-    const d = new Date();
-    const utc = `${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`;
-    document.querySelectorAll('[data-clock]').forEach(el => { el.textContent = utc; });
-    const s = Math.floor((Date.now() - t0) / 1000);
-    const el = `Session T+${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-    document.querySelectorAll('[data-elapsed]').forEach(e => { e.textContent = el; });
-  }
-  tick(); setInterval(tick, 1000);
+  // ── controls
+  const pick = document.getElementById('typepick');
+  pick.addEventListener('change', () => root.dataset.type = pick.value);
+  const pause = document.getElementById('pause');
+  pause.addEventListener('click', () => { const p = root.classList.toggle('paused'); pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Resume motion' : 'Pause motion'; });
+  document.addEventListener('visibilitychange', () => { if (pause.getAttribute('aria-pressed') !== 'true') root.classList.toggle('paused', document.hidden); });
 
-  // Contour lines: value noise + marching squares, drawn once per size. Motion comes from CSS transforms.
-  function noise(seed) {
-    const p = new Uint8Array(512); let s = seed;
-    const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const perm = [...Array(256).keys()].sort(() => rnd() - .5);
-    for (let i = 0; i < 512; i++) p[i] = perm[i & 255];
-    const g = new Float32Array(256).map(() => rnd());
-    const f = t => t * t * (3 - 2 * t);
-    return (x, y) => {
-      const xi = Math.floor(x) & 255, yi = Math.floor(y) & 255, xf = x - Math.floor(x), yf = y - Math.floor(y);
-      const a = g[p[xi + p[yi]]], b = g[p[xi + 1 + p[yi]]], c = g[p[xi + p[yi + 1]]], d = g[p[xi + 1 + p[yi + 1]]];
-      const u = f(xf), v = f(yf);
-      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-    };
-  }
-  const drawn = new WeakMap();
-  function drawContours(scope) {
-    scope.querySelectorAll('canvas[data-contours]').forEach(cv => {
-      const r = cv.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const key = `${Math.round(r.width)}x${Math.round(r.height)}`;
-      if (drawn.get(cv) === key) return;
-      drawn.set(cv, key);
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      cv.width = r.width * dpr; cv.height = r.height * dpr;
-      const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = noise(7), step = 10, cols = Math.ceil(r.width / step) + 1, rows = Math.ceil(r.height / step) + 1;
-      const h = (x, y) => n(x * .012, y * .012) * .7 + n(x * .03 + 40, y * .03) * .3;
-      const field = new Float32Array(cols * rows);
-      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) field[j * cols + i] = h(i * step, j * step);
-      const levels = 14;
-      for (let L = 1; L < levels; L++) {
-        const iso = L / levels;
-        ctx.beginPath();
-        for (let j = 0; j < rows - 1; j++) for (let i = 0; i < cols - 1; i++) {
-          const a = field[j * cols + i], b = field[j * cols + i + 1], c = field[(j + 1) * cols + i + 1], d = field[(j + 1) * cols + i];
-          const pts = [];
-          const x = i * step, y = j * step;
-          if ((a < iso) !== (b < iso)) pts.push([x + step * (iso - a) / (b - a), y]);
-          if ((b < iso) !== (c < iso)) pts.push([x + step, y + step * (iso - b) / (c - b)]);
-          if ((c < iso) !== (d < iso)) pts.push([x + step * (iso - d) / (c - d), y + step]);
-          if ((d < iso) !== (a < iso)) pts.push([x, y + step * (iso - a) / (d - a)]);
-          if (pts.length >= 2) { ctx.moveTo(...pts[0]); ctx.lineTo(...pts[1]); }
-          if (pts.length === 4) { ctx.moveTo(...pts[2]); ctx.lineTo(...pts[3]); }
-        }
-        ctx.strokeStyle = (L === 9 && cv.dataset.accent) ? cv.dataset.accent : cv.dataset.color;
-        ctx.lineWidth = L % 4 === 0 ? 1.2 : .7;
-        ctx.stroke();
+  // ── seeded helpers
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const harmonics = (seed, n, amp) => { const r = rng(seed); return Array.from({length:n}, (_, i) => ({ k:i + 2, a:amp / (i + 1.4) * (0.6 + r()), p:r() * 6.283 })); };
+  const smooth = (pts, dp = 1) => { // closed Catmull-Rom → cubic Bézier
+    const f = v => v.toFixed(dp), n = pts.length;
+    let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)},${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)},${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])},${f(p2[1])}`;
+    }
+    return d + 'Z';
+  };
+  const blob = (cx, cy, r, seed, amp = .18, n = 48) => {
+    const h = harmonics(seed, 4, amp), pts = [];
+    for (let i = 0; i < n; i++) { const t = i / n * 6.283; const k = 1 + h.reduce((s, q) => s + q.a * Math.sin(q.k * t + q.p), 0); pts.push([cx + Math.cos(t) * r * k, cy + Math.sin(t) * r * k]); }
+    return smooth(pts);
+  };
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+
+  // ── fissure (view 2): stepped contour strata around a jagged opening
+  function fissure(svg) {
+    const W = 1000, H = 1100, r = rng(7);
+    const lowH = harmonics(3, 3, 70), jagSeed = Array.from({length:400}, r);
+    const jag = (t, amp) => { const x = t * 399, i = Math.floor(x), f = x - i; return (jagSeed[i] + (jagSeed[Math.min(i + 1, 399)] - jagSeed[i]) * f - .5) * amp; };
+    const centre = t => 560 - 140 * t + lowH.reduce((s, q) => s + q.a * Math.sin(q.k * t * 1.6 + q.p), 0);
+    const half = t => 34 + 120 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), .8) + 26 * Math.sin(t * 9);
+    const edge = (off, layer) => {
+      const n = 110, L = [], R = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, y = 40 + t * (H - 80), c = centre(t), taper = Math.pow(Math.sin(Math.PI * t), .42), hw = (half(t) + off) * taper + off * .15;
+        const a = 30 * Math.max(.25, 1 - layer * .1);
+        L.push([c - hw - jag(t, a) - jag((t + .37 * layer) % 1, 12), y]);
+        R.push([c + hw + jag((t + .5) % 1, a) + jag((t + .21 * layer) % 1, 12), y]);
       }
-    });
+      const pt = p => p[0].toFixed(1) + ',' + p[1].toFixed(1);
+      return 'M' + L.map(pt).join('L') + 'L' + R.reverse().map(pt).join('L') + 'Z';
+    };
+    const defs = el('defs', {}, svg);
+    const fills = ['#33312b','#57544b','#7c786d','#a19c8f','#bcb7aa','#d2cdc1','#e0dcd2','#ebe8e0','#f4f2ec'];
+    for (let i = fills.length - 1; i >= 0; i--) {
+      const g = el('g', { class:'layer', style:`--i:${i}` }, svg);
+      el('path', { d:edge(i * 24, i), fill:fills[i], stroke:'#fffdf7', 'stroke-width':1.2, 'stroke-opacity':.9 }, g);
+    }
+    const lg = el('linearGradient', { id:'fis-sky', x1:0, y1:0, x2:0, y2:1 }, defs);
+    el('stop', { offset:0, 'stop-color':'#fff', 'stop-opacity':.5 }, lg);
+    el('stop', { offset:.5, 'stop-color':'#fff', 'stop-opacity':0 }, lg);
+    const cp = el('clipPath', { id:'fis-hole' }, defs);
+    el('path', { d:edge(-4, 0) }, cp);
+    const g = el('g', { 'clip-path':'url(#fis-hole)' }, svg);
+    el('image', { href:'img/peaks.jpg', x:-200, y:0, width:W + 400, height:H, preserveAspectRatio:'xMidYMid slice', class:'inside' }, g);
+    el('rect', { width:W, height:H, fill:'url(#fis-sky)' }, g);
   }
-  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => drawContours(views.find(v => !v.hidden)), 150); });
 
-  // Reticle with pseudo-coordinates around each figure's real position
-  document.querySelectorAll('[data-reticle]').forEach(fig => {
-    const ret = fig.querySelector('.reticle'); if (!ret) return;
-    const rx = ret.querySelector('.rx'), ry = ret.querySelector('.ry'), box = ret.querySelector('.rbox'), read = ret.querySelector('.rread');
-    const lat = parseFloat(fig.dataset.lat), lon = parseFloat(fig.dataset.lon);
-    let raf = 0, px = 0, py = 0, w = 1, hgt = 1;
-    fig.addEventListener('pointermove', e => {
-      const r = fig.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; w = r.width; hgt = r.height;
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        rx.style.transform = `translateY(${py}px)`; ry.style.transform = `translateX(${px}px)`;
-        box.style.transform = `translate(${px}px, ${py}px)`;
-        const flip = px > w - 170;
-        read.style.transform = `translate(${flip ? px - 160 : px + 16}px, ${py + 14}px)`;
-        const la = (lat + (0.5 - py / hgt) * 0.004).toFixed(4), lo = lon + (px / w - 0.5) * 0.006;
-        read.textContent = `${la}°N ${Math.abs(lo).toFixed(4)}°${lo < 0 ? 'W' : 'E'}`;
-      });
-    });
-  });
+  // ── slices (view 2 field log panel): nested contour lines like the layered-panel installation
+  function slices(svg) {
+    const g = el('g', {}, svg);
+    for (let i = 0; i < 22; i++) {
+      el('path', { d:blob(300 + i * 3, 280 - i * 2, 30 + i * 13, 101 + (i % 3), .16 + i * .004, 72), fill:'none', stroke: i % 5 === 0 ? '#c9d36a' : '#f4f2ec', 'stroke-opacity': i % 5 === 0 ? .85 : .25 + i / 60, 'stroke-width':1 }, g);
+    }
+  }
 
-  // Thermal toggle (B)
-  const tb = document.getElementById('vb-thermal'), tf = document.getElementById('vb-fig');
-  tb && tb.addEventListener('click', () => { const on = tb.getAttribute('aria-pressed') !== 'true'; tb.setAttribute('aria-pressed', String(on)); tf.classList.toggle('is-thermal', on); });
+  // ── specimens (view 1 petri dishes)
+  function specimen(svg, seed) {
+    const r = rng(seed);
+    el('path', { d:blob(100, 100, 58, seed, .2), fill:'rgba(143,181,122,.18)', stroke:'#8fb57a', 'stroke-width':1 }, svg);
+    el('path', { d:blob(100, 100, 36, seed + 5, .26), fill:'rgba(201,211,106,.16)', stroke:'#c9d36a', 'stroke-opacity':.7, 'stroke-width':1 }, svg);
+    for (let i = 0; i < 26; i++) { const a = r() * 6.283, d = 20 + r() * 70; el('circle', { cx:(100 + Math.cos(a) * d).toFixed(1), cy:(100 + Math.sin(a) * d).toFixed(1), r:(1 + r() * 3.2).toFixed(1), fill: r() > .8 ? '#ff8030' : '#e7efe2', 'fill-opacity':(.35 + r() * .5).toFixed(2) }, svg); }
+  }
 
-  // Pause ambient loops when the tab is hidden
-  document.addEventListener('visibilitychange', () => { document.documentElement.classList.toggle('paused', document.hidden); });
+  // ── organic squircle cut for one framed work (view 2), in 0..1 units
+  function cutA() {
+    const pts = [], n = 60, h = harmonics(55, 4, .05);
+    for (let i = 0; i < n; i++) {
+      const t = i / n * 6.283, k = 1 + h.reduce((s, q) => s + q.a * Math.sin(q.k * t + q.p), 0);
+      const c = Math.cos(t), s = Math.sin(t);
+      const x = .5 + Math.sign(c) * Math.pow(Math.abs(c), .45) * .48 * k, y = .5 + Math.sign(s) * Math.pow(Math.abs(s), .45) * .48 * k;
+      pts.push([Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y))]);
+    }
+    document.getElementById('cut-a-path').setAttribute('d', smooth(pts, 4));
+  }
 
-  route();
+  fissure(document.getElementById('fissure'));
+  slices(document.getElementById('slices'));
+  document.querySelectorAll('[data-specimen]').forEach(s => specimen(s, +s.dataset.specimen));
+  cutA();
+
+  // ── lamp follows pointer (view 1), compositor-only
+  const lamp = document.querySelector('.lamp');
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) {
+    const v1 = document.getElementById('v-vitrine');
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y, raf = 0;
+    const step = () => { x += (tx - x) * .12; y += (ty - y) * .12; lamp.style.transform = `translate3d(${x}px,${y}px,0)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > .5 ? requestAnimationFrame(step) : 0; };
+    v1.addEventListener('pointermove', e => { const b = v1.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; if (!raf) raf = requestAnimationFrame(step); });
+  } else lamp.remove();
+
+  // ── sensor readouts drift slowly (illustrative mock values)
+  const rh = document.querySelector('[data-sensor="rh"]'), tc = document.querySelector('[data-sensor="t"]');
+  let rhv = 86, tv = 11.4;
+  setInterval(() => {
+    if (document.hidden || root.classList.contains('paused')) return;
+    rhv = Math.max(78, Math.min(94, rhv + (Math.random() - .5) * 1.4)); tv = Math.max(9, Math.min(14, tv + (Math.random() - .5) * .2));
+    rh.textContent = `RH ${Math.round(rhv)}%`; tc.textContent = `${tv.toFixed(1)} °C`;
+  }, 2600);
 })();
 </script>
