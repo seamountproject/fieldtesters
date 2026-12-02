@@ -232,13 +232,13 @@ img { display:block; max-width:100%; }
 .v3-intro h1 span { display:block; font-weight:600; color:var(--lichen); }
 .v3-intro .row { position:relative; display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:end; }
 .v3-intro p { max-width:42ch; color:var(--mist-dim); line-height:1.55; margin:0; font-size:18px; }
-.scrollcue { display:flex; align-items:center; gap:10px; color:var(--mist-dim); }
+.scrollcue { display:flex; align-items:center; gap:10px; color:var(--mist-dim); font:italic 300 16px var(--f-body); }
 .scrollcue i { width:1px; height:46px; background:linear-gradient(var(--mist), transparent); animation:breathe 3s var(--ease-organic) infinite; transform-origin:top; }
 
 /* corridor: rooms you walk through. Flat layers, transform + opacity only. Calm stack where unsupported. */
 .corridor { position:relative; padding:20px var(--gutter) 80px; }
 .corridor .stage { position:relative; }
-.corridor .hall, .corridor .hud { display:none; }
+.corridor .hall, .corridor .where { display:none; }
 .corridor .rooms { display:grid; gap:clamp(48px,8vw,96px); }
 .room { display:grid; grid-template-columns:minmax(0,min(34vw,400px)) minmax(0,360px); justify-content:center; align-items:center; gap:clamp(24px,4vw,56px); }
 .room .arch { position:relative; aspect-ratio:3/4; overflow:hidden; border-radius:999px 999px 22px 22px; box-shadow:0 0 0 1px rgba(231,239,226,.2), 0 50px 100px -40px rgba(143,181,122,.35); background:var(--moss-2); }
@@ -247,7 +247,7 @@ img { display:block; max-width:100%; }
 .room .arch .chip { position:absolute; left:16px; bottom:16px; z-index:1; background:rgba(10,15,11,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:var(--lichen); }
 .room .arch .chip.test { color:var(--accent); }
 .room .walllabel { margin:0; gap:8px; justify-items:start; }
-.room .walllabel .n { color:var(--lichen); margin:0 0 4px; }
+.room .walllabel .n { font:italic 300 17px/1.3 var(--f-body); color:var(--lichen); margin:0 0 2px; }
 .room .walllabel b { font-size:clamp(28px,3vw,40px); line-height:1.02; font-weight:400; letter-spacing:-.02em; }
 .room .walllabel p { margin:0; font-size:15.5px; line-height:1.55; color:var(--mist-dim); max-width:36ch; }
 .room .walllabel .btn { margin-top:10px; }
@@ -273,10 +273,13 @@ img { display:block; max-width:100%; }
   }
   @keyframes leave  { 0%, 20% { opacity:1; transform:scale(1); } 50% { opacity:0; transform:scale(1.6); } 100% { opacity:0; transform:scale(1.8); } }
   @keyframes arrive { 0%, 40% { opacity:0; transform:scale(.5); } 80%, 100% { opacity:1; transform:scale(1); } }
-  .corridor .hud { display:flex; position:absolute; left:var(--gutter); bottom:22px; z-index:5; gap:14px; align-items:center; color:var(--mist-dim); }
-  .corridor .hud .bar { width:160px; height:2px; background:rgba(231,239,226,.2); border-radius:2px; overflow:hidden; }
-  .corridor .hud .bar i { display:block; height:100%; background:var(--lichen); transform-origin:left; animation:prog linear both; animation-timeline:--walk; animation-range:contain 0% contain 100%; }
-  @keyframes prog { from { transform:scaleX(0) } to { transform:scaleX(1) } }
+  .corridor .where { display:block; position:absolute; right:var(--gutter); bottom:24px; z-index:5; font:italic 300 15px/1 var(--f-body); color:var(--mist-dim); }
+  .where span { position:absolute; right:0; bottom:0; white-space:nowrap; opacity:0; animation:note linear both; animation-timeline:--walk; animation-range:contain calc(var(--i) * 25% - 25%) contain calc(var(--i) * 25% + 25%); }
+  .where span:first-child { animation-name:note-first; animation-range:contain 0% contain 25%; }
+  .where span:last-child  { animation-name:note-last; animation-range:contain 75% contain 100%; }
+  @keyframes note { 0%, 28% { opacity:0; } 40%, 60% { opacity:1; } 72%, 100% { opacity:0; } }
+  @keyframes note-first { 0%, 20% { opacity:1; } 44%, 100% { opacity:0; } }
+  @keyframes note-last { 0%, 56% { opacity:0; } 80%, 100% { opacity:1; } }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width:720px) {
   .room { align-content:center; gap:20px; }
@@ -423,7 +426,7 @@ img { display:block; max-width:100%; }
   <section class="v3-intro">
     <div class="bg"><img src="img/hero.jpg" alt=""></div>
     <h1>The lab is <span>out there.</span></h1>
-    <div class="row"><p>Walk through the program, one glasshouse at a time. Each room is something we're working on right now.</p><span class="scrollcue mono"><i></i>Scroll to walk in</span></div>
+    <div class="row"><p>Walk through the program, one glasshouse at a time. Each room is something we're working on right now.</p><span class="scrollcue"><i></i>Scroll to walk in</span></div>
   </section>
 
   <section class="corridor">
@@ -451,26 +454,26 @@ img { display:block; max-width:100%; }
       <div class="rooms">
         <article class="room" style="--i:0">
           <div class="arch"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="eager"></div>
-          <div class="walllabel"><span class="mono n">Room 01 · Idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div>
+          <div class="walllabel"><span class="n">Room 1, idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div>
         </article>
         <article class="room" style="--i:1">
           <div class="arch"><img src="img/runner.jpg" alt="Oreamnos base layer prototype on a runner" loading="lazy"></div>
-          <div class="walllabel"><span class="mono n">Room 02 · Prototype</span><b>Oreamnos Base Layer</b><p>Prototype 03. Fabric blend: to decide. Worn on real trails before anything is final.</p></div>
+          <div class="walllabel"><span class="n">Room 2, prototype</span><b>Oreamnos Base Layer</b><p>Prototype 03. Fabric blend: to decide. Worn on real trails before anything is final.</p></div>
         </article>
         <article class="room" style="--i:2">
           <div class="arch"><img src="img/peaks.jpg" alt="Dolomite peaks above the tree line" loading="lazy"></div>
-          <div class="walllabel"><span class="mono n">Room 03 · Expedition</span><b>Vallandry, Sept 2026</b><p>Testers on the trail, logging conditions, fit and what breaks.</p></div>
+          <div class="walllabel"><span class="n">Room 3, expedition</span><b>Vallandry, Sept 2026</b><p>Testers on the trail, logging conditions, fit and what breaks.</p></div>
         </article>
         <article class="room" style="--i:3">
           <div class="arch"><img src="img/hero.jpg" alt="Long grasses bent flat by fast-flowing river water" loading="lazy"></div>
-          <div class="walllabel"><span class="mono n">Room 04 · Field log</span><b>Every find, named carefully</b><p>Full lineage when we're sure. Genus or family when we're not, and we say so.</p></div>
+          <div class="walllabel"><span class="n">Room 4, field log</span><b>Every find, named carefully</b><p>Full lineage when we're sure. Genus or family when we're not, and we say so.</p></div>
         </article>
         <article class="room" style="--i:4">
           <div class="arch"><img src="img/valley.jpg" alt="Chalet in a green alpine valley" loading="lazy"></div>
-          <div class="walllabel"><span class="mono n">Room 05 · You</span><b>Step inside</b><p>Honest feedback is welcome, including the parts that don't work.</p><a class="btn lichen" href="#corridor">Join the field testers</a></div>
+          <div class="walllabel"><span class="n">Room 5, you</span><b>Step inside</b><p>Honest feedback is welcome, including the parts that don't work.</p><a class="btn lichen" href="#corridor">Join the field testers</a></div>
         </article>
       </div>
-      <div class="hud mono"><span>Glasshouse</span><span class="bar"><i></i></span><span>5 rooms</span></div>
+      <div class="where" aria-hidden="true"><span style="--i:0">Room 1 of 5</span><span style="--i:1">Room 2 of 5</span><span style="--i:2">Room 3 of 5</span><span style="--i:3">Room 4 of 5</span><span style="--i:4">Room 5 of 5</span></div>
     </div>
   </section>
 
@@ -482,7 +485,7 @@ img { display:block; max-width:100%; }
   <aside class="why"><b>Why</b><ul>
     <li>The glass corridor, made walkable. As you scroll, each room grows toward you and you pass through it into the next. Behind them, a hall of arches loops endlessly toward a misty glow. Each room is one stage of the program.</li>
     <li>Kept light on purpose: no 3D scene, only flat layers that grow and fade, driven by scroll in CSS with no JavaScript per frame. It works on phones too. In browsers without support, or with reduced motion on, the rooms become a calm vertical list.</li>
-    <li>Room tiles reuse the same pieces as the rest of the UI: an arched glass frame, a wall label, and Funnel Display and Funnel Sans type.</li>
+    <li>Room tiles reuse the same pieces as the rest of the UI: an arched glass frame, a wall label with a handwritten-style room note, and Funnel Display and Funnel Sans type.</li>
     <li>Use the walk once per page, for the program story. Lists, the field log and forms use the same arches and labels without the walk.</li>
   </ul></aside>
 </main>
