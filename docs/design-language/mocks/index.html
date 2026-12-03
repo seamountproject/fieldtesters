@@ -397,7 +397,7 @@ img { display:block; max-width:100%; }
    A ring of glass panes and concrete piers, built once in CSS 3D. Scrolling turns you
    on the spot, and each vitrine around the ring is one section of the site. Only the
    ring's rotation moves (one composited transform); labels crossfade in flat 2D. */
-.v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax; background:#141c17; color:var(--mist); overflow-x:clip; }
+.v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax; background:#0e1611; color:var(--mist); overflow-x:clip; }
 .v5 .mh { position:absolute; left:0; right:0; top:0; z-index:20; }
 .v5 .mh .join { background:var(--lichen); color:var(--moss-0); }
 .v5 .mh nav { color:#d6dfd3; }
@@ -414,7 +414,7 @@ img { display:block; max-width:100%; }
 
 /* Default (no scroll-driven animation, or reduced motion): a calm list of vitrines. */
 .ro { position:relative; padding:24px var(--gutter) 90px; }
-.ro-view, .ro-sky, .ro-floor, .ro-rings, .ro-glass, .ro-where { display:none; }
+.ro-view, .ro-where { display:none; }
 .ro-labels { display:grid; gap:clamp(48px,8vw,90px); }
 .ro-label { display:grid; grid-template-columns:minmax(0,300px) minmax(0,380px); justify-content:center; align-items:center; gap:clamp(24px,4vw,56px); }
 .ro-thumb { aspect-ratio:3/4; border-radius:999px 999px 14px 14px; overflow:hidden; box-shadow:0 0 0 1px rgba(231,239,226,.4), 0 0 0 9px rgba(200,224,196,.07), 0 0 0 10px rgba(231,239,226,.16); }
@@ -428,45 +428,17 @@ img { display:block; max-width:100%; }
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) {
   .ro { height:600vh; padding:0; view-timeline-name:--ro; }
-  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#141c17; }
+  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#0e1611; }
   .ro-stage > * { position:absolute; }
-  /* Light from an oculus overhead, and a floor that looks the same whichever way you face. */
-  .ro-sky { display:block; inset:0; background:linear-gradient(180deg, transparent 30%, rgba(201,220,194,.16) 46%, rgba(201,220,194,.2) 50%, transparent 66%), radial-gradient(60% 30% at 50% -8%, rgba(231,239,226,.14), transparent 70%), linear-gradient(180deg, #0b120d, #0e1611 50%, #0b110d); }
-  .ro-floor { display:block; left:0; right:0; top:calc(50% + var(--P) * .45); bottom:0;
-    background:linear-gradient(180deg, #111a14, #0a0f0b 70%); border-top:1px solid rgba(231,239,226,.14); }
-  /* Rings on the floor, centred on you, so they look the same whichever way you face. */
-  .ro-rings { display:block; left:calc(50% - var(--P) * 2); top:50%; width:calc(var(--P) * 4); height:calc(var(--P) * 1.2); pointer-events:none; }
-  /* The glass of the vitrine you are standing in: a faint tint, a soft edge, glare that shifts as you turn. */
-  .ro-glass { display:block; inset:0; pointer-events:none; overflow:hidden; background:linear-gradient(0deg, rgba(214,232,206,.08), transparent 14%), rgba(160,205,165,.035); box-shadow:inset 0 0 180px 40px rgba(4,8,5,.6); }
-  .ro-glass::before { content:""; position:absolute; inset:clamp(10px,1.6vw,22px); border-radius:clamp(18px,2.6vw,34px); border:1px solid rgba(231,239,226,.2);
-    box-shadow:0 0 0 100vmax rgba(9,14,10,.42), 0 0 0 1px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25), inset 0 0 40px rgba(231,239,226,.05); }
-  .ro-glass i { position:absolute; inset:0 -25%; background:linear-gradient(104deg, transparent 24%, rgba(236,244,232,.06) 28%, transparent 34%, transparent 60%, rgba(236,244,232,.04) 62.5%, transparent 65%);
-    will-change:transform; animation:ro-glare linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
-  @keyframes ro-glare { from { transform:translateX(8%); } to { transform:translateX(-8%); } }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
     transform:translateZ(var(--P)) rotateY(0deg); animation:ro-turn linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
-  @keyframes ro-turn {
-    0%, 7%    { transform:translateZ(var(--P)) rotateY(0deg);    animation-timing-function:var(--ease-organic); }
-    18%, 32%  { transform:translateZ(var(--P)) rotateY(-72deg);  animation-timing-function:var(--ease-organic); }
-    43%, 57%  { transform:translateZ(var(--P)) rotateY(-144deg); animation-timing-function:var(--ease-organic); }
-    68%, 82%  { transform:translateZ(var(--P)) rotateY(-216deg); animation-timing-function:var(--ease-organic); }
-    93%, 100% { transform:translateZ(var(--P)) rotateY(-288deg); }
-  }
-  /* The ring: 40 segments of 9°, each a tall glass bay with an arched outline, like the corridor's hall. */
-  .ro-seg { position:absolute; --sw:calc(var(--R) * .1574 + 2px); --top:calc(var(--R) * -.85); --h:calc(var(--R) * 1.3);
-    width:var(--sw); height:var(--h); left:calc(var(--sw) / -2); top:var(--top); backface-visibility:hidden;
-    transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -1)); }
-  .ro-seg.bay { background:linear-gradient(180deg, rgba(14,22,17,.2), rgba(14,22,17,.55) 70%, rgba(10,15,11,.85)); }
-  .ro-seg.bay svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-  /* A vitrine stands in front of every eighth bay. */
-  .ro-vit { position:absolute; --w:calc(var(--R) * .5); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * -.38); height:calc(var(--R) * .83);
-    display:flex; flex-direction:column; backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8)); }
-  .ro-vit .case { position:relative; flex:none; aspect-ratio:4/5; border-radius:999px 999px 10px 10px; overflow:hidden; background:#22302a;
-    box-shadow:0 0 0 1px rgba(231,239,226,.5), 0 0 0 calc(var(--R) * .012) rgba(200,224,196,.1), 0 0 0 calc(var(--R) * .013) rgba(231,239,226,.2), 0 0 calc(var(--R) * .08) rgba(214,232,200,.35); }
-  .ro-vit .case img { width:100%; height:100%; object-fit:cover; filter:saturate(.82); }
-  .ro-vit .case::after { content:""; position:absolute; inset:0; background:radial-gradient(80% 32% at 50% 0%, rgba(236,243,232,.34), transparent 70%), linear-gradient(104deg, transparent 18%, rgba(255,255,255,.14) 22%, transparent 30%); }
-  .ro-vit .plinth { flex:1; margin:calc(var(--R) * .012) calc(var(--R) * -.02) 0; background:repeating-linear-gradient(180deg, transparent 0 calc(var(--R) * .05 - 1px), rgba(0,0,0,.18) calc(var(--R) * .05 - 1px) calc(var(--R) * .05)), linear-gradient(180deg, #2f332c, #181b16); box-shadow:inset 0 2px 0 rgba(255,255,255,.14); }
+  @keyframes ro-turn { from { transform:translateZ(var(--P)) rotateY(0deg); } to { transform:translateZ(var(--P)) rotateY(-288deg); } }
+  /* Five pictures on a ring around you, 72° apart. Nothing else in the room. */
+  .ro-vit { position:absolute; --w:calc(var(--R) * .5); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * -.3125); margin:0;
+    backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8)); }
+  .ro-vit .case { aspect-ratio:4/5; border-radius:999px 999px 10px 10px; overflow:hidden; }
+  .ro-vit .case img { width:100%; height:100%; object-fit:cover; filter:saturate(.85); }
   /* Labels: flat, crossfading as each vitrine comes to face you. */
   .ro-labels { display:block; inset:0; pointer-events:none; }
   .ro-label { position:absolute; left:calc(50% + var(--P) * .36); right:var(--gutter); top:50%; transform:translateY(-50%); display:block; opacity:0;
@@ -474,7 +446,7 @@ img { display:block; max-width:100%; }
   .ro-label:first-child { animation-name:ro-label-first; animation-range:contain 0% contain 12.5%; }
   .ro-label:last-child { animation-name:ro-label-last; animation-range:contain 87.5% contain 100%; pointer-events:auto; }
   .ro-label .ro-thumb { display:none; }
-  .ro-text { padding:22px 26px 22px 22px; max-width:400px; background:linear-gradient(90deg, rgba(14,21,16,.72), rgba(14,21,16,.45)); border-radius:0 16px 16px 0; }
+  .ro-text { padding:8px 0 8px 22px; max-width:400px; }
   @keyframes ro-label { 0%, 22% { opacity:0; transform:translateY(-50%) translateX(24px); } 40%, 60% { opacity:1; transform:translateY(-50%); } 78%, 100% { opacity:0; transform:translateY(-50%) translateX(-24px); } }
   @keyframes ro-label-first { 0%, 20% { opacity:1; transform:translateY(-50%); } 60%, 100% { opacity:0; transform:translateY(-50%) translateX(-24px); } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; transform:translateY(-50%) translateX(24px); } 80%, 100% { opacity:1; transform:translateY(-50%); } }
@@ -489,7 +461,7 @@ img { display:block; max-width:100%; }
 @media (prefers-reduced-motion: no-preference) and (max-width:760px) {
   .v5 { --P:58vmax; --R:80vmax; }
   .ro-label { left:var(--gutter); right:var(--gutter); top:auto; bottom:56px; transform:none; }
-  .ro-text { background:linear-gradient(90deg, rgba(14,21,16,.82), rgba(14,21,16,.5)); border-radius:0 14px 14px 0; padding:14px 18px; }
+  .ro-text { padding:6px 0 6px 18px; }
   @keyframes ro-label { 0%, 22% { opacity:0; } 40%, 60% { opacity:1; } 78%, 100% { opacity:0; } }
   @keyframes ro-label-first { 0%, 20% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; } 80%, 100% { opacity:1; } }
@@ -765,21 +737,17 @@ img { display:block; max-width:100%; }
   <section class="ro-intro">
     <div class="bg"><img src="img/peaks.jpg" alt=""></div>
     <h1>Stand in the middle <span>of the lab.</span></h1>
-    <div class="row"><p>A round glasshouse, with you at its centre. Turn slowly: each vitrine around you holds part of the program.</p><span class="scrollcue"><i></i>Scroll to turn</span></div>
+    <div class="row"><p>The program in a ring around you. Turn slowly: each picture is part of what we're working on.</p><span class="scrollcue"><i></i>Scroll to turn</span></div>
   </section>
   <section class="ro" aria-label="The rotunda">
     <div class="ro-stage">
-      <div class="ro-sky" aria-hidden="true"></div>
-      <div class="ro-floor" aria-hidden="true"></div>
-      <svg class="ro-rings" viewBox="-2 0 4 1.2" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world">
-          <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div><div class="plinth"></div></figure>
-          <figure class="ro-vit" style="--a:72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
-          <figure class="ro-vit" style="--a:144" aria-hidden="true"><div class="case"><img src="img/trail.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
-          <figure class="ro-vit" style="--a:216" aria-hidden="true"><div class="case"><img src="img/hero.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
-          <figure class="ro-vit" style="--a:288" aria-hidden="true"><div class="case"><img src="img/valley.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
+          <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div></figure>
+          <figure class="ro-vit" style="--a:72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:144" aria-hidden="true"><div class="case"><img src="img/trail.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:216" aria-hidden="true"><div class="case"><img src="img/hero.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:288" aria-hidden="true"><div class="case"><img src="img/valley.jpg" alt="" loading="lazy"></div></figure>
       </div></div>
-      <div class="ro-glass" aria-hidden="true"><i></i></div>
       <div class="ro-labels">
         <article class="ro-label" style="--i:0"><div class="ro-thumb"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="lazy"></div><div class="ro-text"><span class="n">Room 1, idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div></article>
         <article class="ro-label" style="--i:1"><div class="ro-thumb"><img src="img/runner.jpg" alt="Oreamnos base layer prototype on a runner" loading="lazy"></div><div class="ro-text"><span class="n">Room 2, prototype</span><b>Oreamnos Base Layer</b><p>Prototype 03. Fabric blend: to decide. Worn on real trails before anything is final.</p></div></article>
@@ -795,11 +763,10 @@ img { display:block; max-width:100%; }
     <div class="btns"><a class="btn lichen" href="#rotunda">Join the field testers</a></div>
   </section>
   <aside class="why"><b>Why</b><ul>
-    <li>You stand at the centre of a round glasshouse lab. Scrolling turns you on the spot, and each vitrine around the ring is one section of the site, so the whole program surrounds you.</li>
-    <li>The room borrows the corridor's look: a dark hall of arched glass bays, mist at eye level all the way round, and rings on the floor centred on you. A few strands of planting hang in the bays.</li>
-    <li>You look out through glass, as if standing inside a lab vitrine: a faint green tint, a soft rounded edge, and glare that shifts as you turn.</li>
-    <li>Each turn eases in and settles, so every vitrine holds still long enough to read its label, which fades in beside it.</li>
-    <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list of vitrines.</li>
+    <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
+    <li>Nothing but the pictures: no walls, floor or frames, just five arched photos floating in the dark, so the content is the room.</li>
+    <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
+    <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
 </main>
 
@@ -947,27 +914,6 @@ img { display:block; max-width:100%; }
     for (let i = 0; i < 18; i++) { const sp = document.createElement('span'); sp.style.cssText = `left:${(40 + m() * 20).toFixed(1)}%;top:${(15 + m() * 70).toFixed(1)}%;animation-delay:${(-m() * 16).toFixed(1)}s;animation-duration:${(12 + m() * 10).toFixed(1)}s`; motes.appendChild(sp); }
   }
   conservatory();
-
-  // ── rotunda (view 5): build the ring of arched glass bays, a little planting, and the floor rings
-  function rotunda() {
-    const world = document.getElementById('ro-world'), r = rng(88), greens = ['#4d7540','#5f8a4c','#6f9a58','#3d6235'];
-    const plant = (x, y0, len, dir) => { let d = `M${x},${y0}`, px = x, o = ''; const ph = r() * 6.28;
-      for (let i = 1; i <= len / 8; i++) { const y = y0 + dir * i * 8; px = x + Math.sin(i * .35 + ph) * 3; d += `L${px.toFixed(1)},${y}`;
-        if (r() < .7) { const s = 2.5 + r() * 3, side = i % 2 ? 1 : -1; o += `<ellipse cx="${(px + side * s).toFixed(1)}" cy="${y}" rx="${s.toFixed(1)}" ry="${(s * .42).toFixed(1)}" transform="rotate(${side * 38 * -dir} ${px.toFixed(1)} ${y})" fill="${greens[Math.floor(r() * 4)]}"/>`; } }
-      return `<path d="${d}" stroke="#6f9a58" stroke-width="1" fill="none"/>` + o; };
-    let html = '';
-    for (let k = 0; k < 40; k++) {
-      let svg = '<path d="M6,661 V250 A34,34 0 0 1 74,250 V661" fill="none" stroke="#e7efe2" stroke-opacity=".28" stroke-width="1" vector-effect="non-scaling-stroke"/>';
-      if (k % 3 === 1) for (let i = 0; i < 2; i++) svg += plant(22 + i * 34 + r() * 8, 220, 50 + r() * 140, 1).replace('stroke-width="1"', 'stroke-width="1" stroke-opacity=".6"');
-      html += `<div class="ro-seg bay" style="--a:${k * 9}"><svg viewBox="0 0 80 661" preserveAspectRatio="none">${svg}</svg></div>`;
-    }
-    // floor rings: a circle of radius rho around you projects to y = (h / rho) * sqrt(1 + x²), in units of the perspective
-    let rings = '';
-    for (const rho of [.9, .75, .62, .52]) { let d = ''; for (let x = -2; x <= 2.001; x += .05) d += (d ? 'L' : 'M') + x.toFixed(2) + ',' + (.45 / rho * Math.sqrt(1 + x * x)).toFixed(4); rings += `<path d="${d}" fill="none" stroke="#e7efe2" stroke-opacity="${(.16 - rho * .08).toFixed(3)}" vector-effect="non-scaling-stroke"/>`; }
-    document.querySelector('.ro-rings').innerHTML = rings;
-    world.insertAdjacentHTML('afterbegin', html);
-  }
-  rotunda();
 
 
   // ── lamp follows pointer (view 1), compositor-only
