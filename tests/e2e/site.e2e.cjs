@@ -60,8 +60,8 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
   const browser = await chromium.launch();
 
   // Each check gets a fresh context: empty storage, like a private window.
-  async function newPage({ width = 1440, height = 900, javaScriptEnabled = true, form = "ok" } = {}) {
-    const context = await browser.newContext({ viewport: { width, height }, javaScriptEnabled });
+  async function newPage({ width = 1440, height = 900, javaScriptEnabled = true, form = "ok", touch = false } = {}) {
+    const context = await browser.newContext({ viewport: { width, height }, javaScriptEnabled, hasTouch: touch, isMobile: touch });
     openContexts.push(context);
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
     await context.addInitScript(() => { try { delete Navigator.prototype.share; } catch {} });
@@ -494,6 +494,48 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     await page.mouse.click(187, 20);
     await settle(page);
     assert(!(await lb(page)).open, "tap outside did not close");
+  });
+
+  console.log("Rotunda");
+
+  await check("on a phone, a light swipe turns to the next photo and a tiny nudge settles back", async () => {
+    const page = await newPage({ width: 412, height: 839, touch: true });
+    await page.goto(base);
+    await settle(page);
+    const ring = await page.evaluate(() => {
+      const s = document.querySelector(".rotunda");
+      return { top: s.getBoundingClientRect().top + scrollY, step: (s.offsetHeight - innerHeight) / 2 };
+    });
+    const photo = async () => ((await page.evaluate(() => scrollY)) - ring.top) / ring.step;
+    const at = async (i) => {
+      await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), Math.round(ring.top + i * ring.step));
+      await page.waitForTimeout(600);
+    };
+    const cdp = await page.context().newCDPSession(page);
+    const swipe = async (dy) => {
+      const x = 200, y0 = dy > 0 ? 650 : 250;
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y: y0 }] });
+      for (let i = 1; i <= 8; i++) {
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x, y: y0 - (dy * i) / 8 }] });
+        await page.waitForTimeout(16);
+      }
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await page.waitForTimeout(1800);
+    };
+    const near = async (i, what) => {
+      const p = await photo();
+      assert(Math.abs(p - i) < 0.02, `${what}: at ${p.toFixed(2)}, expected photo ${i + 1}`);
+    };
+    await at(0);
+    await swipe(120);
+    await near(1, "light swipe from photo 1");
+    await swipe(120);
+    await near(2, "light swipe from photo 2");
+    await swipe(-120);
+    await near(1, "light swipe back from photo 3");
+    await at(1);
+    await swipe(30);
+    await near(1, "tiny nudge from photo 2");
   });
 
   console.log("Accessibility (axe-core, report only)");

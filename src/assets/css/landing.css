@@ -71,7 +71,9 @@
     /* You stand at the centre of a ring. Photos sit 72° apart at radius .8R; the
        world sits at the camera (translateZ(P)) and turns one steady 144° to the left as you scroll. */
     .rotunda {
-      --P: 52vmax; --R: 72vmax; --Rs: calc(var(--R) * 1.1); --lift: -.35;
+      /* The photo's on-screen size follows P (about .9P tall). Capped by the stage height
+         so on wide, short windows the photo still fits inside the stage. */
+      --P: min(52vmax, (100svh - var(--header-h)) * .88); --R: 72vmax; --Rs: calc(var(--R) * 1.1); --lift: -.35;
       --grid: rgba(var(--ink-rgb), .07);
       height: 340vh; padding: 0; view-timeline-name: --turn;
     }
@@ -182,7 +184,8 @@
 /* ── Invite band ── */
 .invite-band {
   position: relative; overflow: hidden;
-  margin: 0 40px;
+  /* Clear space above, so the last photo of the rotunda never runs into the band. */
+  margin: clamp(72px, 10vw, 140px) 40px 0;
   padding: clamp(32px, 5vw, 64px);
   border-radius: clamp(28px, 4vw, 56px);
   background: radial-gradient(120% 120% at 85% 0%, #2a2817, #12110c 60%);
@@ -244,7 +247,7 @@
   .room .photo { width: min(62vw, 300px, (100svh - var(--header-h) - 300px) * .8); }
   .room h3 { font-size: 28px; }
   .room .wall-label p:not(.note) { font-size: 15px; }
-  .invite-band { margin: 0 16px; grid-template-columns: 1fr; }
+  .invite-band { margin: 56px 16px 0; grid-template-columns: 1fr; }
   .invite-copied { text-align: left; }
   .section-new { padding: 72px 20px; grid-template-columns: minmax(0, 340px); }
   .section-new .photo { width: min(80vw, 340px); }
@@ -252,7 +255,8 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
-    .rotunda { --P: 58vmax; --R: 80vmax; --lift: -.42; }
+    /* Photos 80% of a screen apart instead of 120%, so a light swipe reaches the next one. */
+    .rotunda { --P: 58vmax; --R: 80vmax; --lift: -.42; height: 260vh; }
     .room { left: 20px; right: 20px; top: auto; bottom: 52px; transform: none; }
     .room .wall-label { padding-left: 16px; gap: 6px; }
     .room .wall-label p:not(.note) { font-size: 14.5px; }
