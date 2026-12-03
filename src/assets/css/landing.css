@@ -1,7 +1,7 @@
 /* Landing page: the glasshouse rotunda (Notion: Design System v1.2, sections 5 and 6).
-   Only transform and opacity animate. The turn is CSS scroll-driven by a sideways
-   scroller (swipe, trackpad); rotunda.js adds mouse drag and the previous/next
-   buttons. Without support or with reduced motion it is a list. */
+   Only transform and opacity animate. The turn is CSS scroll-driven; rotunda.js
+   only eases wheel scrolling and lands softly on each photo. Without support or
+   with reduced motion it is a list. */
 
 /* ── Hero ── */
 .hero {
@@ -55,7 +55,7 @@
 /* Default: a calm list of rooms. */
 .rotunda { position: relative; padding: 40px 40px 100px; }
 .rotunda .stage { position: relative; }
-.rotunda .ro-view, .rotunda .where, .rotunda .ro-track, .rotunda .ro-nav { display: none; }
+.rotunda .ro-view, .rotunda .where { display: none; }
 .rooms { display: grid; gap: clamp(56px, 8vw, 110px); }
 
 .room {
@@ -69,14 +69,14 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* You stand at the centre of a ring. Photos sit 72° apart at radius .8R; the
-       world sits at the camera (translateZ(P)) and turns one steady 144° to the left
-       as you swipe sideways. The page scrolls past the stage as usual. */
+       world sits at the camera (translateZ(P)) and turns one steady 144° to the left as you scroll. */
     .rotunda {
       --P: 52vmax; --R: 72vmax; --Rs: calc(var(--R) * 1.1); --lift: -.35;
       --grid: rgba(var(--ink-rgb), .07);
-      padding: 0; timeline-scope: --turn;
+      height: 340vh; padding: 0; view-timeline-name: --turn;
     }
     .rotunda .stage {
+      position: sticky; top: var(--header-h);
       height: calc(100vh - var(--header-h));
       height: calc(100svh - var(--header-h));
       overflow: hidden;
@@ -95,7 +95,7 @@
     .ro-world {
       position: absolute; left: 50%; top: 50%; width: 0; height: 0;
       transform-style: preserve-3d; will-change: transform;
-      animation: turn linear both; animation-timeline: --turn;
+      animation: turn linear both; animation-timeline: --turn; animation-range: contain 0% contain 100%;
     }
     @keyframes turn {
       from { transform: translateZ(var(--P)) rotateY(0deg); }
@@ -136,10 +136,10 @@
     .ro-photo .soft { filter: blur(calc(var(--w) * .02)) brightness(.5) saturate(.55); transform: scale(1.08); }
     .ro-photo .sharp {
       opacity: 0; animation: focus linear both; animation-timeline: --turn;
-      animation-range: calc(var(--i) * 50% - 50%) calc(var(--i) * 50% + 50%);
+      animation-range: contain calc(var(--i) * 50% - 50%) contain calc(var(--i) * 50% + 50%);
     }
-    .ro-photo:first-of-type .sharp { animation-name: focus-first; animation-range: 0% 50%; }
-    .ro-photo:last-of-type .sharp  { animation-name: focus-last;  animation-range: 50% 100%; }
+    .ro-photo:first-of-type .sharp { animation-name: focus-first; animation-range: contain 0% contain 50%; }
+    .ro-photo:last-of-type .sharp  { animation-name: focus-last;  animation-range: contain 50% contain 100%; }
     @keyframes focus       { 0%, 10% { opacity: 0; } 40%, 60% { opacity: 1; } 90%, 100% { opacity: 0; } }
     @keyframes focus-first { 0%, 20% { opacity: 1; } 80%, 100% { opacity: 0; } }
     @keyframes focus-last  { 0%, 20% { opacity: 0; } 80%, 100% { opacity: 1; } }
@@ -151,11 +151,11 @@
       left: calc(50% + var(--P) * .42); right: 40px; top: 50%;
       max-width: 380px; opacity: 0; transform: translateY(-50%);
       animation: label linear both; animation-timeline: --turn;
-      animation-range: calc(var(--i) * 50% - 25%) calc(var(--i) * 50% + 25%);
+      animation-range: contain calc(var(--i) * 50% - 25%) contain calc(var(--i) * 50% + 25%);
     }
     .room .photo { display: none; }
-    .room:first-child { animation-name: label-first; animation-range: 0% 25%; }
-    .room:last-child  { animation-name: label-last;  animation-range: 75% 100%; }
+    .room:first-child { animation-name: label-first; animation-range: contain 0% contain 25%; }
+    .room:last-child  { animation-name: label-last;  animation-range: contain 75% contain 100%; }
     @keyframes label       { 0%, 22% { opacity: 0; transform: translateY(-50%) translateX(24px); } 40%, 60% { opacity: 1; transform: translateY(-50%); } 78%, 100% { opacity: 0; transform: translateY(-50%) translateX(-24px); } }
     @keyframes label-first { 0%, 20% { opacity: 1; transform: translateY(-50%); } 60%, 100% { opacity: 0; transform: translateY(-50%) translateX(-24px); } }
     @keyframes label-last  { 0%, 40% { opacity: 0; transform: translateY(-50%) translateX(24px); } 80%, 100% { opacity: 1; transform: translateY(-50%); } }
@@ -166,36 +166,12 @@
       font-style: italic; font-size: 15px; color: var(--mid);
     }
     .where span { position: absolute; right: 0; bottom: 0; white-space: nowrap; opacity: 0; animation: linear both; animation-timeline: --turn; }
-    .where span:nth-child(1) { animation-name: note-first; animation-range: 0%  25%; }
-    .where span:nth-child(2) { animation-name: note;       animation-range: 25% 75%; }
-    .where span:nth-child(3) { animation-name: note-last;  animation-range: 75% 100%; }
+    .where span:nth-child(1) { animation-name: note-first; animation-range: contain 0%  contain 25%; }
+    .where span:nth-child(2) { animation-name: note;       animation-range: contain 25% contain 75%; }
+    .where span:nth-child(3) { animation-name: note-last;  animation-range: contain 75% contain 100%; }
     @keyframes note       { 0%, 30% { opacity: 0; } 42%, 58% { opacity: 1; } 70%, 100% { opacity: 0; } }
     @keyframes note-first { 0%, 30% { opacity: 1; } 60%, 100% { opacity: 0; } }
     @keyframes note-last  { 0%, 40% { opacity: 0; } 70%, 100% { opacity: 1; } }
-
-    /* The sideways scroller that drives the turn: it covers the stage, one snap stop
-       per room, and has no visible scrollbar. Vertical scrolling passes through to the page. */
-    .rotunda .ro-track {
-      display: flex; position: absolute; inset: 0; z-index: 3;
-      overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
-      scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
-      scroll-timeline: --turn x; cursor: grab;
-    }
-    .ro-track::-webkit-scrollbar { display: none; }
-    .ro-track span { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; }
-    .ro-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
-
-    /* Previous / next: for a mouse and the keyboard. */
-    .rotunda .ro-nav { display: flex; gap: 10px; position: absolute; z-index: 4; left: 40px; bottom: 16px; }
-    .ro-nav button {
-      display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-      border-radius: 50%; border: 1px solid rgba(var(--ink-rgb), .3);
-      background: rgba(var(--paper-rgb), .45); color: var(--ink); cursor: pointer;
-      transition: border-color .3s, opacity .3s;
-    }
-    .ro-nav button:hover { border-color: var(--ink); }
-    .ro-nav button[aria-disabled="true"] { opacity: .3; cursor: default; border-color: rgba(var(--ink-rgb), .3); }
-    .ro-nav svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.6; }
 
     /* Gentle rise for the sections after the rotunda: movement only, text is always at full contrast. */
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
@@ -276,19 +252,14 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (max-width: 720px) {
-    .rotunda { --P: 58vmax; --R: 80vmax; --lift: -.5; }
-    .room { left: 20px; right: 20px; top: auto; bottom: 76px; transform: none; }
-    .rotunda .ro-nav { left: 20px; bottom: 14px; }
+    .rotunda { --P: 58vmax; --R: 80vmax; --lift: -.42; }
+    .room { left: 20px; right: 20px; top: auto; bottom: 52px; transform: none; }
     .room .wall-label { padding-left: 16px; gap: 6px; }
     .room .wall-label p:not(.note) { font-size: 14.5px; }
-    .rotunda .where { right: 20px; bottom: 26px; }
+    .rotunda .where { right: 20px; bottom: 20px; }
     @keyframes label       { 0%, 22% { opacity: 0; } 40%, 60% { opacity: 1; } 78%, 100% { opacity: 0; } }
     @keyframes label-first { 0%, 20% { opacity: 1; } 60%, 100% { opacity: 0; } }
     @keyframes label-last  { 0%, 40% { opacity: 0; } 80%, 100% { opacity: 1; } }
-  }
-  @media (prefers-reduced-motion: no-preference) and (max-width: 720px) and (max-height: 720px) {
-    /* Short phones: a smaller photo (its size follows the perspective) so it clears the wall label. */
-    .rotunda { --P: 47vmax; --lift: -.69; }
   }
 }
 

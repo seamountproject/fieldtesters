@@ -22,7 +22,7 @@ scripts:
     </h1>
     <div class="hero-row">
       <p class="hero-intro">A small group of people with early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.</p>
-      <p class="hero-cue" aria-hidden="true"><span></span>Scroll down</p>
+      <p class="hero-cue" aria-hidden="true"><span></span>Scroll to turn</p>
     </div>
   </div>
 </div>
@@ -67,12 +67,6 @@ scripts:
       {%- endfor %}
     </div>
     <p class="where" aria-hidden="true">{% for room in rooms %}<span>Room {{ loop.index }} of {{ rooms | length }}</span>{% endfor %}</p>
-    {#- The turn is driven by this sideways scroller: one snap stop per room. The rooms above are the readable content. -#}
-    <div class="ro-track" aria-hidden="true">{% for room in rooms %}<span></span>{% endfor %}</div>
-    <div class="ro-nav">
-      <button type="button" data-turn="-1" aria-label="Previous room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" data-turn="1" aria-label="Next room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
   </div>
 </section>
 
