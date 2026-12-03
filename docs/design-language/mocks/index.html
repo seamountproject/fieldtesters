@@ -442,7 +442,7 @@ img { display:block; max-width:100%; }
   /* A faint wireframe sphere around you: meridians every 15°, latitude rings every 15° made of short chords, a horizon at eye level. */
   .ro-stage::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:linear-gradient(90deg, transparent, var(--grid) 15%, var(--grid) 85%, transparent); }
   .ro-sphere, .ro-sphere i { position:absolute; left:0; top:0; transform-style:preserve-3d; }
-  .ro-sphere i { display:block; backface-visibility:hidden; }
+  .ro-sphere i { display:block; backface-visibility:hidden; transform-origin:0 0; }
   .ro-sphere .m { width:1px; height:calc(var(--Rs) * 3); background:linear-gradient(transparent, var(--grid) 28%, var(--grid) 72%, transparent);
     transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--Rs) * -1)) translate(-50%, -50%); }
   .ro-sphere .l { height:1px; width:calc(var(--Rs) * var(--c) * .2633 + 2px); background:var(--grid);
