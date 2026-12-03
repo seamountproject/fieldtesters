@@ -403,7 +403,7 @@ img { display:block; max-width:100%; }
   --bg:#080806; --bg-rgb:8,8,6; --panel:#13130f; --ink:#ecebe3; --ink2:#aaa99c; --accent:#cdd29a; --on-accent:#14150c;
   --grad:linear-gradient(100deg, #d3d79c, #d8aa76);
   --glow1:rgba(190,198,120,.13); --glow2:rgba(214,150,90,.11); --glow3:rgba(236,232,210,.07);
-  --line:rgba(236,232,214,.18); --grid:rgba(236,232,214,.07); --photo-glow:rgba(200,170,110,.22);
+  --line:rgba(236,232,214,.18); --grid:rgba(236,232,214,.07); --photo-glow:rgba(200,170,110,.14);
   --intro-filter:saturate(.55) brightness(.5) contrast(1.02);
   --rc-fog:var(--bg); --rc-concrete:var(--bg); --rc-ink:var(--ink); --rc-ink2:var(--ink2); --rc-moss:var(--accent); --rc-paper:var(--on-accent); --rc-line:var(--line);
   background:var(--bg); color:var(--ink); overflow-x:clip; timeline-scope:--ro; }
@@ -411,19 +411,19 @@ img { display:block; max-width:100%; }
 :root[data-palette="dusk"] .v5 { --bg:#060807; --bg-rgb:6,8,7; --panel:#101412; --ink:#e9eee9; --ink2:#a3aea6; --accent:#adc8a8; --on-accent:#0c140d;
   --grad:linear-gradient(100deg, #b2cbab, #93b5b1 50%, #b6abc9);
   --glow1:rgba(150,190,150,.13); --glow2:rgba(150,140,195,.11); --glow3:rgba(130,175,170,.09);
-  --line:rgba(220,235,225,.18); --grid:rgba(220,235,225,.07); --photo-glow:rgba(140,180,165,.22);
+  --line:rgba(220,235,225,.18); --grid:rgba(220,235,225,.07); --photo-glow:rgba(140,180,165,.14);
   --intro-filter:saturate(.5) brightness(.48) hue-rotate(-6deg) contrast(1.02); }
 /* Peat & copper: brown-black, bone to burnt copper, with a breath of moss. Echoes the brand orange, quietly. */
 :root[data-palette="peat"] .v5 { --bg:#090706; --bg-rgb:9,7,6; --panel:#16110e; --ink:#efe8de; --ink2:#b3a698; --accent:#dcb48c; --on-accent:#1b0f07;
   --grad:linear-gradient(100deg, #e9d8bd, #cc8f63);
   --glow1:rgba(205,135,85,.13); --glow2:rgba(120,145,95,.10); --glow3:rgba(235,215,185,.07);
-  --line:rgba(240,225,205,.18); --grid:rgba(240,225,205,.07); --photo-glow:rgba(205,140,90,.22);
+  --line:rgba(240,225,205,.18); --grid:rgba(240,225,205,.07); --photo-glow:rgba(205,140,90,.14);
   --intro-filter:saturate(.5) brightness(.48) sepia(.18) contrast(1.02); }
 /* Mineral: blue-grey black, slate to sage, cool and quiet like wet granite. */
 :root[data-palette="mineral"] .v5 { --bg:#05070a; --bg-rgb:5,7,10; --panel:#0e1217; --ink:#e8ecef; --ink2:#a2abb4; --accent:#b0c3cf; --on-accent:#0b1116;
   --grad:linear-gradient(100deg, #b6c6d2, #a3c2a3);
   --glow1:rgba(125,155,185,.13); --glow2:rgba(140,180,140,.10); --glow3:rgba(210,220,230,.07);
-  --line:rgba(220,228,236,.18); --grid:rgba(220,228,236,.07); --photo-glow:rgba(130,160,185,.22);
+  --line:rgba(220,228,236,.18); --grid:rgba(220,228,236,.07); --photo-glow:rgba(130,160,185,.14);
   --intro-filter:saturate(.45) brightness(.48) contrast(1.02); }
 /* Corridor (current): deep forest night, mist, lichen. For comparison. */
 :root[data-palette="corridor"] .v5 { --bg:#0e1611; --bg-rgb:14,22,17; --panel:var(--moss-2); --ink:var(--mist); --ink2:var(--mist-dim); --accent:var(--lichen); --on-accent:var(--moss-0);
@@ -438,23 +438,19 @@ img { display:block; max-width:100%; }
 .v5 > section, .v5 > aside { position:relative; z-index:1; }
 .v5 .why { background:transparent; border-top-color:var(--line); color:var(--ink2); }
 .v5 .why b { color:var(--accent); }
-.v5-light { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-.v5-light::before { content:""; position:absolute; left:50%; top:-10%; width:80vmax; height:115%; margin-left:-40vmax;
-  background:linear-gradient(180deg, var(--glow3), transparent 80%); clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
-.v5-light i { position:absolute; width:90vmax; aspect-ratio:1; border-radius:50%; will-change:transform; }
-.v5-light i:nth-child(1) { left:-35vmax; top:-45vmax; background:radial-gradient(closest-side, var(--glow1), transparent); }
-.v5-light i:nth-child(2) { right:-35vmax; bottom:-50vmax; background:radial-gradient(closest-side, var(--glow2), transparent); }
-.v5-light i:nth-child(3) { width:60vmax; left:50%; top:20%; margin-left:-30vmax; background:radial-gradient(closest-side, var(--glow3), transparent); }
+.v5-light { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; opacity:.6; }
+/* Studio light, kept low: an even fall-off from the top, a soft halo where you look,
+   and two very large, faint pools of colour drifting slowly at the edges. No beams. */
+.v5-light::before { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--bg-rgb),0), rgba(0,0,0,.35)), radial-gradient(120% 60% at 50% -10%, var(--glow3), transparent 70%); }
+.v5-light i { position:absolute; width:120vmax; aspect-ratio:1; border-radius:50%; will-change:transform; }
+.v5-light i:nth-child(1) { left:-70vmax; top:-60vmax; background:radial-gradient(closest-side, var(--glow1), transparent); }
+.v5-light i:nth-child(2) { right:-70vmax; bottom:-70vmax; background:radial-gradient(closest-side, var(--glow2), transparent); }
+.v5-light i:nth-child(3) { width:70vmax; left:50%; top:50%; margin:-35vmax 0 0 -35vmax; background:radial-gradient(closest-side, var(--glow3), transparent); opacity:.8; }
 @media (prefers-reduced-motion: no-preference) {
   /* Slow, eased loops on curved paths: no stops, no sudden turns. */
-  .v5-light::before { animation:ro-breathe 14s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
-  .v5-light i:nth-child(1) { animation:ro-drift-a 46s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
-  .v5-light i:nth-child(2) { animation:ro-drift-b 58s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
+  .v5-light i:nth-child(1) { animation:ro-drift-a 60s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
+  .v5-light i:nth-child(2) { animation:ro-drift-b 74s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
 }
-@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
-  /* This one follows the turn: it drifts across as you rotate. */
-  .v5-light i:nth-child(3) { animation:ro-sweep linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
-}}
 .v5 .scrollcue i { background:linear-gradient(var(--rc-ink), transparent); }
 .v5 .mh { position:absolute; left:0; right:0; top:0; z-index:20; }
 .v5 .mh nav { color:var(--rc-ink2); }
@@ -504,7 +500,23 @@ img { display:block; max-width:100%; }
   .ro-vit { position:absolute; --w:calc(var(--R) * .56); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * var(--lift, -.35)); margin:0;
     backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8)); }
   .ro-vit .case { aspect-ratio:4/5; border-radius:calc(var(--w) * .035); overflow:hidden; box-shadow:0 0 0 1px var(--line), 0 calc(var(--w) * .1) calc(var(--w) * .2) calc(var(--w) * -.08) var(--photo-glow), 0 0 calc(var(--w) * .25) calc(var(--w) * -.12) var(--photo-glow); background:var(--panel); }
-  .ro-vit .case img { width:100%; height:100%; object-fit:cover; filter:saturate(.88); }
+  /* Depth of field: each photo has a soft copy (blurred, dimmed) under the sharp one. The sharp
+     photo fades in only while it faces you, so what you look at is in focus and the rest of the
+     room falls soft. Only opacity animates; the blur is drawn once. */
+  .ro-vit .case { position:relative; }
+  .ro-vit .case img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.88); }
+  .ro-vit .case .soft { filter:blur(calc(var(--w) * .02)) brightness(.5) saturate(.55); transform:scale(1.08); }
+  .ro-vit .case .sharp { opacity:0; animation:ro-focus linear both; animation-timeline:--ro;
+    animation-range:contain calc(var(--i) * 25% - 25%) contain calc(var(--i) * 25% + 25%); }
+  .ro-vit:first-of-type .case .sharp { animation-name:ro-focus-first; animation-range:contain 0% contain 25%; }
+  .ro-vit:last-of-type .case .sharp { animation-name:ro-focus-last; animation-range:contain 75% contain 100%; }
+  @keyframes ro-focus { 0%, 10% { opacity:0; } 40%, 60% { opacity:1; } 90%, 100% { opacity:0; } }
+  @keyframes ro-focus-first { 0%, 20% { opacity:1; } 80%, 100% { opacity:0; } }
+  @keyframes ro-focus-last { 0%, 20% { opacity:0; } 80%, 100% { opacity:1; } }
+  /* Field of view: the edges of the room fall into shadow. */
+  .ro-stage::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(70% 80% at 50% 50%, transparent 45%, rgba(var(--bg-rgb),.7) 100%); }
+  .ro-labels, .ro-where { z-index:2; }
   /* Labels: flat, crossfading as each vitrine comes to face you. */
   .ro-labels { display:block; inset:0; pointer-events:none; }
   .ro-label { position:absolute; left:calc(50% + var(--P) * .42); right:var(--gutter); top:50%; transform:translateY(-50%); display:block; opacity:0;
@@ -532,10 +544,8 @@ img { display:block; max-width:100%; }
   @keyframes ro-label-first { 0%, 20% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; } 80%, 100% { opacity:1; } }
 }}
-@keyframes ro-sweep { from { transform:translateX(40vw); } to { transform:translateX(-40vw); } }
 @keyframes ro-drift-a { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(14vw,18vh) scale(1.08); } 100% { transform:translate(26vw,6vh) scale(1.14); } }
 @keyframes ro-drift-b { 0% { transform:translate(0,0) scale(1.08); } 50% { transform:translate(-12vw,-16vh) scale(1); } 100% { transform:translate(-24vw,-4vh) scale(.94); } }
-@keyframes ro-breathe { from { opacity:.6; } to { opacity:1; } }
 .ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; }
 .ro-end h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 16px; }
 .ro-end h2 b { font-weight:600; color:var(--rc-moss); }
@@ -822,11 +832,11 @@ img { display:block; max-width:100%; }
   <section class="ro" aria-label="The rotunda">
     <div class="ro-stage">
       <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world"><div class="ro-sphere"></div>
-          <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div></figure>
-          <figure class="ro-vit" style="--a:-72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div></figure>
-          <figure class="ro-vit" style="--a:-144" aria-hidden="true"><div class="case"><img src="img/trail.jpg" alt="" loading="lazy"></div></figure>
-          <figure class="ro-vit" style="--a:-216" aria-hidden="true"><div class="case"><img src="img/hero.jpg" alt="" loading="lazy"></div></figure>
-          <figure class="ro-vit" style="--a:-288" aria-hidden="true"><div class="case"><img src="img/valley.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:0;--i:0" aria-hidden="true"><div class="case"><img class="soft" src="img/testers.jpg" alt="" loading="eager"><img class="sharp" src="img/testers.jpg" alt="" loading="eager"></div></figure>
+          <figure class="ro-vit" style="--a:-72;--i:1" aria-hidden="true"><div class="case"><img class="soft" src="img/runner.jpg" alt="" loading="lazy"><img class="sharp" src="img/runner.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-144;--i:2" aria-hidden="true"><div class="case"><img class="soft" src="img/trail.jpg" alt="" loading="lazy"><img class="sharp" src="img/trail.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-216;--i:3" aria-hidden="true"><div class="case"><img class="soft" src="img/hero.jpg" alt="" loading="lazy"><img class="sharp" src="img/hero.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-288;--i:4" aria-hidden="true"><div class="case"><img class="soft" src="img/valley.jpg" alt="" loading="lazy"><img class="sharp" src="img/valley.jpg" alt="" loading="lazy"></div></figure>
       </div></div>
       <div class="ro-labels">
         <article class="ro-label" style="--i:0"><div class="ro-thumb"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="lazy"></div><div class="ro-text"><span class="n">Experiment 01, idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div></article>
@@ -845,7 +855,7 @@ img { display:block; max-width:100%; }
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
     <li>Nothing but the pictures and a very faint wireframe sphere around you: meridians and latitude rings every 15° that turn with the room, so you feel the space you're standing in. Five large photos with softly rounded corners float inside it.</li>
-    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of light (a skylight that breathes, two pools of colour drifting slowly on curved paths, and one that follows the turn). Wheel scrolling is eased so the turn glides instead of stepping</li>
+    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of low studio light (an even fall-off from the top, a soft halo where you look, two faint pools of colour drifting at the edges). Wheel scrolling is eased so the turn glides instead of stepping.</li><li>Depth of field: the photo you face is sharp and bright, the others fall soft and dim as they turn away, and the edges of the room fade into shadow, like your own field of view. Only opacity animates</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
