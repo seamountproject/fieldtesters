@@ -398,9 +398,8 @@ img { display:block; max-width:100%; }
    on the spot, and each vitrine around the ring is one section of the site. Only the
    ring's rotation moves (one composited transform); labels crossfade in flat 2D. */
 .v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax;
-  /* Brutalist glasshouse in nature: raw concrete in fog, charcoal type, deep moss accents.
-     Contrast on the lightest and darkest concrete: ink 11.5 / 9.6, ink-2 7.3 / 6.1, moss 6.6 / 5.5. */
-  --rc-fog:#f1f2ee; --rc-concrete:#e6e9e2; --rc-ink:#1c211d; --rc-ink2:#3a423b; --rc-moss:#354d29; --rc-paper:#eef1ea; --rc-line:rgba(28,33,29,.22);
+  /* Same palette as the Corridor: deep forest night, mist type, lichen accents. */
+  --rc-fog:#0e1611; --rc-concrete:#0e1611; --rc-ink:var(--mist); --rc-ink2:var(--mist-dim); --rc-moss:var(--lichen); --rc-paper:var(--moss-0); --rc-line:rgba(231,239,226,.2);
   background:var(--rc-fog); color:var(--rc-ink); overflow-x:clip; }
 .v5 .btn.lichen { background:var(--rc-moss); color:var(--rc-paper); }
 .v5 .scrollcue i { background:linear-gradient(var(--rc-ink), transparent); }
@@ -410,8 +409,8 @@ img { display:block; max-width:100%; }
 .v5 .n { font:italic 300 17px/1.3 var(--f-body); color:var(--rc-moss); }
 .ro-intro { position:relative; min-height:88svh; display:grid; align-content:end; padding:120px var(--gutter) clamp(40px,6vw,80px); overflow:hidden; isolation:isolate; }
 .ro-intro .bg { position:absolute; inset:0; z-index:-1; }
-.ro-intro .bg img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:saturate(.55) brightness(1.02) contrast(.92); }
-.ro-intro .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(241,242,238,.55), rgba(241,242,238,.1) 30%, rgba(241,242,238,.5) 55%, rgba(241,242,238,.92) 74%, var(--rc-fog) 96%); }
+.ro-intro .bg img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:saturate(.7) hue-rotate(-8deg) brightness(.55); }
+.ro-intro .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(14,22,17,.2), rgba(14,22,17,.35) 50%, #0e1611 96%), radial-gradient(60% 40% at 50% 0%, rgba(231,239,226,.25), transparent 70%); }
 .ro-intro h1 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(50px,9vw,148px); line-height:.9; letter-spacing:-.04em; margin:0 0 24px; }
 .ro-intro h1 span { display:block; font-weight:600; color:var(--rc-moss); }
 .ro-intro .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:end; }
@@ -434,7 +433,7 @@ img { display:block; max-width:100%; }
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) {
   .ro { height:600vh; padding:0; view-timeline-name:--ro; }
-  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:radial-gradient(60% 55% at 12% 8%, rgba(120,150,100,.16), transparent 70%), radial-gradient(55% 60% at 92% 95%, rgba(53,77,41,.12), transparent 70%), radial-gradient(40% 40% at 80% 15%, rgba(255,255,255,.9), transparent 70%), var(--rc-fog); }
+  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:radial-gradient(70% 45% at 50% 0%, rgba(231,239,226,.1), transparent 70%), radial-gradient(60% 40% at 50% 100%, rgba(143,181,122,.1), transparent 70%), var(--rc-fog); }
   .ro-stage > * { position:absolute; }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
@@ -443,7 +442,7 @@ img { display:block; max-width:100%; }
   /* Five large photos on a ring around you, 72° apart. Nothing else in the room. */
   .ro-vit { position:absolute; --w:calc(var(--R) * .56); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * var(--lift, -.35)); margin:0;
     backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8)); }
-  .ro-vit .case { aspect-ratio:4/5; border-radius:calc(var(--w) * .035); overflow:hidden; box-shadow:0 calc(var(--w) * .05) calc(var(--w) * .12) rgba(28,33,29,.16); }
+  .ro-vit .case { aspect-ratio:4/5; border-radius:calc(var(--w) * .035); overflow:hidden; box-shadow:0 0 0 1px rgba(231,239,226,.2), 0 calc(var(--w) * .1) calc(var(--w) * .2) calc(var(--w) * -.08) rgba(143,181,122,.35); background:var(--moss-2); }
   .ro-vit .case img { width:100%; height:100%; object-fit:cover; filter:saturate(.88); }
   /* Labels: flat, crossfading as each vitrine comes to face you. */
   .ro-labels { display:block; inset:0; pointer-events:none; }
@@ -472,7 +471,7 @@ img { display:block; max-width:100%; }
   @keyframes ro-label-first { 0%, 20% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; } 80%, 100% { opacity:1; } }
 }}
-.ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:radial-gradient(55% 70% at 92% 100%, rgba(53,77,41,.1), transparent 70%), var(--rc-fog); }
+.ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:radial-gradient(80% 120% at 50% 0%, rgba(201,211,106,.12), transparent 60%), var(--rc-fog); }
 .ro-end h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 16px; }
 .ro-end h2 b { font-weight:600; color:var(--rc-moss); }
 .ro-end p { margin:0; color:var(--rc-ink2); max-width:46ch; line-height:1.55; }
@@ -770,8 +769,8 @@ img { display:block; max-width:100%; }
   </section>
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
-    <li>Nothing but the pictures: five large photos with softly rounded corners floating in the room, on a clean light background with faint moss and sage glows, like a modern product site.</li>
-    <li>Colour from the building and its setting: a pale fog white for the space, charcoal for type, deep moss for notes and the button. Every text colour passes WCAG AA on both ends of the concrete gradient.</li>
+    <li>Nothing but the pictures: five large photos with softly rounded corners floating in the room, on the Corridor's deep forest background.</li>
+    <li>Same colours as the Corridor: deep forest green for the space, mist for type and lichen for notes and the button, so the two rooms read as one building.</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
