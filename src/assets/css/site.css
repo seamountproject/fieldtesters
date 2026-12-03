@@ -76,26 +76,21 @@ body {
 .btn-secondary { color: var(--ink); border-color: rgba(231,239,226,.3); }
 .btn-secondary:hover { border-color: var(--ink); }
 
-/* Arch frame: a photo behind glass, fully rounded top. */
-.arch {
+/* Photo: a plain rounded 4:5 frame, the same as the photos in the rotunda.
+   A 1px mist line and a soft green glow below; nothing laid over the picture. */
+.photo {
   position: relative;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 999px 999px 22px 22px;
+  border-radius: 18px;
   background: var(--moss-2);
   box-shadow: 0 0 0 1px rgba(231,239,226,.2), 0 50px 100px -40px rgba(143,181,122,.35);
 }
-.arch picture { display: block; width: 100%; height: 100%; }
-.arch img {
+.photo picture { display: block; width: 100%; height: 100%; }
+.photo img {
   display: block; width: 100%; height: 100%;
   object-fit: cover; filter: saturate(.88);
   transition: transform 1.4s var(--ease-organic);
-}
-.arch::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(231,239,226,.14), transparent 35%, rgba(10,15,11,.35)),
-    linear-gradient(100deg, transparent 16%, rgba(255,255,255,.08) 20%, transparent 28%);
 }
 
 /* Wall label: a thin line on the left, then note, title, text. */
@@ -204,7 +199,7 @@ footer {
 }
 
 @media (hover: hover) {
-  .arch:hover img { transform: scale(1.04); }
+  .photo:hover img { transform: scale(1.04); }
 }
 
 @media (prefers-reduced-motion: reduce) {

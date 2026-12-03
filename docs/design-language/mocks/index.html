@@ -438,7 +438,7 @@ img { display:block; max-width:100%; }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
     transform:translateZ(var(--P)) rotateY(0deg); animation:ro-turn linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
-  @keyframes ro-turn { from { transform:translateZ(var(--P)) rotateY(0deg); } to { transform:translateZ(var(--P)) rotateY(-288deg); } }
+  @keyframes ro-turn { from { transform:translateZ(var(--P)) rotateY(0deg); } to { transform:translateZ(var(--P)) rotateY(288deg); } }
   /* A faint wireframe sphere around you: meridians every 15°, latitude rings every 15° made of short chords, a horizon at eye level. */
   .ro-stage::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:linear-gradient(90deg, transparent, var(--grid) 15%, var(--grid) 85%, transparent); }
   .ro-sphere, .ro-sphere i { position:absolute; left:0; top:0; transform-style:preserve-3d; }
@@ -756,10 +756,10 @@ img { display:block; max-width:100%; }
     <div class="ro-stage">
       <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world"><div class="ro-sphere"></div>
           <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div></figure>
-          <figure class="ro-vit" style="--a:72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div></figure>
-          <figure class="ro-vit" style="--a:144" aria-hidden="true"><div class="case"><img src="img/trail.jpg" alt="" loading="lazy"></div></figure>
-          <figure class="ro-vit" style="--a:216" aria-hidden="true"><div class="case"><img src="img/hero.jpg" alt="" loading="lazy"></div></figure>
-          <figure class="ro-vit" style="--a:288" aria-hidden="true"><div class="case"><img src="img/valley.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-144" aria-hidden="true"><div class="case"><img src="img/trail.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-216" aria-hidden="true"><div class="case"><img src="img/hero.jpg" alt="" loading="lazy"></div></figure>
+          <figure class="ro-vit" style="--a:-288" aria-hidden="true"><div class="case"><img src="img/valley.jpg" alt="" loading="lazy"></div></figure>
       </div></div>
       <div class="ro-labels">
         <article class="ro-label" style="--i:0"><div class="ro-thumb"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="lazy"></div><div class="ro-text"><span class="n">Experiment 01, idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div></article>

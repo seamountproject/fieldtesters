@@ -49,14 +49,14 @@ scripts:
           {%- for a in range(0, 360, 15) %}<i class="m" style="--a:{{ a }}"></i>{% for r in rings %}<i class="l" style="--a:{{ a + 7.5 }};--y:{{ r[0] }};--c:{{ r[1] }}"></i>{% endfor %}{% endfor %}
         </div>
         {%- for room in rooms %}
-        <div class="ro-photo" style="--a:{{ loop.index0 * 72 }}"><img src="{{ room.img }}" alt="" role="presentation" loading="eager" fetchpriority="low" sizes="{{ roomSizes }}"></div>
+        <div class="ro-photo" style="--a:{{ loop.index0 * -72 }}"><img src="{{ room.img }}" alt="" role="presentation" loading="eager" fetchpriority="low" sizes="{{ roomSizes }}"></div>
         {%- endfor %}
       </div>
     </div>
     <div class="rooms">
       {%- for room in rooms %}
       <article class="room" style="--i:{{ loop.index0 }}">
-        <div class="arch"><img src="{{ room.img }}" alt="{{ room.alt }}" sizes="{{ roomSizes }}"></div>
+        <div class="photo"><img src="{{ room.img }}" alt="{{ room.alt }}" sizes="{{ roomSizes }}"></div>
         <div class="wall-label">
           <p class="note">What you get</p>
           <h3>{{ room.title }}</h3>
@@ -88,7 +88,7 @@ scripts:
 
 <!-- What's new -->
 <section class="section-new" id="new" aria-labelledby="new-title">
-  <div class="arch reveal"><img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="(max-width: 720px) 80vw, 440px"></div>
+  <div class="photo reveal"><img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="(max-width: 720px) 80vw, 440px"></div>
   <div class="wall-label reveal">
     <p class="note">What's new · {{ whatsnew.label }}</p>
     <h2 id="new-title">{{ whatsnew.name }}</h2>

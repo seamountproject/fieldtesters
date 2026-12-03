@@ -56,7 +56,7 @@
 
 .room {
   display: grid;
-  grid-template-columns: minmax(0, min(34vw, 400px, (100svh - var(--header-h) - 140px) * .75)) minmax(0, 360px);
+  grid-template-columns: minmax(0, min(34vw, 400px, (100svh - var(--header-h) - 140px) * .8)) minmax(0, 360px);
   justify-content: center; align-items: center;
   gap: clamp(28px, 4vw, 60px);
 }
@@ -65,7 +65,7 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* You stand at the centre of a ring. Photos sit 72° apart at radius .8R; the
-       world sits at the camera (translateZ(P)) and turns one steady 144° as you scroll. */
+       world sits at the camera (translateZ(P)) and turns one steady 144° to the left as you scroll. */
     .rotunda {
       --P: 52vmax; --R: 72vmax; --Rs: calc(var(--R) * 1.1); --lift: -.35;
       --grid: rgba(231,239,226,.09);
@@ -93,7 +93,7 @@
     }
     @keyframes turn {
       from { transform: translateZ(var(--P)) rotateY(0deg); }
-      to   { transform: translateZ(var(--P)) rotateY(-144deg); }
+      to   { transform: translateZ(var(--P)) rotateY(144deg); }
     }
 
     /* A very faint wireframe sphere around you: meridians and latitude rings every 15°.
@@ -133,7 +133,7 @@
       animation: label linear both; animation-timeline: --turn;
       animation-range: contain calc(var(--i) * 50% - 25%) contain calc(var(--i) * 50% + 25%);
     }
-    .room .arch { display: none; }
+    .room .photo { display: none; }
     .room:first-child { animation-name: label-first; animation-range: contain 0% contain 25%; }
     .room:last-child  { animation-name: label-last;  animation-range: contain 75% contain 100%; }
     @keyframes label       { 0%, 22% { opacity: 0; transform: translateY(-50%) translateX(24px); } 40%, 60% { opacity: 1; transform: translateY(-50%); } 78%, 100% { opacity: 0; transform: translateY(-50%) translateX(-24px); } }
@@ -220,13 +220,13 @@
   .hero { padding: 96px 20px 40px; min-height: calc(86svh - var(--header-h)); }
   .rotunda { padding: 24px 20px 72px; }
   .room { grid-template-columns: minmax(0, 340px); gap: 22px; }
-  .room .arch { width: min(62vw, 300px, (100svh - var(--header-h) - 300px) * .75); }
+  .room .photo { width: min(62vw, 300px, (100svh - var(--header-h) - 300px) * .8); }
   .room h3 { font-size: 28px; }
   .room .wall-label p:not(.note) { font-size: 15px; }
   .invite-band { margin: 0 16px; grid-template-columns: 1fr; }
   .invite-copied { text-align: left; }
   .section-new { padding: 72px 20px; grid-template-columns: minmax(0, 340px); }
-  .section-new .arch { width: min(80vw, 340px); }
+  .section-new .photo { width: min(80vw, 340px); }
   .section-contact { margin: 0 20px 64px; }
 }
 @supports (animation-timeline: view()) {
