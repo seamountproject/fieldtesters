@@ -399,26 +399,32 @@ img { display:block; max-width:100%; }
    ring's rotation moves (one composited transform); labels crossfade in flat 2D. */
 .v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax;
   --Rs:calc(var(--R) * 1.1);
-  /* Palette (switch with "Rotunda colours"). Default: Bioluminescent — true black, acid lime to mint light. */
-  --bg:#030503; --bg-rgb:3,5,3; --panel:#0b100c; --ink:#eef6ec; --ink2:#9fb3a3; --accent:#c4ff5e; --on-accent:#051206;
-  --grad:linear-gradient(100deg, #d6ff6a, #6dffb8);
-  --glow1:rgba(150,255,110,.26); --glow2:rgba(40,230,180,.22); --glow3:rgba(210,255,120,.2);
-  --line:rgba(200,255,210,.2); --grid:rgba(190,255,200,.08); --photo-glow:rgba(120,255,160,.32);
-  --intro-filter:saturate(.55) brightness(.42) contrast(1.05);
+  /* Palette (switch with "Rotunda colours"). Default: Lichen & ember — warm black, pale lichen to soft amber. */
+  --bg:#080806; --bg-rgb:8,8,6; --panel:#13130f; --ink:#ecebe3; --ink2:#aaa99c; --accent:#cdd29a; --on-accent:#14150c;
+  --grad:linear-gradient(100deg, #d3d79c, #d8aa76);
+  --glow1:rgba(190,198,120,.13); --glow2:rgba(214,150,90,.11); --glow3:rgba(236,232,210,.07);
+  --line:rgba(236,232,214,.18); --grid:rgba(236,232,214,.07); --photo-glow:rgba(200,170,110,.22);
+  --intro-filter:saturate(.55) brightness(.5) contrast(1.02);
   --rc-fog:var(--bg); --rc-concrete:var(--bg); --rc-ink:var(--ink); --rc-ink2:var(--ink2); --rc-moss:var(--accent); --rc-paper:var(--on-accent); --rc-line:var(--line);
-  background:var(--bg); color:var(--ink); overflow-x:clip; }
-/* Thermal: black with the brand's thermal tones — gold, ember orange, magenta, a little violet. */
-:root[data-palette="thermal"] .v5 { --bg:#050304; --bg-rgb:5,3,4; --panel:#120b0a; --ink:#f7f0ea; --ink2:#bcaea3; --accent:#ff9147; --on-accent:#1c0904;
-  --grad:linear-gradient(100deg, #ffd84d, #ff7a2f 45%, #ff4f8b);
-  --glow1:rgba(255,110,40,.28); --glow2:rgba(255,50,130,.22); --glow3:rgba(130,60,255,.22);
-  --line:rgba(255,215,190,.2); --grid:rgba(255,200,170,.07); --photo-glow:rgba(255,120,60,.32);
-  --intro-filter:saturate(.5) brightness(.4) sepia(.25) contrast(1.05); }
-/* Aurora: near-black blue, mint to sky to violet light, like a lit glass ceiling at night. */
-:root[data-palette="aurora"] .v5 { --bg:#02040a; --bg-rgb:2,4,10; --panel:#090d16; --ink:#eef3fb; --ink2:#a4afc2; --accent:#7ff0d6; --on-accent:#03111a;
-  --grad:linear-gradient(100deg, #8dffc4, #5ad7ff 50%, #a08fff);
-  --glow1:rgba(60,240,200,.24); --glow2:rgba(125,95,255,.28); --glow3:rgba(80,180,255,.22);
-  --line:rgba(200,225,255,.2); --grid:rgba(190,220,255,.08); --photo-glow:rgba(90,200,255,.3);
-  --intro-filter:saturate(.5) brightness(.42) hue-rotate(-12deg) contrast(1.05); }
+  background:var(--bg); color:var(--ink); overflow-x:clip; timeline-scope:--ro; }
+/* Glasshouse dusk: green-black, sage to grey teal to faded lilac, like the last light through old glass. */
+:root[data-palette="dusk"] .v5 { --bg:#060807; --bg-rgb:6,8,7; --panel:#101412; --ink:#e9eee9; --ink2:#a3aea6; --accent:#adc8a8; --on-accent:#0c140d;
+  --grad:linear-gradient(100deg, #b2cbab, #93b5b1 50%, #b6abc9);
+  --glow1:rgba(150,190,150,.13); --glow2:rgba(150,140,195,.11); --glow3:rgba(130,175,170,.09);
+  --line:rgba(220,235,225,.18); --grid:rgba(220,235,225,.07); --photo-glow:rgba(140,180,165,.22);
+  --intro-filter:saturate(.5) brightness(.48) hue-rotate(-6deg) contrast(1.02); }
+/* Peat & copper: brown-black, bone to burnt copper, with a breath of moss. Echoes the brand orange, quietly. */
+:root[data-palette="peat"] .v5 { --bg:#090706; --bg-rgb:9,7,6; --panel:#16110e; --ink:#efe8de; --ink2:#b3a698; --accent:#dcb48c; --on-accent:#1b0f07;
+  --grad:linear-gradient(100deg, #e9d8bd, #cc8f63);
+  --glow1:rgba(205,135,85,.13); --glow2:rgba(120,145,95,.10); --glow3:rgba(235,215,185,.07);
+  --line:rgba(240,225,205,.18); --grid:rgba(240,225,205,.07); --photo-glow:rgba(205,140,90,.22);
+  --intro-filter:saturate(.5) brightness(.48) sepia(.18) contrast(1.02); }
+/* Mineral: blue-grey black, slate to sage, cool and quiet like wet granite. */
+:root[data-palette="mineral"] .v5 { --bg:#05070a; --bg-rgb:5,7,10; --panel:#0e1217; --ink:#e8ecef; --ink2:#a2abb4; --accent:#b0c3cf; --on-accent:#0b1116;
+  --grad:linear-gradient(100deg, #b6c6d2, #a3c2a3);
+  --glow1:rgba(125,155,185,.13); --glow2:rgba(140,180,140,.10); --glow3:rgba(210,220,230,.07);
+  --line:rgba(220,228,236,.18); --grid:rgba(220,228,236,.07); --photo-glow:rgba(130,160,185,.22);
+  --intro-filter:saturate(.45) brightness(.48) contrast(1.02); }
 /* Corridor (current): deep forest night, mist, lichen. For comparison. */
 :root[data-palette="corridor"] .v5 { --bg:#0e1611; --bg-rgb:14,22,17; --panel:var(--moss-2); --ink:var(--mist); --ink2:var(--mist-dim); --accent:var(--lichen); --on-accent:var(--moss-0);
   --grad:linear-gradient(var(--lichen), var(--lichen));
@@ -427,7 +433,28 @@ img { display:block; max-width:100%; }
   --intro-filter:saturate(.7) hue-rotate(-8deg) brightness(.55); }
 /* Gradient accents: highlighted words and primary buttons carry the palette's light. */
 .v5 .ro-intro h1 span, .v5 .ro-end h2 b { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.v5 .btn.lichen, .v5 .mh .join { background:var(--grad); color:var(--on-accent); box-shadow:0 0 28px -6px var(--glow1), 0 0 0 1px rgba(255,255,255,.08) inset; }
+.v5 .btn.lichen, .v5 .mh .join { background:var(--grad); color:var(--on-accent); box-shadow:0 10px 30px -12px var(--photo-glow); }
+/* One background for the whole page: every section is transparent over a single fixed layer of light. */
+.v5 > section, .v5 > aside { position:relative; z-index:1; }
+.v5 .why { background:transparent; border-top-color:var(--line); color:var(--ink2); }
+.v5 .why b { color:var(--accent); }
+.v5-light { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
+.v5-light::before { content:""; position:absolute; left:50%; top:-10%; width:80vmax; height:115%; margin-left:-40vmax;
+  background:linear-gradient(180deg, var(--glow3), transparent 80%); clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); }
+.v5-light i { position:absolute; width:90vmax; aspect-ratio:1; border-radius:50%; will-change:transform; }
+.v5-light i:nth-child(1) { left:-35vmax; top:-45vmax; background:radial-gradient(closest-side, var(--glow1), transparent); }
+.v5-light i:nth-child(2) { right:-35vmax; bottom:-50vmax; background:radial-gradient(closest-side, var(--glow2), transparent); }
+.v5-light i:nth-child(3) { width:60vmax; left:50%; top:20%; margin-left:-30vmax; background:radial-gradient(closest-side, var(--glow3), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  /* Slow, eased loops on curved paths: no stops, no sudden turns. */
+  .v5-light::before { animation:ro-breathe 14s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
+  .v5-light i:nth-child(1) { animation:ro-drift-a 46s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
+  .v5-light i:nth-child(2) { animation:ro-drift-b 58s cubic-bezier(.45,.05,.55,.95) infinite alternate; }
+}
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  /* This one follows the turn: it drifts across as you rotate. */
+  .v5-light i:nth-child(3) { animation:ro-sweep linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
+}}
 .v5 .scrollcue i { background:linear-gradient(var(--rc-ink), transparent); }
 .v5 .mh { position:absolute; left:0; right:0; top:0; z-index:20; }
 .v5 .mh nav { color:var(--rc-ink2); }
@@ -435,10 +462,8 @@ img { display:block; max-width:100%; }
 .ro-intro { position:relative; min-height:88svh; display:grid; align-content:end; padding:120px var(--gutter) clamp(40px,6vw,80px); overflow:hidden; isolation:isolate; }
 .ro-intro .bg { position:absolute; inset:0; z-index:-1; }
 .ro-intro .bg img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:var(--intro-filter); }
-.ro-intro .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(var(--bg-rgb),.15), rgba(var(--bg-rgb),.4) 50%, var(--bg) 96%), radial-gradient(60% 40% at 50% 0%, var(--glow1), transparent 70%); }
-/* A slow pool of coloured light drifting over the intro. */
-.ro-intro::after { content:""; position:absolute; z-index:-1; width:90vmax; aspect-ratio:1; right:-30vmax; bottom:-55vmax; border-radius:50%; background:radial-gradient(closest-side, var(--glow2), transparent); pointer-events:none; }
-@media (prefers-reduced-motion: no-preference) { .ro-intro::after { animation:ro-drift-b 26s ease-in-out infinite alternate; } }
+.ro-intro .bg { -webkit-mask-image:linear-gradient(180deg, #000 35%, transparent 92%); mask-image:linear-gradient(180deg, #000 35%, transparent 92%); }
+.ro-intro .bg::after { content:""; position:absolute; inset:0; background:rgba(var(--bg-rgb),.3); }
 .ro-intro h1 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(50px,9vw,148px); line-height:.9; letter-spacing:-.04em; margin:0 0 24px; }
 .ro-intro h1 span { display:block; font-weight:600; color:var(--rc-moss); }
 .ro-intro .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:end; }
@@ -461,17 +486,7 @@ img { display:block; max-width:100%; }
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) {
   .ro { height:600vh; padding:0; view-timeline-name:--ro; }
-  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:radial-gradient(70% 45% at 50% 0%, var(--glow1), transparent 70%), radial-gradient(60% 40% at 50% 100%, var(--glow2), transparent 70%), var(--bg); }
-  /* Living light: a skylight beam that breathes, two pools of colour drifting on their own,
-     and one that sweeps across as you turn. Transform and opacity only. */
-  .ro-light { display:block; inset:0; overflow:hidden; pointer-events:none; }
-  .ro-light::before { content:""; position:absolute; left:50%; top:-5%; width:70vmax; height:105%; transform:translateX(-50%);
-    background:linear-gradient(180deg, var(--glow3), transparent 75%); clip-path:polygon(43% 0, 57% 0, 100% 100%, 0 100%); animation:ro-breathe 9s ease-in-out infinite alternate; }
-  .ro-light i { position:absolute; width:75vmax; aspect-ratio:1; border-radius:50%; will-change:transform; }
-  .ro-light i:nth-child(1) { left:-30vmax; top:-40vmax; background:radial-gradient(closest-side, var(--glow1), transparent); animation:ro-drift-a 23s ease-in-out infinite alternate; }
-  .ro-light i:nth-child(2) { right:-30vmax; bottom:-45vmax; background:radial-gradient(closest-side, var(--glow2), transparent); animation:ro-drift-b 29s ease-in-out infinite alternate; }
-  .ro-light i:nth-child(3) { width:55vmax; left:50%; top:15%; margin-left:-27.5vmax; background:radial-gradient(closest-side, var(--glow3), transparent); animation:ro-sweep linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
-  @keyframes ro-sweep { from { transform:translateX(45vw); } to { transform:translateX(-45vw); } }
+  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
   .ro-stage > * { position:absolute; }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
@@ -517,11 +532,11 @@ img { display:block; max-width:100%; }
   @keyframes ro-label-first { 0%, 20% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; } 80%, 100% { opacity:1; } }
 }}
-.ro-light { display:none; }
-@keyframes ro-drift-a { from { transform:translate(0,0) scale(1); } to { transform:translate(22vw,14vh) scale(1.15); } }
-@keyframes ro-drift-b { from { transform:translate(0,0) scale(1.1); } to { transform:translate(-20vw,-12vh) scale(.95); } }
-@keyframes ro-breathe { from { opacity:.55; } to { opacity:1; } }
-.ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:radial-gradient(70% 110% at 15% 0%, var(--glow1), transparent 60%), radial-gradient(60% 100% at 95% 100%, var(--glow2), transparent 60%), var(--bg); }
+@keyframes ro-sweep { from { transform:translateX(40vw); } to { transform:translateX(-40vw); } }
+@keyframes ro-drift-a { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(14vw,18vh) scale(1.08); } 100% { transform:translate(26vw,6vh) scale(1.14); } }
+@keyframes ro-drift-b { 0% { transform:translate(0,0) scale(1.08); } 50% { transform:translate(-12vw,-16vh) scale(1); } 100% { transform:translate(-24vw,-4vh) scale(.94); } }
+@keyframes ro-breathe { from { opacity:.6; } to { opacity:1; } }
+.ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; }
 .ro-end h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 16px; }
 .ro-end h2 b { font-weight:600; color:var(--rc-moss); }
 .ro-end p { margin:0; color:var(--rc-ink2); max-width:46ch; line-height:1.55; }
@@ -552,9 +567,10 @@ img { display:block; max-width:100%; }
   </label>
   <label>Rotunda colours
     <select id="palpick">
-      <option value="biolume">Bioluminescent (black)</option>
-      <option value="thermal">Thermal (black)</option>
-      <option value="aurora">Aurora (black)</option>
+      <option value="lichen">Lichen &amp; ember</option>
+      <option value="dusk">Glasshouse dusk</option>
+      <option value="peat">Peat &amp; copper</option>
+      <option value="mineral">Mineral</option>
       <option value="corridor">Corridor (current)</option>
     </select>
   </label>
@@ -796,6 +812,7 @@ img { display:block; max-width:100%; }
 
 <!-- ═══════════ 5 · ROTUNDA ═══════════ -->
 <main class="v5" id="v-rotunda" data-view>
+  <div class="v5-light" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="mh"><span class="wm">Seamount</span><nav><span>Program</span><span>Expeditions</span><span>What's new</span></nav><span class="join">Join</span></div>
   <section class="ro-intro">
     <div class="bg"><img src="img/peaks.jpg" alt=""></div>
@@ -804,7 +821,6 @@ img { display:block; max-width:100%; }
   </section>
   <section class="ro" aria-label="The rotunda">
     <div class="ro-stage">
-      <div class="ro-light" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world"><div class="ro-sphere"></div>
           <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div></figure>
           <figure class="ro-vit" style="--a:-72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div></figure>
@@ -829,7 +845,7 @@ img { display:block; max-width:100%; }
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
     <li>Nothing but the pictures and a very faint wireframe sphere around you: meridians and latitude rings every 15° that turn with the room, so you feel the space you're standing in. Five large photos with softly rounded corners float inside it.</li>
-    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Three experimental palettes on true black (Bioluminescent, Thermal, Aurora) bring gradient accents and living light: a skylight beam that breathes, two pools of colour drifting slowly, and one that sweeps across as you turn. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette (lowest 6.6:1)</li>
+    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of light (a skylight that breathes, two pools of colour drifting slowly on curved paths, and one that follows the turn). Wheel scrolling is eased so the turn glides instead of stepping</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
@@ -856,6 +872,29 @@ img { display:block; max-width:100%; }
   pick.addEventListener('change', () => root.dataset.type = pick.value);
   const pal = document.getElementById('palpick');
   pal.addEventListener('change', () => root.dataset.palette = pal.value);
+
+  // ── rotunda: eased wheel scrolling. A mouse wheel moves in steps; here each step sets a
+  // target and the page glides to it, so the scroll-driven turn and light glide too.
+  // Touch and trackpad momentum, keys and the scrollbar stay native. Off with reduced motion.
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const view = document.getElementById('v-rotunda');
+    let target = null, raf = 0;
+    const glide = () => {
+      const d = target - scrollY;
+      if (Math.abs(d) < .5) { scrollTo(0, target); target = null; raf = 0; return; }
+      scrollTo(0, scrollY + d * .1); raf = requestAnimationFrame(glide);
+    };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || !view.offsetParent || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+      const max = document.documentElement.scrollHeight - innerHeight;
+      target = Math.max(0, Math.min(max, (target ?? scrollY) + dy));
+      if (!raf) raf = requestAnimationFrame(glide);
+    }, { passive:false });
+    addEventListener('keydown', () => { cancelAnimationFrame(raf); raf = 0; target = null; });
+  })();
   const pause = document.getElementById('pause');
   pause.addEventListener('click', () => { const p = root.classList.toggle('paused'); pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Resume motion' : 'Pause motion'; });
   document.addEventListener('visibilitychange', () => { if (pause.getAttribute('aria-pressed') !== 'true') root.classList.toggle('paused', document.hidden); });
