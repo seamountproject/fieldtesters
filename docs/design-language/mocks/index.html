@@ -397,38 +397,44 @@ img { display:block; max-width:100%; }
    A ring of glass panes and concrete piers, built once in CSS 3D. Scrolling turns you
    on the spot, and each vitrine around the ring is one section of the site. Only the
    ring's rotation moves (one composited transform); labels crossfade in flat 2D. */
-.v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax; background:#0e1611; color:var(--mist); overflow-x:clip; }
+.v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax;
+  /* Brutalist glasshouse in nature: raw concrete in fog, charcoal type, deep moss accents.
+     Contrast on the lightest and darkest concrete: ink 11.5 / 9.6, ink-2 7.3 / 6.1, moss 6.6 / 5.5. */
+  --rc-fog:#d6d9d1; --rc-concrete:#c5c8bf; --rc-ink:#1c211d; --rc-ink2:#3a423b; --rc-moss:#354d29; --rc-paper:#eef1ea; --rc-line:rgba(28,33,29,.22);
+  background:var(--rc-fog); color:var(--rc-ink); overflow-x:clip; }
+.v5 .btn.lichen { background:var(--rc-moss); color:var(--rc-paper); }
+.v5 .scrollcue i { background:linear-gradient(var(--rc-ink), transparent); }
 .v5 .mh { position:absolute; left:0; right:0; top:0; z-index:20; }
-.v5 .mh .join { background:var(--lichen); color:var(--moss-0); }
-.v5 .mh nav { color:#d6dfd3; }
-.v5 .n { font:italic 300 17px/1.3 var(--f-body); color:var(--lichen); }
+.v5 .mh .join { background:var(--rc-moss); color:var(--rc-paper); }
+.v5 .mh nav { color:var(--rc-ink2); }
+.v5 .n { font:italic 300 17px/1.3 var(--f-body); color:var(--rc-moss); }
 .ro-intro { position:relative; min-height:88svh; display:grid; align-content:end; padding:120px var(--gutter) clamp(40px,6vw,80px); overflow:hidden; isolation:isolate; }
 .ro-intro .bg { position:absolute; inset:0; z-index:-1; }
-.ro-intro .bg img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:saturate(.45) brightness(.72); }
-.ro-intro .bg::after { content:""; position:absolute; inset:0; background:radial-gradient(70% 30% at 50% 62%, rgba(226,234,222,.36), transparent 70%), linear-gradient(180deg, rgba(20,28,23,.35), rgba(20,28,23,.05) 35%, rgba(20,28,23,.5) 70%, #141c17 98%); }
+.ro-intro .bg img { width:100%; height:100%; object-fit:cover; object-position:50% 30%; filter:saturate(.55) brightness(1.02) contrast(.92); }
+.ro-intro .bg::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(214,217,209,.55), rgba(214,217,209,.12) 30%, rgba(214,217,209,.5) 55%, rgba(214,217,209,.9) 74%, var(--rc-fog) 96%); }
 .ro-intro h1 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(50px,9vw,148px); line-height:.9; letter-spacing:-.04em; margin:0 0 24px; }
-.ro-intro h1 span { display:block; font-weight:600; color:var(--lichen); }
+.ro-intro h1 span { display:block; font-weight:600; color:var(--rc-moss); }
 .ro-intro .row { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px; align-items:end; }
-.ro-intro p { max-width:42ch; color:#d6dfd3; line-height:1.55; margin:0; font-size:18px; }
-.ro-intro .scrollcue { color:#d6dfd3; }
+.ro-intro p { max-width:42ch; color:var(--rc-ink2); line-height:1.55; margin:0; font-size:18px; }
+.ro-intro .scrollcue { color:var(--rc-ink2); }
 
 /* Default (no scroll-driven animation, or reduced motion): a calm list of vitrines. */
 .ro { position:relative; padding:24px var(--gutter) 90px; }
 .ro-view, .ro-where { display:none; }
 .ro-labels { display:grid; gap:clamp(48px,8vw,90px); }
 .ro-label { display:grid; grid-template-columns:minmax(0,300px) minmax(0,380px); justify-content:center; align-items:center; gap:clamp(24px,4vw,56px); }
-.ro-thumb { aspect-ratio:3/4; border-radius:999px 999px 14px 14px; overflow:hidden; box-shadow:0 0 0 1px rgba(231,239,226,.4), 0 0 0 9px rgba(200,224,196,.07), 0 0 0 10px rgba(231,239,226,.16); }
+.ro-thumb { aspect-ratio:3/4; border-radius:999px 999px 14px 14px; overflow:hidden; }
 .ro-thumb img { width:100%; height:100%; object-fit:cover; filter:saturate(.82); }
-.ro-text { display:grid; gap:8px; justify-items:start; padding-left:18px; border-left:1px solid rgba(231,239,226,.24); }
+.ro-text { display:grid; gap:8px; justify-items:start; padding-left:18px; border-left:1px solid var(--rc-line); }
 .ro-text b { font-family:var(--type-override, var(--vfont)); font-size:clamp(28px,3vw,42px); line-height:1.02; font-weight:400; letter-spacing:-.02em; }
-.ro-text p { margin:0; font-size:15.5px; line-height:1.55; color:#c3cfc0; max-width:34ch; }
+.ro-text p { margin:0; font-size:15.5px; line-height:1.55; color:var(--rc-ink2); max-width:34ch; }
 .ro-text .btn { margin-top:10px; }
 @media (max-width:720px) { .ro-label { grid-template-columns:minmax(0,300px); } }
 
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) {
   .ro { height:600vh; padding:0; view-timeline-name:--ro; }
-  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#0e1611; }
+  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:linear-gradient(180deg, var(--rc-fog), var(--rc-concrete)); }
   .ro-stage > * { position:absolute; }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
@@ -450,7 +456,7 @@ img { display:block; max-width:100%; }
   @keyframes ro-label { 0%, 22% { opacity:0; transform:translateY(-50%) translateX(24px); } 40%, 60% { opacity:1; transform:translateY(-50%); } 78%, 100% { opacity:0; transform:translateY(-50%) translateX(-24px); } }
   @keyframes ro-label-first { 0%, 20% { opacity:1; transform:translateY(-50%); } 60%, 100% { opacity:0; transform:translateY(-50%) translateX(-24px); } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; transform:translateY(-50%) translateX(24px); } 80%, 100% { opacity:1; transform:translateY(-50%); } }
-  .ro-where { display:block; right:var(--gutter); bottom:24px; z-index:5; font:italic 300 15px/1 var(--f-body); color:#c3cfc0; }
+  .ro-where { display:block; right:var(--gutter); bottom:24px; z-index:5; font:italic 300 15px/1 var(--f-body); color:var(--rc-ink2); }
   .ro-where span { position:absolute; right:0; bottom:0; white-space:nowrap; opacity:0; animation:ro-note linear both; animation-timeline:--ro; animation-range:contain calc(var(--i) * 25% - 12.5%) contain calc(var(--i) * 25% + 12.5%); }
   .ro-where span:first-child { animation-name:ro-note-first; animation-range:contain 0% contain 12.5%; }
   .ro-where span:last-child { animation-name:ro-note-last; animation-range:contain 87.5% contain 100%; }
@@ -466,10 +472,10 @@ img { display:block; max-width:100%; }
   @keyframes ro-label-first { 0%, 20% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; } 80%, 100% { opacity:1; } }
 }}
-.ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:radial-gradient(80% 120% at 50% 0%, rgba(214,230,206,.12), transparent 60%); }
+.ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; background:linear-gradient(180deg, var(--rc-concrete), var(--rc-fog)); }
 .ro-end h2 { font-family:var(--type-override, var(--vfont)); font-weight:300; font-size:clamp(40px,6vw,92px); line-height:.92; letter-spacing:-.035em; margin:0 0 16px; }
-.ro-end h2 b { font-weight:600; color:var(--lichen); }
-.ro-end p { margin:0; color:#c3cfc0; max-width:46ch; line-height:1.55; }
+.ro-end h2 b { font-weight:600; color:var(--rc-moss); }
+.ro-end p { margin:0; color:var(--rc-ink2); max-width:46ch; line-height:1.55; }
 @media (max-width:720px) { .ro-end { grid-template-columns:1fr; } }
 </style>
 
@@ -764,7 +770,8 @@ img { display:block; max-width:100%; }
   </section>
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
-    <li>Nothing but the pictures: no walls, floor or frames, just five arched photos floating in the dark, so the content is the room.</li>
+    <li>Nothing but the pictures: no walls, floor or frames, just five arched photos floating in the room, so the content is the room.</li>
+    <li>Colour from the building itself: raw concrete in fog for the space, charcoal for type, deep moss for notes and the button. Every text colour passes WCAG AA on both ends of the concrete gradient.</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
