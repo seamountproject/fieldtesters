@@ -468,7 +468,7 @@ img { display:block; max-width:100%; }
 
 /* Default (no scroll-driven animation, or reduced motion): a calm list of vitrines. */
 .ro { position:relative; padding:24px var(--gutter) 90px; }
-.ro-view, .ro-where { display:none; }
+.ro-view, .ro-where, .ro-track, .ro-nav { display:none; }
 .ro-labels { display:grid; gap:clamp(48px,8vw,90px); }
 .ro-label { display:grid; grid-template-columns:minmax(0,300px) minmax(0,380px); justify-content:center; align-items:center; gap:clamp(24px,4vw,56px); }
 .ro-thumb { aspect-ratio:3/4; border-radius:999px 999px 14px 14px; overflow:hidden; }
@@ -481,12 +481,13 @@ img { display:block; max-width:100%; }
 
 @supports (animation-timeline: view()) {
 @media (prefers-reduced-motion: no-preference) {
-  .ro { height:600vh; padding:0; view-timeline-name:--ro; }
-  .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+  /* One screen tall; the page scrolls past it. A sideways scroller (.ro-track) drives the turn. */
+  .ro { padding:0; timeline-scope:--ro; }
+  .ro-stage { position:relative; height:100vh; height:100svh; overflow:hidden; }
   .ro-stage > * { position:absolute; }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
-    transform:translateZ(var(--P)) rotateY(0deg); animation:ro-turn linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
+    transform:translateZ(var(--P)) rotateY(0deg); animation:ro-turn linear both; animation-timeline:--ro; }
   @keyframes ro-turn { from { transform:translateZ(var(--P)) rotateY(0deg); } to { transform:translateZ(var(--P)) rotateY(288deg); } }
   /* A faint wireframe sphere around you: meridians every 15°, latitude rings every 15° made of short chords, a horizon at eye level. */
   .ro-stage::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:linear-gradient(90deg, transparent, var(--grid) 15%, var(--grid) 85%, transparent); }
@@ -507,9 +508,9 @@ img { display:block; max-width:100%; }
   .ro-vit .case img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.88); }
   .ro-vit .case .soft { filter:blur(calc(var(--w) * .02)) brightness(.5) saturate(.55); transform:scale(1.08); }
   .ro-vit .case .sharp { opacity:0; animation:ro-focus linear both; animation-timeline:--ro;
-    animation-range:contain calc(var(--i) * 25% - 25%) contain calc(var(--i) * 25% + 25%); }
-  .ro-vit:first-of-type .case .sharp { animation-name:ro-focus-first; animation-range:contain 0% contain 25%; }
-  .ro-vit:last-of-type .case .sharp { animation-name:ro-focus-last; animation-range:contain 75% contain 100%; }
+    animation-range:calc(var(--i) * 25% - 25%) calc(var(--i) * 25% + 25%); }
+  .ro-vit:first-of-type .case .sharp { animation-name:ro-focus-first; animation-range:0% 25%; }
+  .ro-vit:last-of-type .case .sharp { animation-name:ro-focus-last; animation-range:75% 100%; }
   @keyframes ro-focus { 0%, 10% { opacity:0; } 40%, 60% { opacity:1; } 90%, 100% { opacity:0; } }
   @keyframes ro-focus-first { 0%, 20% { opacity:1; } 80%, 100% { opacity:0; } }
   @keyframes ro-focus-last { 0%, 20% { opacity:0; } 80%, 100% { opacity:1; } }
@@ -518,32 +519,52 @@ img { display:block; max-width:100%; }
     background:radial-gradient(70% 80% at 50% 50%, transparent 45%, rgba(var(--bg-rgb),.7) 100%); }
   .ro-labels, .ro-where { z-index:2; }
   /* Labels: flat, crossfading as each vitrine comes to face you. */
-  .ro-labels { display:block; inset:0; pointer-events:none; }
+  .ro-labels { display:block; inset:0; pointer-events:none; z-index:4; }
   .ro-label { position:absolute; left:calc(50% + var(--P) * .42); right:var(--gutter); top:50%; transform:translateY(-50%); display:block; opacity:0;
-    animation:ro-label linear both; animation-timeline:--ro; animation-range:contain calc(var(--i) * 25% - 12.5%) contain calc(var(--i) * 25% + 12.5%); }
-  .ro-label:first-child { animation-name:ro-label-first; animation-range:contain 0% contain 12.5%; }
-  .ro-label:last-child { animation-name:ro-label-last; animation-range:contain 87.5% contain 100%; pointer-events:auto; }
+    animation:ro-label linear both; animation-timeline:--ro; animation-range:calc(var(--i) * 25% - 12.5%) calc(var(--i) * 25% + 12.5%); }
+  .ro-label:first-child { animation-name:ro-label-first; animation-range:0% 12.5%; }
+  .ro-label:last-child { animation-name:ro-label-last; animation-range:87.5% 100%; pointer-events:auto; }
   .ro-label .ro-thumb { display:none; }
   .ro-text { padding:8px 0 8px 22px; max-width:400px; }
   @keyframes ro-label { 0%, 22% { opacity:0; transform:translateY(-50%) translateX(24px); } 40%, 60% { opacity:1; transform:translateY(-50%); } 78%, 100% { opacity:0; transform:translateY(-50%) translateX(-24px); } }
   @keyframes ro-label-first { 0%, 20% { opacity:1; transform:translateY(-50%); } 60%, 100% { opacity:0; transform:translateY(-50%) translateX(-24px); } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; transform:translateY(-50%) translateX(24px); } 80%, 100% { opacity:1; transform:translateY(-50%); } }
   .ro-where { display:block; right:var(--gutter); bottom:24px; z-index:5; font:italic 300 15px/1 var(--f-body); color:var(--rc-ink2); }
-  .ro-where span { position:absolute; right:0; bottom:0; white-space:nowrap; opacity:0; animation:ro-note linear both; animation-timeline:--ro; animation-range:contain calc(var(--i) * 25% - 12.5%) contain calc(var(--i) * 25% + 12.5%); }
-  .ro-where span:first-child { animation-name:ro-note-first; animation-range:contain 0% contain 12.5%; }
-  .ro-where span:last-child { animation-name:ro-note-last; animation-range:contain 87.5% contain 100%; }
+  .ro-where span { position:absolute; right:0; bottom:0; white-space:nowrap; opacity:0; animation:ro-note linear both; animation-timeline:--ro; animation-range:calc(var(--i) * 25% - 12.5%) calc(var(--i) * 25% + 12.5%); }
+  .ro-where span:first-child { animation-name:ro-note-first; animation-range:0% 12.5%; }
+  .ro-where span:last-child { animation-name:ro-note-last; animation-range:87.5% 100%; }
   @keyframes ro-note { 0%, 30% { opacity:0; } 42%, 58% { opacity:1; } 70%, 100% { opacity:0; } }
   @keyframes ro-note-first { 0%, 30% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-note-last { 0%, 40% { opacity:0; } 70%, 100% { opacity:1; } }
+  /* The sideways scroller: covers the stage, one snap stop per photo, no visible scrollbar.
+     Touch swipes and trackpads turn the ring natively; vertical scrolling passes to the page. */
+  .ro-track { display:flex; inset:0; z-index:3; overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+    scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scroll-timeline:--ro x; cursor:grab; }
+  .ro-track::-webkit-scrollbar { display:none; }
+  .ro-track span { flex:0 0 100%; scroll-snap-align:center; scroll-snap-stop:always; }
+  .ro-track.is-dragging { cursor:grabbing; scroll-snap-type:none; }
+  /* Previous / next, for a mouse and the keyboard. */
+  .ro-nav { display:flex; gap:10px; left:var(--gutter); bottom:16px; z-index:6; }
+  .ro-nav button { display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:50%;
+    border:1px solid var(--line); background:rgba(var(--bg-rgb),.45); color:var(--ink); cursor:pointer; transition:border-color .3s, opacity .3s; }
+  .ro-nav button:hover { border-color:var(--ink); }
+  .ro-nav button[aria-disabled="true"] { opacity:.3; cursor:default; border-color:var(--line); }
+  .ro-nav svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.6; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width:760px) {
-  .v5 { --P:58vmax; --R:80vmax; --lift:-.42; }
-  .ro-label { left:var(--gutter); right:var(--gutter); top:auto; bottom:56px; transform:none; }
+  .v5 { --P:58vmax; --R:80vmax; --lift:-.5; }
+  .ro-label { left:var(--gutter); right:var(--gutter); top:auto; bottom:80px; transform:none; }
+  .ro-nav { bottom:14px; }
+  .ro-where { bottom:28px; }
   .ro-text { padding:6px 0 6px 18px; }
   @keyframes ro-label { 0%, 22% { opacity:0; } 40%, 60% { opacity:1; } 78%, 100% { opacity:0; } }
   @keyframes ro-label-first { 0%, 20% { opacity:1; } 60%, 100% { opacity:0; } }
   @keyframes ro-label-last { 0%, 40% { opacity:0; } 80%, 100% { opacity:1; } }
 }}
+@media (prefers-reduced-motion: no-preference) and (max-width:760px) and (max-height:720px) {
+  /* Short phones: a smaller photo (its size follows the perspective) so it clears the label. */
+  .v5 { --P:47vmax; --lift:-.69; }
+}
 @keyframes ro-drift-a { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(14vw,18vh) scale(1.08); } 100% { transform:translate(26vw,6vh) scale(1.14); } }
 @keyframes ro-drift-b { 0% { transform:translate(0,0) scale(1.08); } 50% { transform:translate(-12vw,-16vh) scale(1); } 100% { transform:translate(-24vw,-4vh) scale(.94); } }
 .ro-end { padding:clamp(60px,9vw,120px) var(--gutter); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:28px; align-items:end; }
@@ -827,7 +848,7 @@ img { display:block; max-width:100%; }
   <section class="ro-intro">
     <div class="bg"><img src="img/peaks.jpg" alt=""></div>
     <h1>Stand in the middle <span>of the lab.</span></h1>
-    <div class="row"><p>The program in a ring around you. Turn slowly: each picture is one experiment we're working on.</p><span class="scrollcue"><i></i>Scroll to turn</span></div>
+    <div class="row"><p>The program in a ring around you. Turn slowly: each picture is one experiment we're working on.</p><span class="scrollcue"><i></i>Swipe sideways to turn</span></div>
   </section>
   <section class="ro" aria-label="The rotunda">
     <div class="ro-stage">
@@ -846,6 +867,8 @@ img { display:block; max-width:100%; }
         <article class="ro-label" style="--i:4"><div class="ro-thumb"><img src="img/valley.jpg" alt="Chalet in a green alpine valley" loading="lazy"></div><div class="ro-text"><span class="n">Experiment 05, you</span><b>Step inside</b><p>Honest feedback is welcome, including the parts that don't work.</p><a class="btn lichen" href="#rotunda">Join the field testers</a></div></article>
       </div>
       <div class="ro-where" aria-hidden="true"><span style="--i:0">Experiment 1 of 5</span><span style="--i:1">Experiment 2 of 5</span><span style="--i:2">Experiment 3 of 5</span><span style="--i:3">Experiment 4 of 5</span><span style="--i:4">Experiment 5 of 5</span></div>
+      <div class="ro-track" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="ro-nav"><button type="button" data-turn="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-turn="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
   </section>
   <section class="ro-end">
@@ -853,9 +876,9 @@ img { display:block; max-width:100%; }
     <div class="btns"><a class="btn lichen" href="#rotunda">Join the field testers</a></div>
   </section>
   <aside class="why"><b>Why</b><ul>
-    <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
+    <li>You stand at the centre of the lab with the program in a ring around you. Swiping sideways turns you on the spot (or drag, or use the arrows), and each picture is one section of the site. Scrolling down simply moves on past the room.</li>
     <li>Nothing but the pictures and a very faint wireframe sphere around you: meridians and latitude rings every 15° that turn with the room, so you feel the space you're standing in. Five large photos with softly rounded corners float inside it.</li>
-    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of low studio light (an even fall-off from the top, a soft halo where you look, two faint pools of colour drifting at the edges). Wheel scrolling is eased so the turn glides instead of stepping, with a soft landing: stop close to a photo and the room eases onto it; stop mid-turn and nothing pulls.</li><li>Depth of field: the photo you face is sharp and bright, the others fall soft and dim as they turn away, and the edges of the room fade into shadow, like your own field of view. Only opacity animates</li>
+    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of low studio light (an even fall-off from the top, a soft halo where you look, two faint pools of colour drifting at the edges). Each swipe lands on the next picture, one at a time, so you never overshoot.</li><li>Depth of field: the photo you face is sharp and bright, the others fall soft and dim as they turn away, and the edges of the room fade into shadow, like your own field of view. Only opacity animates</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
@@ -883,46 +906,49 @@ img { display:block; max-width:100%; }
   const pal = document.getElementById('palpick');
   pal.addEventListener('change', () => root.dataset.palette = pal.value);
 
-  // ── rotunda: eased wheel scrolling. A mouse wheel moves in steps; here each step sets a
-  // target and the page glides to it, so the scroll-driven turn and light glide too.
-  // Soft landing: when scrolling stops close to a photo (within a third of the way to the
-  // next one), the page eases onto it, so a flick doesn't leave you just past it. Stopping
-  // mid-turn, or anywhere outside the ring, is left alone. Off with reduced motion.
+  // ── rotunda: turn sideways. A sideways scroller with one snap stop per picture drives the
+  // turn in CSS, so touch and trackpad swipes work natively and scrolling down moves on past the
+  // room. Here: previous / next buttons (arrow keys while one has focus) and mouse drag, landing
+  // on the next picture when dragged far enough. Off with reduced motion.
   (() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const view = document.getElementById('v-rotunda'), ro = view.querySelector('.ro');
-    let target = null, raf = 0, ease = .1, idle = 0;
-    const glide = () => {
-      const d = target - scrollY;
-      if (Math.abs(d) < 1) { scrollTo(0, target); target = null; raf = 0; return; }
-      // Move at least a pixel per frame: scroll positions round to whole pixels, so a smaller step would never arrive.
-      const move = d * ease;
-      scrollTo(0, scrollY + (Math.abs(move) < 1 ? Math.sign(d) : move)); raf = requestAnimationFrame(glide);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !CSS.supports('animation-timeline: scroll()')) return;
+    const view = document.getElementById('v-rotunda'), track = view.querySelector('.ro-track');
+    const buttons = [...view.querySelectorAll('[data-turn]')], last = track.children.length - 1;
+    const width = () => track.clientWidth || 1, current = () => Math.round(track.scrollLeft / width());
+    const clamp = i => Math.max(0, Math.min(last, i));
+    const turnTo = i => track.scrollTo({ left: clamp(i) * width(), behavior: 'smooth' });
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      for (const b of buttons) b.setAttribute('aria-disabled', String(+b.dataset.turn < 0 ? track.scrollLeft < 2 : track.scrollLeft > max - 2));
     };
-    const go = (y, e) => { target = Math.round(y); ease = e; if (!raf) raf = requestAnimationFrame(glide); };
-    const landing = y => {
-      const top = ro.getBoundingClientRect().top + scrollY, step = (ro.offsetHeight - innerHeight) / 4;
-      if (step <= 0 || y < top || y > top + 4 * step) return null;
-      const stop = top + Math.round((y - top) / step) * step;
-      return Math.abs(stop - y) < step / 3 ? stop : null;
+    let ticking = false;
+    track.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive:true });
+    addEventListener('resize', update); update();
+    for (const b of buttons) {
+      b.addEventListener('click', () => turnTo(current() + +b.dataset.turn));
+      b.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); turnTo(current() + (e.key === 'ArrowRight' ? 1 : -1)); } });
+    }
+    // Mouse drag: snapping is off while dragging, then the ring eases onto a picture.
+    let drag = null, glide = 0;
+    const easeTo = i => {
+      const from = track.scrollLeft, to = clamp(i) * width(), t0 = performance.now();
+      const step = now => { const t = Math.min(1, (now - t0) / 420); track.scrollLeft = from + (to - from) * (1 - (1 - t) ** 3);
+        if (t < 1) glide = requestAnimationFrame(step); else track.classList.remove('is-dragging'); };
+      glide = requestAnimationFrame(step);
     };
-    const settle = () => {
-      if (!view.offsetParent) return;
-      const from = target ?? scrollY, stop = landing(from);
-      // Already gliding (from the wheel): keep its pace and just aim at the photo. At rest: ease on gently.
-      if (stop !== null && Math.abs(Math.round(stop) - from) > 1) go(stop, raf ? ease : .05);
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      cancelAnimationFrame(glide); drag = { x: e.clientX, left: track.scrollLeft, from: current() };
+      track.classList.add('is-dragging'); track.setPointerCapture(e.pointerId); e.preventDefault();
+    });
+    track.addEventListener('pointermove', e => { if (drag) track.scrollLeft = drag.left - (e.clientX - drag.x); });
+    const release = e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x, far = Math.abs(dx) > Math.min(80, width() * .08);
+      const target = far ? drag.from - Math.sign(dx) : Math.round(track.scrollLeft / width());
+      drag = null; easeTo(target);
     };
-    addEventListener('wheel', e => {
-      if (e.ctrlKey || !view.offsetParent || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-      const max = document.documentElement.scrollHeight - innerHeight;
-      go(Math.max(0, Math.min(max, (target ?? scrollY) + dy)), .1);
-      clearTimeout(idle); idle = setTimeout(settle, 180);
-    }, { passive:false });
-    // Touch, trackpad momentum and the scrollbar: settle once the native scroll has ended.
-    addEventListener('scrollend', () => { if (!raf) settle(); });
-    addEventListener('keydown', () => { cancelAnimationFrame(raf); raf = 0; target = null; clearTimeout(idle); });
+    track.addEventListener('pointerup', release); track.addEventListener('pointercancel', release);
   })();
   const pause = document.getElementById('pause');
   pause.addEventListener('click', () => { const p = root.classList.toggle('paused'); pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Resume motion' : 'Pause motion'; });
