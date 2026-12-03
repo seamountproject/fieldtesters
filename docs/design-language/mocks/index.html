@@ -414,7 +414,7 @@ img { display:block; max-width:100%; }
 
 /* Default (no scroll-driven animation, or reduced motion): a calm list of vitrines. */
 .ro { position:relative; padding:24px var(--gutter) 90px; }
-.ro-view, .ro-sky, .ro-floor, .ro-where { display:none; }
+.ro-view, .ro-sky, .ro-floor, .ro-rings, .ro-glass, .ro-where { display:none; }
 .ro-labels { display:grid; gap:clamp(48px,8vw,90px); }
 .ro-label { display:grid; grid-template-columns:minmax(0,300px) minmax(0,380px); justify-content:center; align-items:center; gap:clamp(24px,4vw,56px); }
 .ro-thumb { aspect-ratio:3/4; border-radius:999px 999px 14px 14px; overflow:hidden; box-shadow:0 0 0 1px rgba(231,239,226,.4), 0 0 0 9px rgba(200,224,196,.07), 0 0 0 10px rgba(231,239,226,.16); }
@@ -431,9 +431,18 @@ img { display:block; max-width:100%; }
   .ro-stage { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; background:#141c17; }
   .ro-stage > * { position:absolute; }
   /* Light from an oculus overhead, and a floor that looks the same whichever way you face. */
-  .ro-sky { display:block; inset:0; background:radial-gradient(60% 40% at 50% -6%, rgba(236,243,230,.55), rgba(200,220,196,.12) 55%, transparent 80%), linear-gradient(180deg, #34443a, #1b261f 60%, #121a15); }
+  .ro-sky { display:block; inset:0; background:linear-gradient(180deg, transparent 30%, rgba(201,220,194,.16) 46%, rgba(201,220,194,.2) 50%, transparent 66%), radial-gradient(60% 30% at 50% -8%, rgba(231,239,226,.14), transparent 70%), linear-gradient(180deg, #0b120d, #0e1611 50%, #0b110d); }
   .ro-floor { display:block; left:0; right:0; top:calc(50% + var(--P) * .45); bottom:0;
-    background:radial-gradient(60% 120% at 50% 100%, rgba(236,243,230,.12), transparent 70%), linear-gradient(180deg, #2a332c, #151d17 40%, #0e1510); border-top:1px solid rgba(231,239,226,.12); }
+    background:linear-gradient(180deg, #111a14, #0a0f0b 70%); border-top:1px solid rgba(231,239,226,.14); }
+  /* Rings on the floor, centred on you, so they look the same whichever way you face. */
+  .ro-rings { display:block; left:calc(50% - var(--P) * 2); top:50%; width:calc(var(--P) * 4); height:calc(var(--P) * 1.2); pointer-events:none; }
+  /* The glass of the vitrine you are standing in: a faint tint, a soft edge, glare that shifts as you turn. */
+  .ro-glass { display:block; inset:0; pointer-events:none; overflow:hidden; background:linear-gradient(0deg, rgba(214,232,206,.08), transparent 14%), rgba(160,205,165,.035); box-shadow:inset 0 0 180px 40px rgba(4,8,5,.6); }
+  .ro-glass::before { content:""; position:absolute; inset:clamp(10px,1.6vw,22px); border-radius:clamp(18px,2.6vw,34px); border:1px solid rgba(231,239,226,.2);
+    box-shadow:0 0 0 100vmax rgba(9,14,10,.42), 0 0 0 1px rgba(0,0,0,.35), inset 0 0 0 1px rgba(0,0,0,.25), inset 0 0 40px rgba(231,239,226,.05); }
+  .ro-glass i { position:absolute; inset:0 -25%; background:linear-gradient(104deg, transparent 24%, rgba(236,244,232,.06) 28%, transparent 34%, transparent 60%, rgba(236,244,232,.04) 62.5%, transparent 65%);
+    will-change:transform; animation:ro-glare linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
+  @keyframes ro-glare { from { transform:translateX(8%); } to { transform:translateX(-8%); } }
   .ro-view { display:block; inset:0; perspective:var(--P); overflow:hidden; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
     transform:translateZ(var(--P)) rotateY(0deg); animation:ro-turn linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
@@ -444,29 +453,23 @@ img { display:block; max-width:100%; }
     68%, 82%  { transform:translateZ(var(--P)) rotateY(-216deg); animation-timing-function:var(--ease-organic); }
     93%, 100% { transform:translateZ(var(--P)) rotateY(-288deg); }
   }
-  /* The ring: 40 segments of 9°, glass panes with a concrete pier every fourth. */
+  /* The ring: 40 segments of 9°, each a tall glass bay with an arched outline, like the corridor's hall. */
   .ro-seg { position:absolute; --sw:calc(var(--R) * .1574 + 2px); --top:calc(var(--R) * -.85); --h:calc(var(--R) * 1.3);
     width:var(--sw); height:var(--h); left:calc(var(--sw) / -2); top:var(--top); backface-visibility:hidden;
     transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -1)); }
-  .ro-seg.pane { background:linear-gradient(180deg, rgba(226,236,222,.42), rgba(170,200,160,.2) 45%, rgba(60,96,62,.55) 80%, #26362a);
-    box-shadow:inset 0 0 0 2px rgba(40,50,42,.9), inset 0 0 0 3px rgba(231,239,226,.18); }
-  .ro-seg.pane::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(180deg, transparent 0 calc(var(--R) * .26 - 2px), rgba(40,50,42,.85) calc(var(--R) * .26 - 2px) calc(var(--R) * .26)); }
-  .ro-seg.pane svg { position:absolute; inset:0; width:100%; height:100%; }
-  .ro-seg.pier { background:linear-gradient(90deg, rgba(0,0,0,.25), transparent 20%, transparent 80%, rgba(0,0,0,.3)),
-      repeating-linear-gradient(180deg, transparent 0 calc(var(--R) * .1 - 1px), rgba(0,0,0,.18) calc(var(--R) * .1 - 1px) calc(var(--R) * .1)),
-      radial-gradient(circle, rgba(0,0,0,.5) 0 2px, transparent 3px) 50% calc(var(--R) * .05) / 50% calc(var(--R) * .2),
-      linear-gradient(180deg, #6a6e64, #4b4f47 60%, #393d36); }
-  /* A vitrine stands in front of every fourth pane. */
-  .ro-vit { position:absolute; --w:calc(var(--R) * .36); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * -.42); height:calc(var(--R) * .87);
-    display:flex; flex-direction:column; backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.86)); }
-  .ro-vit .case { position:relative; flex:none; aspect-ratio:3/4; border-radius:999px 999px 10px 10px; overflow:hidden; background:#22302a;
+  .ro-seg.bay { background:linear-gradient(180deg, rgba(14,22,17,.2), rgba(14,22,17,.55) 70%, rgba(10,15,11,.85)); }
+  .ro-seg.bay svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+  /* A vitrine stands in front of every eighth bay. */
+  .ro-vit { position:absolute; --w:calc(var(--R) * .5); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * -.38); height:calc(var(--R) * .83);
+    display:flex; flex-direction:column; backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8)); }
+  .ro-vit .case { position:relative; flex:none; aspect-ratio:4/5; border-radius:999px 999px 10px 10px; overflow:hidden; background:#22302a;
     box-shadow:0 0 0 1px rgba(231,239,226,.5), 0 0 0 calc(var(--R) * .012) rgba(200,224,196,.1), 0 0 0 calc(var(--R) * .013) rgba(231,239,226,.2), 0 0 calc(var(--R) * .08) rgba(214,232,200,.35); }
   .ro-vit .case img { width:100%; height:100%; object-fit:cover; filter:saturate(.82); }
   .ro-vit .case::after { content:""; position:absolute; inset:0; background:radial-gradient(80% 32% at 50% 0%, rgba(236,243,232,.34), transparent 70%), linear-gradient(104deg, transparent 18%, rgba(255,255,255,.14) 22%, transparent 30%); }
-  .ro-vit .plinth { flex:1; margin:calc(var(--R) * .012) calc(var(--R) * -.02) 0; background:repeating-linear-gradient(180deg, transparent 0 calc(var(--R) * .05 - 1px), rgba(0,0,0,.18) calc(var(--R) * .05 - 1px) calc(var(--R) * .05)), linear-gradient(180deg, #73776c, #4a4e46); box-shadow:inset 0 2px 0 rgba(255,255,255,.22); }
+  .ro-vit .plinth { flex:1; margin:calc(var(--R) * .012) calc(var(--R) * -.02) 0; background:repeating-linear-gradient(180deg, transparent 0 calc(var(--R) * .05 - 1px), rgba(0,0,0,.18) calc(var(--R) * .05 - 1px) calc(var(--R) * .05)), linear-gradient(180deg, #2f332c, #181b16); box-shadow:inset 0 2px 0 rgba(255,255,255,.14); }
   /* Labels: flat, crossfading as each vitrine comes to face you. */
   .ro-labels { display:block; inset:0; pointer-events:none; }
-  .ro-label { position:absolute; left:calc(50% + var(--P) * .3); right:var(--gutter); top:50%; transform:translateY(-50%); display:block; opacity:0;
+  .ro-label { position:absolute; left:calc(50% + var(--P) * .36); right:var(--gutter); top:50%; transform:translateY(-50%); display:block; opacity:0;
     animation:ro-label linear both; animation-timeline:--ro; animation-range:contain calc(var(--i) * 25% - 12.5%) contain calc(var(--i) * 25% + 12.5%); }
   .ro-label:first-child { animation-name:ro-label-first; animation-range:contain 0% contain 12.5%; }
   .ro-label:last-child { animation-name:ro-label-last; animation-range:contain 87.5% contain 100%; pointer-events:auto; }
@@ -768,6 +771,7 @@ img { display:block; max-width:100%; }
     <div class="ro-stage">
       <div class="ro-sky" aria-hidden="true"></div>
       <div class="ro-floor" aria-hidden="true"></div>
+      <svg class="ro-rings" viewBox="-2 0 4 1.2" preserveAspectRatio="none" aria-hidden="true"></svg>
       <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world">
           <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div><div class="plinth"></div></figure>
           <figure class="ro-vit" style="--a:72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
@@ -775,6 +779,7 @@ img { display:block; max-width:100%; }
           <figure class="ro-vit" style="--a:216" aria-hidden="true"><div class="case"><img src="img/hero.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
           <figure class="ro-vit" style="--a:288" aria-hidden="true"><div class="case"><img src="img/valley.jpg" alt="" loading="lazy"></div><div class="plinth"></div></figure>
       </div></div>
+      <div class="ro-glass" aria-hidden="true"><i></i></div>
       <div class="ro-labels">
         <article class="ro-label" style="--i:0"><div class="ro-thumb"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="lazy"></div><div class="ro-text"><span class="n">Room 1, idea</span><b>What you get</b><p>Early access to new products, a look at the process behind them, and first call on prototypes.</p></div></article>
         <article class="ro-label" style="--i:1"><div class="ro-thumb"><img src="img/runner.jpg" alt="Oreamnos base layer prototype on a runner" loading="lazy"></div><div class="ro-text"><span class="n">Room 2, prototype</span><b>Oreamnos Base Layer</b><p>Prototype 03. Fabric blend: to decide. Worn on real trails before anything is final.</p></div></article>
@@ -791,7 +796,8 @@ img { display:block; max-width:100%; }
   </section>
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of a round glasshouse lab. Scrolling turns you on the spot, and each vitrine around the ring is one section of the site, so the whole program surrounds you.</li>
-    <li>The ring alternates misty glass panes, with plants growing up and hanging inside, and raw concrete piers. Light falls from an oculus overhead.</li>
+    <li>The room borrows the corridor's look: a dark hall of arched glass bays, mist at eye level all the way round, and rings on the floor centred on you. A few strands of planting hang in the bays.</li>
+    <li>You look out through glass, as if standing inside a lab vitrine: a faint green tint, a soft rounded edge, and glare that shifts as you turn.</li>
     <li>Each turn eases in and settles, so every vitrine holds still long enough to read its label, which fades in beside it.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list of vitrines.</li>
   </ul></aside>
@@ -942,7 +948,7 @@ img { display:block; max-width:100%; }
   }
   conservatory();
 
-  // ── rotunda (view 5): build the ring of panes and piers, with planting in the glass
+  // ── rotunda (view 5): build the ring of arched glass bays, a little planting, and the floor rings
   function rotunda() {
     const world = document.getElementById('ro-world'), r = rng(88), greens = ['#4d7540','#5f8a4c','#6f9a58','#3d6235'];
     const plant = (x, y0, len, dir) => { let d = `M${x},${y0}`, px = x, o = ''; const ph = r() * 6.28;
@@ -951,12 +957,14 @@ img { display:block; max-width:100%; }
       return `<path d="${d}" stroke="#6f9a58" stroke-width="1" fill="none"/>` + o; };
     let html = '';
     for (let k = 0; k < 40; k++) {
-      if (k % 4 === 2) { html += `<div class="ro-seg pier" style="--a:${k * 9}"></div>`; continue; }
-      let svg = '';
-      for (let i = 0; i < 3; i++) svg += plant(12 + i * 22 + r() * 6, 540, 80 + r() * 220, -1);
-      for (let i = 0; i < 2; i++) svg += plant(18 + i * 30 + r() * 8, 0, 40 + r() * 160, 1);
-      html += `<div class="ro-seg pane" style="--a:${k * 9}"><svg viewBox="0 0 80 540" preserveAspectRatio="xMidYMid slice">${svg}</svg></div>`;
+      let svg = '<path d="M6,661 V250 A34,34 0 0 1 74,250 V661" fill="none" stroke="#e7efe2" stroke-opacity=".28" stroke-width="1" vector-effect="non-scaling-stroke"/>';
+      if (k % 3 === 1) for (let i = 0; i < 2; i++) svg += plant(22 + i * 34 + r() * 8, 220, 50 + r() * 140, 1).replace('stroke-width="1"', 'stroke-width="1" stroke-opacity=".6"');
+      html += `<div class="ro-seg bay" style="--a:${k * 9}"><svg viewBox="0 0 80 661" preserveAspectRatio="none">${svg}</svg></div>`;
     }
+    // floor rings: a circle of radius rho around you projects to y = (h / rho) * sqrt(1 + x²), in units of the perspective
+    let rings = '';
+    for (const rho of [.9, .75, .62, .52]) { let d = ''; for (let x = -2; x <= 2.001; x += .05) d += (d ? 'L' : 'M') + x.toFixed(2) + ',' + (.45 / rho * Math.sqrt(1 + x * x)).toFixed(4); rings += `<path d="${d}" fill="none" stroke="#e7efe2" stroke-opacity="${(.16 - rho * .08).toFixed(3)}" vector-effect="non-scaling-stroke"/>`; }
+    document.querySelector('.ro-rings').innerHTML = rings;
     world.insertAdjacentHTML('afterbegin', html);
   }
   rotunda();
