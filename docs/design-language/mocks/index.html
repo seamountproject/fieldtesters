@@ -399,7 +399,7 @@ img { display:block; max-width:100%; }
    ring's rotation moves (one composited transform); labels crossfade in flat 2D. */
 .v5 { --vfont: var(--f-funnel); --P:52vmax; --R:72vmax;
   /* Same palette as the Corridor: deep forest night, mist type, lichen accents. */
-  --rc-fog:#0e1611; --rc-concrete:#0e1611; --rc-ink:var(--mist); --rc-ink2:var(--mist-dim); --rc-moss:var(--lichen); --rc-paper:var(--moss-0); --rc-line:rgba(231,239,226,.2);
+  --rc-fog:#0e1611; --rc-concrete:#0e1611; --rc-ink:var(--mist); --rc-ink2:var(--mist-dim); --rc-moss:var(--lichen); --rc-paper:var(--moss-0); --rc-line:rgba(231,239,226,.2); --grid:rgba(231,239,226,.09); --Rs:calc(var(--R) * 1.1);
   background:var(--rc-fog); color:var(--rc-ink); overflow-x:clip; }
 .v5 .btn.lichen { background:var(--rc-moss); color:var(--rc-paper); }
 .v5 .scrollcue i { background:linear-gradient(var(--rc-ink), transparent); }
@@ -439,6 +439,14 @@ img { display:block; max-width:100%; }
   .ro-world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; will-change:transform;
     transform:translateZ(var(--P)) rotateY(0deg); animation:ro-turn linear both; animation-timeline:--ro; animation-range:contain 0% contain 100%; }
   @keyframes ro-turn { from { transform:translateZ(var(--P)) rotateY(0deg); } to { transform:translateZ(var(--P)) rotateY(-288deg); } }
+  /* A faint wireframe sphere around you: meridians every 15°, latitude rings every 15° made of short chords, a horizon at eye level. */
+  .ro-stage::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:linear-gradient(90deg, transparent, var(--grid) 15%, var(--grid) 85%, transparent); }
+  .ro-sphere, .ro-sphere i { position:absolute; left:0; top:0; transform-style:preserve-3d; }
+  .ro-sphere i { display:block; backface-visibility:hidden; }
+  .ro-sphere .m { width:1px; height:calc(var(--Rs) * 3); background:linear-gradient(transparent, var(--grid) 28%, var(--grid) 72%, transparent);
+    transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--Rs) * -1)) translate(-50%, -50%); }
+  .ro-sphere .l { height:1px; width:calc(var(--Rs) * var(--c) * .2633 + 2px); background:var(--grid);
+    transform:translateY(calc(var(--Rs) * var(--y))) rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--Rs) * var(--c) * -1)) translateX(-50%); }
   /* Five large photos on a ring around you, 72° apart. Nothing else in the room. */
   .ro-vit { position:absolute; --w:calc(var(--R) * .56); width:var(--w); left:calc(var(--w) / -2); top:calc(var(--R) * var(--lift, -.35)); margin:0;
     backface-visibility:hidden; transform:rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8)); }
@@ -746,7 +754,7 @@ img { display:block; max-width:100%; }
   </section>
   <section class="ro" aria-label="The rotunda">
     <div class="ro-stage">
-      <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world">
+      <div class="ro-view" aria-hidden="true"><div class="ro-world" id="ro-world"><div class="ro-sphere"></div>
           <figure class="ro-vit" style="--a:0" aria-hidden="true"><div class="case"><img src="img/testers.jpg" alt="" loading="eager"></div></figure>
           <figure class="ro-vit" style="--a:72" aria-hidden="true"><div class="case"><img src="img/runner.jpg" alt="" loading="lazy"></div></figure>
           <figure class="ro-vit" style="--a:144" aria-hidden="true"><div class="case"><img src="img/trail.jpg" alt="" loading="lazy"></div></figure>
@@ -769,7 +777,7 @@ img { display:block; max-width:100%; }
   </section>
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
-    <li>Nothing but the pictures: five large photos with softly rounded corners floating in the room, on the Corridor's deep forest background.</li>
+    <li>Nothing but the pictures and a very faint wireframe sphere around you: meridians and latitude rings every 15° that turn with the room, so you feel the space you're standing in. Five large photos with softly rounded corners float inside it, on the Corridor's deep forest background.</li>
     <li>Same colours as the Corridor: deep forest green for the space, mist for type and lichen for notes and the button, so the two rooms read as one building.</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
@@ -920,6 +928,19 @@ img { display:block; max-width:100%; }
     for (let i = 0; i < 18; i++) { const sp = document.createElement('span'); sp.style.cssText = `left:${(40 + m() * 20).toFixed(1)}%;top:${(15 + m() * 70).toFixed(1)}%;animation-delay:${(-m() * 16).toFixed(1)}s;animation-duration:${(12 + m() * 10).toFixed(1)}s`; motes.appendChild(sp); }
   }
   conservatory();
+  // ── rotunda: wireframe sphere (24 meridians, 8 latitude rings of 24 chords)
+  const sph = document.querySelector('.ro-sphere');
+  if (sph) {
+    let h = '';
+    for (let a = 0; a < 360; a += 15) {
+      h += `<i class="m" style="--a:${a}"></i>`;
+      for (const e of [-60, -45, -30, -15, 15, 30, 45, 60]) {
+        const r = e * Math.PI / 180;
+        h += `<i class="l" style="--a:${a + 7.5};--y:${(-Math.sin(r)).toFixed(4)};--c:${Math.cos(r).toFixed(4)}"></i>`;
+      }
+    }
+    sph.innerHTML = h;
+  }
 
 
   // ── lamp follows pointer (view 1), compositor-only
