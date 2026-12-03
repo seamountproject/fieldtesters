@@ -21,64 +21,51 @@ scripts:
     </h1>
     <div class="hero-row">
       <p class="hero-intro">A small group of people with early access to what we make, a look behind the scenes, and first call when we need gear tested in real conditions.</p>
-      <p class="hero-cue" aria-hidden="true"><span></span>Scroll to walk in</p>
+      <p class="hero-cue" aria-hidden="true"><span></span>Scroll to turn</p>
     </div>
   </div>
 </div>
 
-<!-- What you get: the walk. Rooms grow and fade as you scroll (CSS only);
-     without scroll-driven animations or with reduced motion they are a list. -->
-<section class="corridor" id="what" aria-labelledby="what-title">
+<!-- What you get: the rotunda. You stand in the middle of the lab and the program
+     is in a ring around you; scrolling turns you from one room to the next (CSS only).
+     Without scroll-driven animations or with reduced motion it is a list. -->
+{%- set rooms = [
+  { img: "/assets/img/signup.jpg", alt: "Jagged rock spires in front of a snow-capped mountain",
+    title: "Early access to new products", text: "Hear about upcoming pieces before public release. Pre-purchase before they go live." },
+  { img: "/media/expeditions/dji_20260926172556_0094_d.jpg", alt: "Larch trees on a steep slope below a mountain range",
+    title: "Behind the scenes", text: "Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output." },
+  { img: "/media/expeditions/dji_20260926172630_0099_d.jpg", alt: "A group on a mountain viewpoint, one person pointing across the valley",
+    title: "Prototype testing", text: "When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work." }
+] %}
+{#- Latitude rings of the wireframe sphere, every 15°: [-sin, cos] of the elevation. -#}
+{%- set rings = [[".8660",".5000"],[".7071",".7071"],[".5000",".8660"],[".2588",".9659"],["-.2588",".9659"],["-.5000",".8660"],["-.7071",".7071"],["-.8660",".5000"]] %}
+{%- set roomSizes = "(max-width: 720px) 86vw, 560px" %}
+<section class="rotunda" id="what" aria-labelledby="what-title">
   <h2 class="visually-hidden" id="what-title">What you get</h2>
   <div class="stage">
-    <svg class="hall" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <defs><radialGradient id="hall-fog" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9dcc2" stop-opacity=".3"/><stop offset="1" stop-color="#0e1611" stop-opacity="0"/></radialGradient></defs>
-      <ellipse cx="500" cy="300" rx="260" ry="190" fill="url(#hall-fog)"/>
-      <g class="arches" fill="none" stroke="#e7efe2">
-        <line x1="500" y1="300" x2="-200" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
-        <line x1="500" y1="300" x2="180" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
-        <line x1="500" y1="300" x2="820" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
-        <line x1="500" y1="300" x2="1200" y2="600" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
-        <line x1="500" y1="300" x2="-200" y2="0" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
-        <line x1="500" y1="300" x2="1200" y2="0" stroke-opacity=".07" vector-effect="non-scaling-stroke"/>
-        <path d="M180.0,622.4V297.6A320.0,320.0 0 0 1 820.0,297.6V622.4" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M286.7,514.9V298.4A213.3,213.3 0 0 1 713.3,298.4V514.9" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M357.8,443.3V298.9A142.2,142.2 0 0 1 642.2,298.9V443.3" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M405.2,395.5V299.3A94.8,94.8 0 0 1 594.8,299.3V395.5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M436.8,363.7V299.5A63.2,63.2 0 0 1 563.2,299.5V363.7" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M457.9,342.5V299.7A42.1,42.1 0 0 1 542.1,299.7V342.5" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M471.9,328.3V299.8A28.1,28.1 0 0 1 528.1,299.8V328.3" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M481.3,318.9V299.9A18.7,18.7 0 0 1 518.7,299.9V318.9" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-        <path d="M487.5,312.6V299.9A12.5,12.5 0 0 1 512.5,299.9V312.6" stroke-opacity=".16" vector-effect="non-scaling-stroke"/>
-      </g>
-    </svg>
-    <div class="rooms">
-      <article class="room">
-        <div class="arch"><img src="/assets/img/signup.jpg" alt="Jagged rock spires in front of a snow-capped mountain" sizes="(max-width: 720px) 62vw, 400px"></div>
-        <div class="wall-label">
-          <p class="note">What you get</p>
-          <h3>Early access to new products</h3>
-          <p>Hear about upcoming pieces before public release. Pre-purchase before they go live.</p>
+    <div class="ro-view" aria-hidden="true">
+      <div class="ro-world">
+        <div class="ro-sphere">
+          {%- for a in range(0, 360, 15) %}<i class="m" style="--a:{{ a }}"></i>{% for r in rings %}<i class="l" style="--a:{{ a + 7.5 }};--y:{{ r[0] }};--c:{{ r[1] }}"></i>{% endfor %}{% endfor %}
         </div>
-      </article>
-      <article class="room">
-        <div class="arch"><img src="/media/expeditions/dji_20260926172556_0094_d.jpg" alt="Larch trees on a steep slope below a mountain range" sizes="(max-width: 720px) 62vw, 400px"></div>
-        <div class="wall-label">
-          <p class="note">What you get</p>
-          <h3>Behind the scenes</h3>
-          <p>Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output.</p>
-        </div>
-      </article>
-      <article class="room">
-        <div class="arch"><img src="/media/expeditions/dji_20260926172630_0099_d.jpg" alt="A group on a mountain viewpoint, one person pointing across the valley" sizes="(max-width: 720px) 62vw, 400px"></div>
-        <div class="wall-label">
-          <p class="note">What you get</p>
-          <h3>Prototype testing</h3>
-          <p>When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work.</p>
-        </div>
-      </article>
+        {%- for room in rooms %}
+        <div class="ro-photo" style="--a:{{ loop.index0 * 72 }}"><img src="{{ room.img }}" alt="" role="presentation" loading="eager" fetchpriority="low" sizes="{{ roomSizes }}"></div>
+        {%- endfor %}
+      </div>
     </div>
-    <p class="where" aria-hidden="true"><span>Room 1 of 3</span><span>Room 2 of 3</span><span>Room 3 of 3</span></p>
+    <div class="rooms">
+      {%- for room in rooms %}
+      <article class="room" style="--i:{{ loop.index0 }}">
+        <div class="arch"><img src="{{ room.img }}" alt="{{ room.alt }}" sizes="{{ roomSizes }}"></div>
+        <div class="wall-label">
+          <p class="note">What you get</p>
+          <h3>{{ room.title }}</h3>
+          <p>{{ room.text }}</p>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="where" aria-hidden="true">{% for room in rooms %}<span>Room {{ loop.index }} of {{ rooms | length }}</span>{% endfor %}</p>
   </div>
 </section>
 
