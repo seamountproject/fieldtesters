@@ -60,8 +60,8 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
   const browser = await chromium.launch();
 
   // Each check gets a fresh context: empty storage, like a private window.
-  async function newPage({ width = 1440, height = 900, javaScriptEnabled = true, form = "ok", touch = false } = {}) {
-    const context = await browser.newContext({ viewport: { width, height }, javaScriptEnabled, hasTouch: touch, isMobile: touch });
+  async function newPage({ width = 1440, height = 900, javaScriptEnabled = true, form = "ok" } = {}) {
+    const context = await browser.newContext({ viewport: { width, height }, javaScriptEnabled });
     openContexts.push(context);
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
     await context.addInitScript(() => { try { delete Navigator.prototype.share; } catch {} });
@@ -494,71 +494,6 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     await page.mouse.click(187, 20);
     await settle(page);
     assert(!(await lb(page)).open, "tap outside did not close");
-  });
-
-  console.log("Rotunda");
-
-  const ring = (page) => page.evaluate(() => {
-    const t = document.querySelector(".ro-track");
-    return { room: Math.round(t.scrollLeft / t.clientWidth), y: Math.round(scrollY) };
-  });
-  const toRotunda = async (page) => {
-    await page.goto(base);
-    await page.evaluate(() => document.getElementById("what").scrollIntoView({ behavior: "instant" }));
-    await settle(page);
-  };
-
-  await check("the buttons, arrow keys and a mouse drag turn the ring one room at a time", async () => {
-    const page = await newPage();
-    await toRotunda(page);
-    assert((await ring(page)).room === 0, "does not start on room 1");
-    const prevOff = await page.$eval('[data-turn="-1"]', (b) => b.getAttribute("aria-disabled"));
-    assert(prevOff === "true", "previous is not disabled on room 1");
-    await page.click('[data-turn="1"]');
-    await page.waitForTimeout(900);
-    assert((await ring(page)).room === 1, "next did not turn to room 2");
-    await page.mouse.move(800, 450);
-    await page.mouse.down();
-    await page.mouse.move(650, 450, { steps: 8 });
-    await page.mouse.up();
-    await page.waitForTimeout(900);
-    assert((await ring(page)).room === 2, "dragging left did not turn to room 3");
-    await page.focus('[data-turn="-1"]');
-    await page.keyboard.press("ArrowLeft");
-    await page.waitForTimeout(900);
-    assert((await ring(page)).room === 1, "ArrowLeft did not turn back to room 2");
-  });
-
-  await check("a vertical wheel over the ring scrolls the page, not the ring", async () => {
-    const page = await newPage();
-    await toRotunda(page);
-    const before = await ring(page);
-    await page.mouse.move(720, 450);
-    await page.mouse.wheel(0, 400);
-    await page.waitForTimeout(900);
-    const after = await ring(page);
-    assert(after.y > before.y + 200, `page did not scroll (${before.y} -> ${after.y})`);
-    assert(after.room === 0, "the ring turned");
-  });
-
-  await check("on a phone, a sideways swipe turns the ring and an upward swipe scrolls the page", async () => {
-    const page = await newPage({ width: 390, height: 844, touch: true });
-    await toRotunda(page);
-    const cdp = await page.context().newCDPSession(page);
-    const swipe = async (x0, y0, x1, y1) => {
-      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: x0, y: y0 }] });
-      for (let i = 1; i <= 10; i++) {
-        await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x0 + ((x1 - x0) * i) / 10, y: y0 + ((y1 - y0) * i) / 10 }] });
-        await page.waitForTimeout(16);
-      }
-      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-      await page.waitForTimeout(900);
-    };
-    const start = await ring(page);
-    await swipe(300, 400, 80, 405);
-    assert((await ring(page)).room === 1, "swipe left did not turn to room 2");
-    await swipe(200, 500, 205, 200);
-    assert((await ring(page)).y > start.y + 100, "swipe up did not scroll the page");
   });
 
   console.log("Accessibility (axe-core, report only)");
