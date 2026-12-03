@@ -855,7 +855,7 @@ img { display:block; max-width:100%; }
   <aside class="why"><b>Why</b><ul>
     <li>You stand at the centre of the lab with the program in a ring around you. Scrolling turns you on the spot, and each picture is one section of the site.</li>
     <li>Nothing but the pictures and a very faint wireframe sphere around you: meridians and latitude rings every 15° that turn with the room, so you feel the space you're standing in. Five large photos with softly rounded corners float inside it.</li>
-    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of low studio light (an even fall-off from the top, a soft halo where you look, two faint pools of colour drifting at the edges). Wheel scrolling is eased so the turn glides instead of stepping.</li><li>Depth of field: the photo you face is sharp and bright, the others fall soft and dim as they turn away, and the edges of the room fade into shadow, like your own field of view. Only opacity animates</li>
+    <li>Colours are being explored: switch "Rotunda colours" in the top bar. Four quieter palettes on near-black (Lichen &amp; ember, Glasshouse dusk, Peat &amp; copper, Mineral): muted, natural gradients instead of electric ones, and soft light. Corridor (current) is kept for comparison. All text passes WCAG AA in every palette.</li><li>One background for the whole page: the intro photo dissolves into it, and every section is transparent over a single fixed layer of low studio light (an even fall-off from the top, a soft halo where you look, two faint pools of colour drifting at the edges). Wheel scrolling is eased so the turn glides instead of stepping, with a soft landing: stop close to a photo and the room eases onto it; stop mid-turn and nothing pulls.</li><li>Depth of field: the photo you face is sharp and bright, the others fall soft and dim as they turn away, and the edges of the room fade into shadow, like your own field of view. Only opacity animates</li>
     <li>The turn is one steady, constant rotation from the first picture to the last, with no stops or speed changes. Each label fades in as its picture passes the centre.</li>
     <li>Kept smooth: the ring is built once in CSS 3D and only its rotation moves, as a single composited transform. In browsers without support, or with reduced motion on, it becomes a calm list.</li>
   </ul></aside>
@@ -885,25 +885,44 @@ img { display:block; max-width:100%; }
 
   // ── rotunda: eased wheel scrolling. A mouse wheel moves in steps; here each step sets a
   // target and the page glides to it, so the scroll-driven turn and light glide too.
-  // Touch and trackpad momentum, keys and the scrollbar stay native. Off with reduced motion.
+  // Soft landing: when scrolling stops close to a photo (within a third of the way to the
+  // next one), the page eases onto it, so a flick doesn't leave you just past it. Stopping
+  // mid-turn, or anywhere outside the ring, is left alone. Off with reduced motion.
   (() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const view = document.getElementById('v-rotunda');
-    let target = null, raf = 0;
+    const view = document.getElementById('v-rotunda'), ro = view.querySelector('.ro');
+    let target = null, raf = 0, ease = .1, idle = 0;
     const glide = () => {
       const d = target - scrollY;
-      if (Math.abs(d) < .5) { scrollTo(0, target); target = null; raf = 0; return; }
-      scrollTo(0, scrollY + d * .1); raf = requestAnimationFrame(glide);
+      if (Math.abs(d) < 1) { scrollTo(0, target); target = null; raf = 0; return; }
+      // Move at least a pixel per frame: scroll positions round to whole pixels, so a smaller step would never arrive.
+      const move = d * ease;
+      scrollTo(0, scrollY + (Math.abs(move) < 1 ? Math.sign(d) : move)); raf = requestAnimationFrame(glide);
+    };
+    const go = (y, e) => { target = Math.round(y); ease = e; if (!raf) raf = requestAnimationFrame(glide); };
+    const landing = y => {
+      const top = ro.getBoundingClientRect().top + scrollY, step = (ro.offsetHeight - innerHeight) / 4;
+      if (step <= 0 || y < top || y > top + 4 * step) return null;
+      const stop = top + Math.round((y - top) / step) * step;
+      return Math.abs(stop - y) < step / 3 ? stop : null;
+    };
+    const settle = () => {
+      if (!view.offsetParent) return;
+      const from = target ?? scrollY, stop = landing(from);
+      // Already gliding (from the wheel): keep its pace and just aim at the photo. At rest: ease on gently.
+      if (stop !== null && Math.abs(Math.round(stop) - from) > 1) go(stop, raf ? ease : .05);
     };
     addEventListener('wheel', e => {
       if (e.ctrlKey || !view.offsetParent || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
       e.preventDefault();
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
       const max = document.documentElement.scrollHeight - innerHeight;
-      target = Math.max(0, Math.min(max, (target ?? scrollY) + dy));
-      if (!raf) raf = requestAnimationFrame(glide);
+      go(Math.max(0, Math.min(max, (target ?? scrollY) + dy)), .1);
+      clearTimeout(idle); idle = setTimeout(settle, 180);
     }, { passive:false });
-    addEventListener('keydown', () => { cancelAnimationFrame(raf); raf = 0; target = null; });
+    // Touch, trackpad momentum and the scrollbar: settle once the native scroll has ended.
+    addEventListener('scrollend', () => { if (!raf) settle(); });
+    addEventListener('keydown', () => { cancelAnimationFrame(raf); raf = 0; target = null; clearTimeout(idle); });
   })();
   const pause = document.getElementById('pause');
   pause.addEventListener('click', () => { const p = root.classList.toggle('paused'); pause.setAttribute('aria-pressed', p); pause.textContent = p ? 'Resume motion' : 'Pause motion'; });
