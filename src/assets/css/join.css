@@ -13,12 +13,12 @@ html.join-open { overflow: hidden; }
   background: var(--paper);
   color: var(--ink);
   border-radius: 28px;
-  box-shadow: 0 0 0 1px rgba(231,239,226,.14), 0 60px 120px -40px rgba(0,0,0,.7);
+  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .14), 0 60px 120px -40px rgba(0,0,0,.7);
   overflow: auto;
   overscroll-behavior: contain;
 }
 
-.join-dialog::backdrop { background: rgba(6,10,7,0.7); }
+.join-dialog::backdrop { background: rgba(var(--shade-rgb), .72); }
 
 .join-dialog[open] { animation: jd-in 180ms ease-out; }
 .join-dialog[open]::backdrop { animation: jd-fade 180ms ease-out; }
@@ -64,9 +64,9 @@ html.join-open { overflow: hidden; }
   z-index: 1;
   background: linear-gradient(
     160deg,
-    rgba(10,15,11,0.55) 0%,
-    rgba(10,15,11,0.35) 50%,
-    rgba(10,15,11,0.55) 100%
+    rgba(var(--shade-rgb), .55) 0%,
+    rgba(var(--shade-rgb), .35) 50%,
+    rgba(var(--shade-rgb), .55) 100%
   );
   pointer-events: none;
 }
@@ -83,7 +83,7 @@ html.join-open { overflow: hidden; }
   font-family: 'Funnel Display', sans-serif;
   font-size: 120px; font-weight: 300;
   line-height: 1; letter-spacing: -0.04em;
-  color: rgba(231,239,226,0.12);
+  color: rgba(var(--ink-rgb), .12);
   margin-bottom: 32px;
   user-select: none;
 }
@@ -98,20 +98,20 @@ html.join-open { overflow: hidden; }
 
 .body-text {
   font-size: 14px; line-height: 1.74;
-  color: #c3d0c1;
+  color: #c9c7bb;
   max-width: 340px; font-weight: 300;
 }
 
 .jd-left-bottom {
   padding-top: 40px;
-  border-top: 1px solid rgba(231,239,226,0.18);
+  border-top: 1px solid rgba(var(--ink-rgb), .18);
 }
 
 .coord-block { display: flex; flex-direction: column; gap: 4px; }
 
 .coord-line {
   font-size: 13px; font-style: italic;
-  color: #c3d0c1;
+  color: #c9c7bb;
 }
 
 /* ── Right: form ── */
@@ -133,7 +133,7 @@ html.join-open { overflow: hidden; }
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
 }
-.join-close:hover { color: var(--ink); background: rgba(231,239,226,0.08); }
+.join-close:hover { color: var(--ink); background: rgba(var(--ink-rgb), .08); }
 .join-close svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
 
 /* The visible title is the photo panel's headline on wide screens. */
@@ -211,7 +211,7 @@ html.join-open { overflow: hidden; }
 .form-submit {
   display: block;
   width: 100%;
-  background: var(--lichen);
+  background: var(--grad);
   border: none;
   color: var(--moss-0);
   font-family: 'Funnel Sans', sans-serif;
@@ -222,7 +222,7 @@ html.join-open { overflow: hidden; }
   transition: background 0.2s;
   margin-bottom: 16px;
 }
-.form-submit:hover { background: var(--ink); }
+.form-submit:hover { filter: brightness(1.08); }
 .form-submit:disabled { background: var(--dim); cursor: wait; }
 
 .form-error {

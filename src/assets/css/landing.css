@@ -1,6 +1,7 @@
-/* Landing page: the glasshouse rotunda (Notion: Design System v1.1, sections 5 and 6).
-   Only transform and opacity animate. The turn is CSS scroll-driven, with no
-   JavaScript; without support or with reduced motion it is a list. */
+/* Landing page: the glasshouse rotunda (Notion: Design System v1.2, sections 5 and 6).
+   Only transform and opacity animate. The turn is CSS scroll-driven; rotunda.js
+   only eases wheel scrolling and lands softly on each photo. Without support or
+   with reduced motion it is a list. */
 
 /* ── Hero ── */
 .hero {
@@ -15,12 +16,15 @@
   position: absolute; inset: 0; z-index: -2;
   width: 100%; height: 100%;
 }
-.hero-img { object-fit: cover; filter: saturate(.75) brightness(.55); }
+/* The photo dissolves into the page's one background instead of ending on a band. */
+.hero picture, .hero > .hero-img {
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 94%);
+  mask-image: linear-gradient(180deg, #000 35%, transparent 94%);
+}
+.hero-img { object-fit: cover; filter: saturate(.55) brightness(.5) contrast(1.02); }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    radial-gradient(60% 40% at 50% 0%, rgba(231,239,226,.22), transparent 70%),
-    linear-gradient(180deg, rgba(14,22,17,.15), rgba(14,22,17,.35) 50%, var(--paper) 97%);
+  background: rgba(var(--paper-rgb), .3);
 }
 
 .hero-title {
@@ -31,7 +35,7 @@
   color: var(--ink);
   margin-bottom: 28px;
 }
-.hero-title em { font-style: normal; color: var(--lichen); }
+.hero-title em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .hero-row {
   display: flex; flex-wrap: wrap; gap: 20px 40px;
@@ -68,7 +72,7 @@
        world sits at the camera (translateZ(P)) and turns one steady 144° to the left as you scroll. */
     .rotunda {
       --P: 52vmax; --R: 72vmax; --Rs: calc(var(--R) * 1.1); --lift: -.35;
-      --grid: rgba(231,239,226,.09);
+      --grid: rgba(var(--ink-rgb), .07);
       height: 340vh; padding: 0; view-timeline-name: --turn;
     }
     .rotunda .stage {
@@ -76,9 +80,11 @@
       height: calc(100vh - var(--header-h));
       height: calc(100svh - var(--header-h));
       overflow: hidden;
-      background:
-        radial-gradient(70% 45% at 50% 0%, rgba(231,239,226,.1), transparent 70%),
-        radial-gradient(60% 40% at 50% 100%, rgba(143,181,122,.1), transparent 70%);
+    }
+    /* Field of view: the edges of the room fall into shadow. */
+    .rotunda .stage::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(70% 80% at 50% 50%, transparent 45%, rgba(var(--paper-rgb), .7) 100%);
     }
     /* Horizon at eye level. */
     .rotunda .stage::before {
@@ -117,15 +123,29 @@
       left: calc(var(--w) / -2); top: calc(var(--R) * var(--lift));
       overflow: hidden; border-radius: calc(var(--w) * .035);
       background: var(--moss-2);
-      box-shadow: 0 0 0 1px rgba(231,239,226,.2), 0 calc(var(--w) * .1) calc(var(--w) * .2) calc(var(--w) * -.08) rgba(143,181,122,.35);
+      box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .18), 0 calc(var(--w) * .1) calc(var(--w) * .2) calc(var(--w) * -.08) var(--glow);
       backface-visibility: hidden;
       transform: rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8));
     }
-    .ro-photo picture { display: block; width: 100%; height: 100%; }
+    .ro-photo picture { position: absolute; inset: 0; }
     .ro-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88); }
 
+    /* Depth of field: a soft copy (blurred, dimmed) sits under each sharp photo. The
+       sharp one fades in only while it faces you, so what you look at is in focus and
+       the rest of the room falls soft. Only opacity animates; the blur is drawn once. */
+    .ro-photo .soft { filter: blur(calc(var(--w) * .02)) brightness(.5) saturate(.55); transform: scale(1.08); }
+    .ro-photo .sharp {
+      opacity: 0; animation: focus linear both; animation-timeline: --turn;
+      animation-range: contain calc(var(--i) * 50% - 50%) contain calc(var(--i) * 50% + 50%);
+    }
+    .ro-photo:first-of-type .sharp { animation-name: focus-first; animation-range: contain 0% contain 50%; }
+    .ro-photo:last-of-type .sharp  { animation-name: focus-last;  animation-range: contain 50% contain 100%; }
+    @keyframes focus       { 0%, 10% { opacity: 0; } 40%, 60% { opacity: 1; } 90%, 100% { opacity: 0; } }
+    @keyframes focus-first { 0%, 20% { opacity: 1; } 80%, 100% { opacity: 0; } }
+    @keyframes focus-last  { 0%, 20% { opacity: 0; } 80%, 100% { opacity: 1; } }
+
     /* Wall labels: flat, crossfading as each photo comes to face you. */
-    .rooms { display: block; position: absolute; inset: 0; pointer-events: none; }
+    .rooms { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; }
     .room {
       position: absolute; display: block;
       left: calc(50% + var(--P) * .42); right: 40px; top: 50%;
@@ -142,7 +162,7 @@
 
     /* Corner note: "Room 2 of 3", crossfading with the labels. */
     .rotunda .where {
-      display: block; position: absolute; right: 40px; bottom: 24px;
+      display: block; position: absolute; z-index: 2; right: 40px; bottom: 24px;
       font-style: italic; font-size: 15px; color: var(--mid);
     }
     .where span { position: absolute; right: 0; bottom: 0; white-space: nowrap; opacity: 0; animation: linear both; animation-timeline: --turn; }
@@ -165,14 +185,15 @@
   margin: 0 40px;
   padding: clamp(32px, 5vw, 64px);
   border-radius: clamp(28px, 4vw, 56px);
-  background: radial-gradient(120% 120% at 85% 0%, #2c4a2c, #142016 60%);
+  background: radial-gradient(120% 120% at 85% 0%, #2a2817, #12110c 60%);
+  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .08);
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: 28px; align-items: end;
 }
 .invite-glow {
   position: absolute; width: min(480px, 70vw); aspect-ratio: 1;
   right: -120px; top: -200px; pointer-events: none;
-  background: radial-gradient(circle at 40% 40%, rgba(201,211,106,.3), rgba(143,181,122,.04) 65%);
+  background: radial-gradient(circle at 40% 40%, rgba(var(--ember-rgb), .22), rgba(var(--lichen-rgb), .03) 65%);
   border-radius: 58% 42% 46% 54% / 52% 60% 40% 48%;
   animation: morph 24s var(--ease-organic) infinite;
 }
@@ -188,7 +209,7 @@
   color: var(--ink); margin: 10px 0 14px;
 }
 .invite-text strong { font-weight: 400; color: var(--lichen); }
-.invite-body { max-width: 46ch; font-size: 15.5px; line-height: 1.6; color: #c3d0c1; }
+.invite-body { max-width: 46ch; font-size: 15.5px; line-height: 1.6; color: #c9c7bb; }
 .invite-copied { display: none; margin-top: 10px; font-size: 13px; font-style: italic; color: var(--ink); text-align: right; }
 
 /* ── What's new ── */
