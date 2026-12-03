@@ -1,37 +1,45 @@
 /* Shared tokens and chrome for every page: the glasshouse design language
-   (Notion: Design System v1.0). The original token names are kept so page
-   styles keep working; their values are now the dark glasshouse palette:
-   --paper is the page background and --ink the main text. */
+   (Notion: Design System v1.2, palette "Lichen & ember"). The original token
+   names are kept so page styles keep working: --paper is the page background
+   and --ink the main text. Contrast ratios are on --paper. */
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --paper:  #0e1611;  /* hall: page background */
-  --ink:    #e7efe2;  /* mist: main text, 15.6:1 on --paper */
-  --mid:    #a8b8a6;  /* body and secondary text, 8.8:1 */
-  --dim:    #8c9c8a;  /* small labels, 6.3:1 */
-  --faint:  #7f8f7e;  /* quiet notes, 5.4:1 */
-  --border: #253428;  /* hairlines */
-  --green:  #2e4a2e;  /* brand green, invite band */
-  --accent: #ff8030;  /* brand orange, used rarely */
+  --paper:  #080806;  /* warm black: page background */
+  --ink:    #ecebe3;  /* bone: main text, 16.8:1 */
+  --mid:    #aaa99c;  /* body and secondary text, 8.5:1 */
+  --dim:    #908f83;  /* small labels, 6.2:1 */
+  --faint:  #8a887d;  /* quiet notes, 5.6:1 */
+  --border: #24231d;  /* hairlines */
+  --accent: #ff8030;  /* brand orange, used rarely, 8.0:1 */
 
-  --moss-0: #0a0f0b;  /* deepest background, text on lichen */
-  --moss-2: #1a261c;  /* raised surfaces, photo placeholders */
-  --lichen: #c9d36a;  /* notes, primary buttons, 11.4:1 */
-  --fern:   #8fb57a;  /* italic accent word, 7.9:1 */
-  --error:  #ff9a7a;  /* form errors, 8.9:1 */
+  --moss-0: #14150c;  /* text on lichen and on the gradient (8.7:1 or more) */
+  --moss-2: #13130f;  /* raised surfaces, photo placeholders */
+  --lichen: #cdd29a;  /* pale lichen: notes, focus ring, 12.7:1 */
+  --fern:   #d8aa76;  /* soft amber (ember): second accent, 9.5:1 */
+  --error:  #ff9a7a;  /* form errors, 9.7:1 */
+  /* Lichen to ember: highlighted words and primary buttons. */
+  --grad: linear-gradient(100deg, #d3d79c, #d8aa76);
+
+  /* The same colours as channels, for transparent lines, shades and light. */
+  --ink-rgb: 236, 235, 227;
+  --paper-rgb: 8, 8, 6;
+  --shade-rgb: 4, 4, 3;
+  --lichen-rgb: 190, 198, 120;
+  --ember-rgb: 214, 150, 90;
+  --glow: rgba(200, 170, 110, .14);  /* soft light under photos and buttons */
 
   --ease-organic: cubic-bezier(.45, .05, .25, 1);
   --header-h: 52px;
 }
 
-html { scroll-behavior: smooth; color-scheme: dark; }
+html { scroll-behavior: smooth; color-scheme: dark; background: var(--paper); }
 
 /* Anchor targets land below the sticky header, not under it. */
 [id] { scroll-margin-top: var(--header-h); }
 
 body {
-  background: var(--paper);
   color: var(--ink);
   font-family: 'Funnel Sans', sans-serif;
   font-weight: 300;
@@ -51,6 +59,29 @@ body {
   overflow: hidden; clip: rect(0 0 0 0);
   white-space: nowrap; border: 0;
 }
+
+/* ── Ambient light ──
+   One fixed layer behind every page, so the background is the same from top to
+   bottom: an even fall-off from the top, a soft halo in the middle of the view,
+   and two very large, faint pools of lichen and ember light drifting slowly at
+   the edges. Decorative only; transform animates, nothing else. */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.ambient::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(var(--ink-rgb), .042), transparent 70%),
+    linear-gradient(180deg, transparent, rgba(0, 0, 0, .21));
+}
+.ambient i { position: absolute; width: 120vmax; aspect-ratio: 1; border-radius: 50%; will-change: transform; }
+.ambient i:nth-child(1) { left: -70vmax; top: -60vmax; background: radial-gradient(closest-side, rgba(var(--lichen-rgb), .078), transparent); }
+.ambient i:nth-child(2) { right: -70vmax; bottom: -70vmax; background: radial-gradient(closest-side, rgba(var(--ember-rgb), .066), transparent); }
+.ambient i:nth-child(3) { width: 70vmax; left: 50%; top: 50%; margin: -35vmax 0 0 -35vmax; background: radial-gradient(closest-side, rgba(var(--ink-rgb), .034), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .ambient i:nth-child(1) { animation: drift-a 60s cubic-bezier(.45, .05, .55, .95) infinite alternate; }
+  .ambient i:nth-child(2) { animation: drift-b 74s cubic-bezier(.45, .05, .55, .95) infinite alternate; }
+}
+@keyframes drift-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(14vw, 18vh) scale(1.08); } 100% { transform: translate(26vw, 6vh) scale(1.14); } }
+@keyframes drift-b { 0% { transform: translate(0, 0) scale(1.08); } 50% { transform: translate(-12vw, -16vh) scale(1); } 100% { transform: translate(-24vw, -4vh) scale(.94); } }
 
 /* ── Shared pieces ── */
 
@@ -72,8 +103,8 @@ body {
 }
 .btn:hover { transform: translateY(-2px); }
 .btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; }
-.btn-primary { background: var(--lichen); color: var(--moss-0); }
-.btn-secondary { color: var(--ink); border-color: rgba(231,239,226,.3); }
+.btn-primary { background: var(--grad); color: var(--moss-0); box-shadow: 0 10px 30px -12px var(--glow); }
+.btn-secondary { color: var(--ink); border-color: rgba(var(--ink-rgb), .3); }
 .btn-secondary:hover { border-color: var(--ink); }
 
 /* Photo: a plain rounded 4:5 frame, the same as the photos in the rotunda.
@@ -84,7 +115,7 @@ body {
   overflow: hidden;
   border-radius: 18px;
   background: var(--moss-2);
-  box-shadow: 0 0 0 1px rgba(231,239,226,.2), 0 50px 100px -40px rgba(143,181,122,.35);
+  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .18), 0 50px 100px -40px var(--glow);
 }
 .photo picture { display: block; width: 100%; height: 100%; }
 .photo img {
@@ -97,7 +128,7 @@ body {
 .wall-label {
   display: grid; gap: 10px; justify-items: start; align-content: center;
   padding-left: 18px;
-  border-left: 1px solid rgba(231,239,226,.2);
+  border-left: 1px solid rgba(var(--ink-rgb), .18);
 }
 .wall-label h2, .wall-label h3 {
   font-family: 'Funnel Display', sans-serif;
@@ -112,10 +143,10 @@ body {
 /* ── Header ── */
 header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(14,22,17,0.82);
+  background: rgba(var(--paper-rgb), .78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(231,239,226,0.1);
+  border-bottom: 1px solid rgba(var(--ink-rgb), .1);
   padding: 0 40px; height: var(--header-h);
   display: flex; align-items: center; justify-content: space-between;
 }
@@ -140,7 +171,7 @@ header {
 .ft-tag {
   font-size: 14px; line-height: 1;
   color: var(--ink);
-  border: 1px solid rgba(231,239,226,.3);
+  border: 1px solid rgba(var(--ink-rgb), .3);
   padding: 9px 16px;
   border-radius: 999px;
 }
@@ -174,7 +205,7 @@ header {
 
 /* ── Footer ── */
 footer {
-  border-top: 1px solid rgba(231,239,226,0.1);
+  border-top: 1px solid rgba(var(--ink-rgb), .1);
   padding: 22px 40px;
   display: flex; justify-content: space-between; align-items: center;
 }

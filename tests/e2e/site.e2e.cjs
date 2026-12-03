@@ -33,6 +33,9 @@ function serve() {
 }
 
 const results = [];
+// Pages a check opened. Closed when it ends, so earlier pages (and their
+// endless background animations) don't slow down later checks.
+const openContexts = [];
 async function check(name, fn) {
   try {
     await fn();
@@ -41,6 +44,8 @@ async function check(name, fn) {
   } catch (error) {
     results.push([false, name]);
     console.log(`  ✗ ${name}\n      ${String(error.message).split("\n")[0]}`);
+  } finally {
+    await Promise.all(openContexts.splice(0).map((c) => c.close().catch(() => {})));
   }
 }
 function assert(condition, message) { if (!condition) throw new Error(message); }
@@ -57,6 +62,7 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
   // Each check gets a fresh context: empty storage, like a private window.
   async function newPage({ width = 1440, height = 900, javaScriptEnabled = true, form = "ok" } = {}) {
     const context = await browser.newContext({ viewport: { width, height }, javaScriptEnabled });
+    openContexts.push(context);
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
     await context.addInitScript(() => { try { delete Navigator.prototype.share; } catch {} });
     const page = await context.newPage();
