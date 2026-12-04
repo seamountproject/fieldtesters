@@ -1,77 +1,49 @@
-{#- One expedition block (PRD R-6.4). Expects `block` and `eagerImage` (the one
-    image path that loads eagerly). Layouts and classes are the v1 page's. -#}
-{%- macro photo(image, alt, heightClass, sizes, eager) -%}
-<div class="entry-img-wrap {{ heightClass }}">
+{#- One journal entry on an expedition's page (PRD R-6.4), set out as field notes:
+    square photos, a stacked entry number with the date and place, a big
+    lowercase title, an arrow, the caption between two corner brackets, and the
+    entry number again as a faint outline behind. Expects `block`, `entry` (its
+    1-based number) and `cover` (the photo already shown full width at the top,
+    which is not repeated: its block keeps its words only). -#}
+{%- macro photo(image, alt, sizes) -%}
+<div class="sq">
   <button type="button" class="photo-btn" aria-haspopup="dialog">
-    <img src="{{ image }}" alt="{{ alt }}" sizes="{{ sizes }}"{% if image == eager %} loading="eager" fetchpriority="high"{% endif %}>
+    <img src="{{ image }}" alt="{{ alt }}" sizes="{{ sizes }}">
   </button>
 </div>
 {%- endmacro -%}
 
-{%- macro meta(block) -%}
-{%- if block.place or block.date %}
-<div class="entry-meta">
-  {%- if block.place %}<span class="entry-location">{{ block.place }}</span>{% endif %}
-  {%- if block.date %}<span class="entry-date">{{ block.date | formatDate }}</span>{% endif %}
-</div>
+{%- macro notes(block, entry, wide) -%}
+{%- set entryNote -%}
+  {{ ("Entry, " + (block.date | formatDate)) if block.date else "Entry" }}{% if block.place %}<br>{{ block.place }}{% endif %}
+{%- endset -%}
+{%- set stamp %}<div class="stamp"><span class="stamp-n">{{ entry | pad }}</span><span class="stamp-note">{{ entryNote | safe }}</span></div>{% endset -%}
+{%- set arrow %}<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8.5 6H18v9.5"/></svg>{% endset -%}
+{%- set heading %}{% if block.title %}<h2 class="say">{{ block.title }}{% if ".?!".indexOf(block.title.slice(-1)) == -1 %}<span class="dot" aria-hidden="true">.</span>{% endif %}</h2>{% endif %}{% endset -%}
+{%- set words %}{% if block.caption %}<div class="brk"><p>{{ block.caption }}</p></div>{% endif %}{% if block.coords %}<p class="coords">{{ block.coords }}</p>{% endif %}{% endset -%}
+{%- if wide %}
+<div class="notes wide"><div>{{ heading | safe }}</div><div class="notes-r">{{ arrow | safe }}{{ stamp | safe }}{{ words | safe }}</div></div>
+{%- else %}
+<div class="notes">{{ stamp | safe }}{{ heading | safe }}{{ arrow | safe }}{{ words | safe }}</div>
 {%- endif %}
 {%- endmacro -%}
 
-{%- set sideSizes = "(max-width: 760px) 100vw, calc(100vw - 440px)" -%}
-
-{%- if block.type == "full" %}
-<div class="entry">
-  <div class="entry-grid-full">
-    {{ photo(block.image, block.alt, "h-" + (block.height or "full"), "100vw", eagerImage) }}
-    <div class="entry-content">
-      <div class="entry-content-left">
-        {{ meta(block) }}
-        {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
-        {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
-      </div>
-      <div class="entry-content-right">
-        {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
-      </div>
-    </div>
+{%- set single = block.type == "full" or block.type == "image-left" or block.type == "image-right" -%}
+{%- set shown = single and not (cover and block.image == cover.image) -%}
+<article class="entry">
+  <span class="ghost" aria-hidden="true">{{ entry | pad }}</span>
+  {%- if shown %}
+  <div class="split{% if block.type == 'image-right' %} rev{% endif %}">
+    {{ photo(block.image, block.alt, "(max-width: 760px) 100vw, 640px") }}
+    {{ notes(block, entry, false) }}
   </div>
-</div>
-
-{%- elif block.type == "image-left" or block.type == "image-right" %}
-<div class="entry">
-  <div class="{{ 'entry-grid-lr' if block.type == 'image-left' else 'entry-grid-rl' }}">
-    {%- if block.type == "image-left" %}
-    {{ photo(block.image, block.alt, "h-" + (block.height or "tall"), sideSizes, eagerImage) }}
-    {%- endif %}
-    <div class="entry-content">
-      {{ meta(block) }}
-      {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
-      {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
-      {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
-    </div>
-    {%- if block.type == "image-right" %}
-    {{ photo(block.image, block.alt, "h-" + (block.height or "tall"), sideSizes, eagerImage) }}
-    {%- endif %}
-  </div>
-</div>
-
-{%- elif block.type == "pair" %}
-<div class="entry entry-pair">
-  {{ meta(block) }}
-  {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
-  <div class="entry-grid-pair">
+  {%- elif block.type == "pair" %}
+  <div class="sq-pair">
     {%- for item in block.images %}
-    {{ photo(item.image, item.alt, "h-" + (block.height or "mid"), "(max-width: 760px) 100vw, 50vw", eagerImage) }}
+    {{ photo(item.image, item.alt, "(max-width: 760px) 100vw, 600px") }}
     {%- endfor %}
   </div>
-  {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
-  {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
-</div>
-
-{%- elif block.type == "text" %}
-<div class="entry entry-text">
-  {{ meta(block) }}
-  {%- if block.title %}<h3 class="entry-title">{{ block.title }}</h3>{% endif %}
-  {%- if block.caption %}<p class="entry-caption">{{ block.caption }}</p>{% endif %}
-  {%- if block.coords %}<div class="entry-coord">{{ block.coords }}</div>{% endif %}
-</div>
-{%- endif %}
+  {{ notes(block, entry, true) }}
+  {%- else %}
+  {{ notes(block, entry, true) }}
+  {%- endif %}
+</article>

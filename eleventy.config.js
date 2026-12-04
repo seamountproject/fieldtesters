@@ -3,8 +3,8 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import sharp from "sharp";
 import { absoluteUrl } from "./lib/urls.js";
-import { formatDate, formatDateRange, formatMonthYear, formatCoords } from "./lib/format.js";
-import { firstImage } from "./lib/expeditions.js";
+import { formatDate, formatDateRange, formatMonthYear, formatCoords, pad, spell } from "./lib/format.js";
+import { firstImage, coverPhoto, photos } from "./lib/expeditions.js";
 
 export default function (eleventyConfig) {
   eleventyConfig.addFilter("absoluteUrl", absoluteUrl);
@@ -13,6 +13,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("formatMonthYear", formatMonthYear);
   eleventyConfig.addFilter("formatCoords", formatCoords);
   eleventyConfig.addFilter("firstImage", firstImage);
+  eleventyConfig.addFilter("coverPhoto", coverPhoto);
+  eleventyConfig.addFilter("photos", photos);
+  eleventyConfig.addFilter("pad", pad);
+  eleventyConfig.addFilter("spell", spell);
 
   // Expedition files live outside src/ (Pages CMS edits content/); rebuild on change.
   eleventyConfig.addWatchTarget("content/");

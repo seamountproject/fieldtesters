@@ -11,4 +11,7 @@ pages:
 {%- for path in pages %}
   <url><loc>{{ path | absoluteUrl(site.url) }}</loc></url>
 {%- endfor %}
+{%- for expedition in expeditions.published %}
+  <url><loc>{{ ("/expeditions/" + expedition.slug + "/") | absoluteUrl(site.url) }}</loc></url>
+{%- endfor %}
 </urlset>

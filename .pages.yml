@@ -85,7 +85,7 @@ content:
         label: Cover image
         type: image
         options: { media: expeditions }
-        description: Not shown yet; reserved for a future index card and social preview.
+        description: The photo behind this expedition's window on the Expeditions page and across the top of its own page. Empty = the first photo. Shown 4:5 in the window, so keep the subject near the middle.
       - name: published
         label: Published
         type: boolean

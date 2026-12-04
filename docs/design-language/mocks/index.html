@@ -612,6 +612,75 @@ img { display:block; max-width:100%; }
 .ro-end h2 b { font-weight:600; color:var(--rc-moss); }
 .ro-end p { margin:0; color:var(--rc-ink2); max-width:46ch; line-height:1.55; }
 @media (max-width:720px) { .ro-end { grid-template-columns:1fr; } }
+
+/* ═══════════ 7 · CHAMBER WINDOWS + FIELD NOTES (Expeditions page) ═══════════ */
+.v7 { --paper:#080806; --ink:#ecead9; --mid:#b9b6a3; --dim:#8a8776; --border:#24231d; --lichen:#cdd29a; --ember:#e0a370;
+  position:relative; background:var(--paper); color:var(--ink); min-height:100svh; overflow-x:clip; }
+.v7 .why { background:transparent; border-top-color:var(--border); }
+.v7-grid-paper::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:linear-gradient(rgba(236,234,217,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(236,234,217,.045) 1px, transparent 1px); background-size:28px 28px;
+  -webkit-mask-image:linear-gradient(180deg, #000, transparent 85%); mask-image:linear-gradient(180deg, #000, transparent 85%); }
+.v7 .note { font:italic 300 15px/1.35 var(--f-body); color:var(--lichen); }
+.v7-index { position:relative; transform-origin:0 0; }
+.v7-index .hero { padding:120px var(--gutter) 30px; max-width:1320px; margin:0 auto; position:relative; }
+.v7-index h1 { font:300 clamp(44px,6.4vw,92px)/.92 var(--type-override, var(--f-funnel)); letter-spacing:-.035em; margin:6px 0 16px; }
+.v7-index .hero p { margin:0; max-width:52ch; color:var(--mid); line-height:1.55; font-size:17px; }
+.v7-body { position:relative; max-width:1320px; margin:0 auto; padding:10px var(--gutter) 90px; }
+.v7 .year { font:300 15px/1 var(--f-body); color:var(--dim); margin:34px 0 18px; padding-top:14px; border-top:1px solid var(--border); }
+.v7-wins { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(18px,2.4vw,34px); }
+@media (max-width:1020px) { .v7-wins { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:520px) { .v7-wins { grid-template-columns:1fr; } }
+.v7 .win { display:grid; gap:14px; color:inherit; text-decoration:none; }
+.v7 .pane { position:relative; aspect-ratio:4/5; border-radius:18px; overflow:hidden; background:#121210; box-shadow:0 30px 60px -30px rgba(0,0,0,.8); }
+.v7 .pane img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:saturate(.88); transition:transform 1.4s var(--ease-organic); }
+.v7 .pane .dim { position:absolute; inset:0; background:rgba(8,8,6,.2); transition:opacity .9s var(--ease-organic); opacity:1; }
+.v7 .pane .glass { position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.45)), linear-gradient(0deg, rgba(205,210,154,.12), transparent 18%); box-shadow:inset 0 0 0 1px rgba(236,234,217,.12); overflow:hidden; }
+.v7 .pane .glass::before { content:""; position:absolute; inset:-20% -60%; background:linear-gradient(105deg, transparent 42%, rgba(255,255,255,.07) 50%, transparent 58%); transform:translateX(-18%); transition:transform 1.6s var(--ease-organic); }
+.v7 .win:hover .pane img { transform:scale(1.045); }
+.v7 .win:hover .dim { opacity:.4; }
+.v7 .win:hover .glass::before { transform:translateX(18%); }
+.v7 .win-title { font:400 22px/1.15 var(--type-override, var(--f-funnel)); letter-spacing:-.015em; margin:2px 0 0; }
+.v7 .win-meta { margin:0; color:var(--dim); font-size:14px; }
+/* the chamber: one expedition, as field notes */
+.v7-chamber { display:none; position:relative; }
+.v7-chamber.on { display:block; }
+.v7 .ch-hero { position:relative; height:min(82svh,820px); overflow:hidden; }
+.v7 .ch-hero img { width:100%; height:100%; object-fit:cover; transform-origin:50% 50%; }
+.v7 .ch-veil { position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,8,6,.35), transparent 30%, transparent 55%, var(--paper)); }
+.v7 .ch-back { position:absolute; top:76px; left:var(--gutter); z-index:2; color:var(--ink); text-decoration:none; font-size:14px; padding:9px 16px; border-radius:999px; background:rgba(8,8,6,.5); border:1px solid rgba(236,234,217,.2); }
+.v7 .ch-body { position:relative; max-width:1320px; margin:0 auto; padding:0 var(--gutter) 100px; }
+.v7 .ch-head { position:relative; margin-top:-150px; max-width:64ch; }
+.v7 .ch-head h1 { font:300 clamp(44px,6.4vw,96px)/.92 var(--type-override, var(--f-funnel)); letter-spacing:-.035em; margin:8px 0 18px; }
+.v7 .ch-head p { margin:0; color:var(--mid); line-height:1.6; font-size:17px; }
+.v7 .sheet { position:relative; margin-top:70px; display:grid; gap:clamp(70px,9vw,130px); }
+.v7 .entry { position:relative; }
+.v7 .ghost-n { position:absolute; right:0; top:-.35em; font:200 clamp(120px,18vw,260px)/1 var(--f-funnel); color:rgba(236,234,217,.035); pointer-events:none; letter-spacing:-.05em; }
+.v7 .split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(28px,5vw,80px); align-items:center; }
+.v7 .split.rev > .sq { order:2; }
+.v7 .sq { aspect-ratio:1; border-radius:18px; overflow:hidden; }
+.v7 .sq img { width:100%; height:100%; object-fit:cover; }
+.v7 .sq-pair { display:grid; grid-template-columns:1fr 1fr; gap:clamp(14px,2vw,26px); margin-bottom:38px; }
+.v7 .notes { position:relative; max-width:560px; }
+.v7 .stamp { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.v7 .stamp-n { display:grid; place-items:center; width:54px; height:54px; border-radius:50%; border:1px solid rgba(205,210,154,.5); color:var(--lichen); font:300 19px/1 var(--f-funnel); }
+.v7 .stamp-note { font:italic 300 14px/1.35 var(--f-body); color:var(--dim); }
+.v7 .say { font:300 clamp(30px,3.4vw,48px)/1 var(--type-override, var(--f-funnel)); letter-spacing:-.03em; margin:0 0 20px; text-transform:lowercase; }
+.v7 .say .dot { color:var(--ember); }
+.v7 .arr { width:38px; height:16px; color:var(--lichen); margin:0 0 14px; }
+.v7 .brk { position:relative; padding:16px 20px; }
+.v7 .brk::before, .v7 .brk::after { content:""; position:absolute; width:14px; height:14px; border:1px solid rgba(236,234,217,.35); }
+.v7 .brk::before { left:0; top:0; border-right:0; border-bottom:0; }
+.v7 .brk::after { right:0; bottom:0; border-left:0; border-top:0; }
+.v7 .brk p { margin:0; color:var(--mid); line-height:1.65; }
+.v7 .coords { margin:14px 0 0 20px; color:var(--dim); font-size:13px; }
+.v7 .notes.wide { max-width:none; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(28px,5vw,80px); }
+.v7 .ch-end { margin-top:110px; padding-top:26px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center; color:var(--dim); font-size:14px; }
+@media (max-width:760px) {
+  .v7 .split, .v7 .notes.wide { grid-template-columns:1fr; }
+  .v7 .split.rev > .sq { order:0; }
+  .v7 .ch-head { margin-top:-90px; }
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -626,6 +695,7 @@ img { display:block; max-width:100%; }
     <a href="#lab" data-route="lab">4 · Conservatory</a>
     <a href="#rotunda" data-route="rotunda">5 · Rotunda (new)</a>
     <a href="#whatsnew" data-route="whatsnew">6 · What's new (options)</a>
+    <a href="#chambers" data-route="chambers">7 · Expeditions: chamber windows (chosen)</a>
   </nav>
   <span class="sp"></span>
   <label>Display type
@@ -953,6 +1023,53 @@ img { display:block; max-width:100%; }
   </section>
 </main>
 
+<!-- ═══════════ 7 · CHAMBER WINDOWS + FIELD NOTES (Expeditions page) ═══════════ -->
+<main class="v7" id="v-chambers" data-view>
+  <div class="v7-index v7-grid-paper" id="v7-index">
+    <div class="mh" data-fade><span class="wm">Seamount</span><nav><span>Program</span><span>Expeditions</span><span>What's new</span></nav><span class="join" style="background:var(--lichen);color:#080806">Join</span></div>
+    <section class="hero" data-fade>
+      <span class="note">Field archive</span>
+      <h1>Expeditions</h1>
+      <p>Every trip is a window into one experiment chamber. Step through one to read its field notes.</p>
+    </section>
+    <div class="v7-body">
+      <h2 class="year" data-fade>2026</h2>
+      <div class="v7-wins">
+        <a class="win" href="#chambers" data-win><span class="pane"><img src="img/peaks.jpg" alt="" loading="lazy"><span class="dim"></span><span class="glass"></span></span><span class="win-label"><span class="note">No. 004 · 6–8 Nov 2026</span><p class="win-title">Monts du Cantal, Auvergne</p><p class="win-meta">Massif Central, France · five photos</p></span></a>
+        <a class="win" href="#chambers" data-win><span class="pane"><img src="img/cross.jpg" alt="" loading="lazy"><span class="dim"></span><span class="glass"></span></span><span class="win-label"><span class="note">No. 003 · 27–28 Sep 2026</span><p class="win-title">Les Chapieux, French Alps</p><p class="win-meta">Savoie, France · five photos</p></span></a>
+        <a class="win" href="#chambers" data-win><span class="pane"><img src="img/valley.jpg" alt="" loading="lazy"><span class="dim"></span><span class="glass"></span></span><span class="win-label"><span class="note">No. 002 · 26 Sep 2026</span><p class="win-title">Vallandry, French Alps</p><p class="win-meta">Five photos</p></span></a>
+        <a class="win" href="#chambers" data-win><span class="pane"><img src="img/chapel.jpg" alt="" loading="lazy"><span class="dim"></span><span class="glass"></span></span><span class="win-label"><span class="note">No. 001 · 20 Jun 2026</span><p class="win-title">New Forest, Hampshire</p><p class="win-meta">South England, UK · five photos</p></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="v7-chamber" id="v7-chamber">
+    <div class="ch-hero"><img id="v7-hero" src="img/valley.jpg" alt="Chalet in a green alpine valley"><div class="ch-veil"></div><a class="ch-back" href="#chambers" id="v7-back">← All expeditions</a></div>
+    <div class="ch-body v7-grid-paper">
+      <div class="ch-head" data-in><span class="note">No. 002 · 26 Sep 2026</span><h1 id="v7-title">Vallandry, French Alps</h1><p>A day on the trails above the valley, logging conditions, fit and what breaks.</p></div>
+      <section class="sheet" aria-label="Field notes" data-in>
+        <article class="entry"><span class="ghost-n" aria-hidden="true">01</span>
+          <div class="split"><div class="sq"><img src="img/runner.jpg" alt="A runner in a base layer prototype" loading="lazy"></div>
+            <div class="notes"><div class="stamp"><span class="stamp-n">01</span><span class="stamp-note">Entry, 26 Sept<br>Vallandry</span></div><h2 class="say">first light on the ridge<span class="dot">.</span></h2><svg class="arr" viewBox="0 0 38 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8h34M29 2l6 6-6 6"/></svg><div class="brk"><p>Cold start, dry air. The base layer held warmth on the climb and dumped it fast on the flat.</p></div><p class="coords">45.51°N · 6.68°E · 1930m</p></div></div></article>
+        <article class="entry"><span class="ghost-n" aria-hidden="true">02</span>
+          <div class="split rev"><div class="sq"><img src="img/cross.jpg" alt="A wooden cross on a grassy summit" loading="lazy"></div>
+            <div class="notes"><div class="stamp"><span class="stamp-n">02</span><span class="stamp-note">Entry, 27 Sept<br>Col du Grand Renard</span></div><h2 class="say">what broke<span class="dot">.</span></h2><svg class="arr" viewBox="0 0 38 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8h34M29 2l6 6-6 6"/></svg><div class="brk"><p>One seam at the shoulder after six hours under a pack strap. Logged, photographed, sent back.</p></div></div></div></article>
+        <article class="entry"><span class="ghost-n" aria-hidden="true">03</span>
+          <div class="sq-pair"><div class="sq"><img src="img/testers.jpg" alt="Field testers together on the trail" loading="lazy"></div><div class="sq"><img src="img/hero.jpg" alt="Long grasses bent flat by river water" loading="lazy"></div></div>
+          <div class="notes wide"><div><div class="stamp"><span class="stamp-n">03</span><span class="stamp-note">Entry, 28 Sept<br>Valley floor</span></div><h2 class="say">the way down<span class="dot">.</span></h2></div><div><svg class="arr" viewBox="0 0 38 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8h34M29 2l6 6-6 6"/></svg><div class="brk"><p>Everyone back by four. Notes compared at the chalet; two changes for prototype 04.</p></div></div></div></article>
+      </section>
+      <div class="ch-end"><span>45.51°N · 6.68°E · Archived by the Seamount field testers</span><a class="btn ghost" href="#chambers" data-back>Back to all expeditions</a></div>
+    </div>
+  </div>
+
+  <aside class="why"><b>Why</b><ul>
+    <li>Each expedition is a window into an experiment chamber: a 4:5 pane with an 18px radius, its cover photo sharp behind a faint glass (vignette, a lichen sill light and a slow sheen on hover). Name, record number and dates sit under the window as a wall label, never on it.</li>
+    <li>Click a window and you are pulled through it: the whole page scales around that pane until the photo fills the screen, then the expedition opens with the same photo across the top and settles into place. "All expeditions" plays it backwards. Transform and opacity only; with reduced motion it is a plain page change.</li>
+    <li>The expedition reads as field notes: square photos, a numbered stamp per entry (01, 02…) with its date and place, a lowercase heading closed by an ember full stop, an arrow, the caption inside corner brackets, and a coordinates line. A large ghost numeral and faint squared paper sit behind. No mono labels, chips or badges.</li>
+    <li>Windows are grouped by year, newest first. Each expedition now has its own page (<code>/expeditions/&lt;slug&gt;/</code>); old <code>#slug</code> links redirect to it.</li>
+  </ul></aside>
+</main>
+
 
 <script>
 (() => {
@@ -962,13 +1079,59 @@ img { display:block; max-width:100%; }
   const links = [...document.querySelectorAll('[data-route]')];
   function route() {
     const id = (location.hash || '#rotunda').slice(1);
-    let name = ['vitrine','fissure','corridor','lab','rotunda','whatsnew'].includes(id) ? id : null, target = null;
+    let name = ['vitrine','fissure','corridor','lab','rotunda','whatsnew','chambers'].includes(id) ? id : null, target = null;
     if (!name) { target = document.getElementById(id); const v = target && target.closest('[data-view]'); name = v ? v.id.slice(2) : 'rotunda'; }
     views.forEach(v => v.classList.toggle('on', v.id === 'v-' + name));
     links.forEach(a => a.dataset.route === name ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
     if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); else window.scrollTo(0, 0);
   }
   addEventListener('hashchange', route); route();
+
+  // ── 7 · chamber windows: zoom through the clicked pane, open the field notes, and back.
+  (() => {
+    const view = document.getElementById('v-chambers'); if (!view) return;
+    const index = document.getElementById('v7-index'), chamber = document.getElementById('v7-chamber');
+    const hero = document.getElementById('v7-hero'), title = document.getElementById('v7-title');
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const EASE = 'cubic-bezier(.66,0,.2,1)';
+    let last = null;
+    const zoom = pane => {
+      const r = pane.getBoundingClientRect(), s = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.06;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      // index uses transform-origin 0 0 relative to its own box
+      const box = index.getBoundingClientRect();
+      const ox = cx - box.left, oy = cy - box.top;
+      return `translate(${innerWidth / 2 - ox * s - box.left}px, ${innerHeight / 2 - oy * s - box.top}px) scale(${s})`;
+    };
+    const open = win => {
+      hero.src = win.querySelector('img').src; title.textContent = win.querySelector('.win-title').textContent;
+      index.style.display = 'none'; chamber.classList.add('on'); scrollTo(0, 0);
+      if (still()) return;
+      hero.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      chamber.querySelectorAll('.ch-veil, [data-in], .ch-back').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 450, easing: 'ease-out', fill: 'backwards' }));
+    };
+    view.querySelectorAll('[data-win]').forEach(win => win.addEventListener('click', e => {
+      e.preventDefault(); last = win;
+      if (still()) return open(win);
+      const pane = win.querySelector('.pane');
+      const others = [...view.querySelectorAll('[data-fade], .win')].filter(el => el !== win);
+      others.concat([win.querySelector('.win-label'), pane.querySelector('.dim'), pane.querySelector('.glass')]).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out', fill: 'forwards' }));
+      index.animate([{ transform: 'none' }, { transform: zoom(pane) }], { duration: 1100, easing: EASE, fill: 'forwards' })
+        .finished.then(() => { open(win); index.getAnimations({ subtree: true }).forEach(a => a.cancel()); });
+    }));
+    const back = e => {
+      e.preventDefault();
+      const done = () => { chamber.classList.remove('on'); index.style.display = ''; if (last) last.scrollIntoView({ block: 'center' }); };
+      if (still()) return done();
+      chamber.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-in' }).finished.then(() => {
+        done(); if (!last) return;
+        const pane = last.querySelector('.pane'), z = zoom(pane);
+        index.animate([{ transform: z }, { transform: 'none' }], { duration: 1100, easing: EASE });
+        [...view.querySelectorAll('[data-fade], .win')].filter(el => el !== last).concat([last.querySelector('.win-label')]).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 400, easing: 'ease-out', fill: 'backwards' }));
+      });
+    };
+    view.querySelectorAll('#v7-back, [data-back]').forEach(a => a.addEventListener('click', back));
+  })();
 
   // ── controls
   const pick = document.getElementById('typepick');

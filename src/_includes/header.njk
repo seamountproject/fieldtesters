@@ -13,6 +13,12 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       Field Tester
     </a>
+    {%- elif nav == "expedition" %}
+    {#- One expedition's page: back out through its window to the index. #}
+    <a href="/expeditions/" class="back-link" data-chamber-back>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      All expeditions
+    </a>
     {%- else %}
     {#- In-page anchors on the landing page; links back to it from other pages. #}
     {%- set home = "" if nav == "landing" else "/" %}
