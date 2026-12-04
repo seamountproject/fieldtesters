@@ -1,20 +1,20 @@
 {
   "rooms": [
     {
-      "img": "/assets/img/signup.jpg",
-      "alt": "Jagged rock spires in front of a snow-capped mountain",
+      "img": "/media/expeditions/hiker-sandstone-peaks.jpg",
+      "alt": "A hiker in a black long-sleeve top with a colourful print on the back, walking toward white sandstone peaks under a stormy sky",
       "title": "Early access to new products",
       "text": "Hear about upcoming pieces before public release. Pre-purchase before they go live."
     },
     {
-      "img": "/media/expeditions/dji_20260926172556_0094_d.jpg",
-      "alt": "Larch trees on a steep slope below a mountain range",
+      "img": "/media/expeditions/base-layer-zone-diagrams.png",
+      "alt": "Flat-sketch diagrams of a base layer, front and back, showing which zones are mesh, knit or left open",
       "title": "Behind the scenes",
       "text": "Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output."
     },
     {
-      "img": "/media/expeditions/dji_20260926172630_0099_d.jpg",
-      "alt": "A group on a mountain viewpoint, one person pointing across the valley",
+      "img": "/media/expeditions/runner-grey-base-layer.jpg",
+      "alt": "A runner in a grey base layer and a hydration vest taking a selfie on a mountain trail under a clear blue sky",
       "title": "Prototype testing",
       "text": "When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work."
     }
