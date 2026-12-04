@@ -9,31 +9,29 @@
   "lon": 6.7338,
   "intro": "Two days in the high valleys above Les Chapieux at the end of September: bare rock, glaciers on the skyline, and slopes already turning red.",
   "cover": "/media/expeditions/dji_20260927090332_0216_d.jpg",
-  "published": false,
+  "published": true,
   "blocks": [
     {
-      "type": "full",
-      "height": "full",
       "image": "/media/expeditions/dji_20260927090332_0216_d.jpg",
       "alt": "High alpine valley of grey scree and dry grass, with jagged rock peaks and a snow-covered summit behind",
+      "height": "full",
       "place": "Above Les Chapieux",
       "date": "2026-09-27",
       "title": "Morning in the high valley",
-      "caption": "Nine in the morning, clear sky. Grey scree, dry grass and a line of jagged peaks, with the snow and ice of the high summits behind them. At this height the ground holds almost nothing back: every slope is bare and you can read the rock layer by layer."
+      "caption": "Nine in the morning, clear sky. Grey scree, dry grass and a line of jagged peaks, with the snow and ice of the high summits behind them. At this height the ground holds almost nothing back: every slope is bare and you can read the rock layer by layer.",
+      "type": "full"
     },
     {
-      "type": "image-left",
-      "height": "tall",
       "image": "/media/expeditions/dji_20260927104647_0233_d.jpg",
       "alt": "Runners climbing a narrow path through a boulder field towards a pointed rock spire",
+      "height": "tall",
       "place": "Above Les Chapieux",
       "date": "2026-09-27",
       "title": "Through the boulder field",
-      "caption": "The path narrows to a line through fallen rock, every step picked by hand and foot. The spire ahead looks close and is not. Grey and rust-coloured blocks, the odd green tuft between them, and the sound of poles on stone."
+      "caption": "The path narrows to a line through fallen rock, every step picked by hand and foot. The spire ahead looks close and is not. Grey and rust-coloured blocks, the odd green tuft between them, and the sound of poles on stone.",
+      "type": "image-left"
     },
     {
-      "type": "pair",
-      "height": "mid",
       "images": [
         {
           "image": "/media/expeditions/dji_20260927132414_0240_d.jpg",
@@ -44,20 +42,22 @@
           "alt": "Small waterfall dropping between rocks on an alpine slope of grass and red low shrubs"
         }
       ],
+      "height": "mid",
       "place": "Above Les Chapieux",
       "date": "2026-09-27",
       "title": "The slopes turning red",
-      "caption": "Late September is when the low shrubs on the high slopes change colour, and whole hillsides go red and orange in a few weeks. Water still runs off the rock in small falls, cold and clear. A short season up here, and most of it is already over."
+      "caption": "Late September is when the low shrubs on the high slopes change colour, and whole hillsides go red and orange in a few weeks. Water still runs off the rock in small falls, cold and clear. A short season up here, and most of it is already over.",
+      "type": "pair"
     },
     {
-      "type": "image-right",
-      "height": "tall",
       "image": "/media/expeditions/dji_20260928140555_0253_d.jpg",
       "alt": "Tan cow lying beside a gravel track in a mountain valley, with snowy rock peaks in the distance",
+      "height": "tall",
       "place": "Les Chapieux valley",
       "date": "2026-09-28",
       "title": "Sharing the track",
-      "caption": "The next day, lower down, the valley belonged to the cows. This one lay right beside the track, unbothered, with the high peaks behind. By the end of September the summer pastures are nearly grazed out and the herds start coming down, but for now the track is theirs."
+      "caption": "The next day, lower down, the valley belonged to the cows. This one lay right beside the track, unbothered, with the high peaks behind. By the end of September the summer pastures are nearly grazed out and the herds start coming down, but for now the track is theirs.",
+      "type": "image-right"
     }
   ]
 }
