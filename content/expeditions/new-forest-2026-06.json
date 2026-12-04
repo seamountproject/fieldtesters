@@ -1,0 +1,56 @@
+{
+  "title": "New Forest, Hampshire",
+  "slug": "new-forest-2026-06",
+  "location": "New Forest, Hampshire",
+  "region": "South England, UK",
+  "start_date": "2026-06-20",
+  "intro": "One grey afternoon in early summer, through old woodland, heath and pine plantation, with foxgloves in flower everywhere and ponies on the verges.",
+  "cover": "/media/expeditions/dji_20000529155659_0045_d.jpg",
+  "published": false,
+  "blocks": [
+    {
+      "type": "full",
+      "height": "full",
+      "image": "/media/expeditions/dji_20000529155659_0045_d.jpg",
+      "alt": "Large dead tree split open with bare branches spreading over a clearing of leaf litter in green woodland",
+      "place": "New Forest",
+      "title": "The fallen giant",
+      "caption": "An old tree that broke apart and was left where it fell. Bare, silver wood, branches still reaching out across the clearing. Left to stand and rot, a dead tree like this becomes home for fungi, beetles and birds for decades. Here it is part of the forest, not something to clear away."
+    },
+    {
+      "type": "pair",
+      "height": "mid",
+      "images": [
+        {
+          "image": "/media/expeditions/dji_20000529163635_0062_d.jpg",
+          "alt": "Shallow stream with gravel banks running past a bank of green ferns in woodland"
+        },
+        {
+          "image": "/media/expeditions/dji_20000529172220_0092_d.jpg",
+          "alt": "Clump of purple flowering heather among grasses and dry stems on open heath"
+        }
+      ],
+      "place": "New Forest",
+      "title": "Water and heath",
+      "caption": "Two worlds a short run apart. A clear, tea-coloured stream cutting through gravel under the trees, ferns hanging over the bank. Then the open heath, where the bell heather was starting to flower among the dry stems."
+    },
+    {
+      "type": "image-left",
+      "height": "tall",
+      "image": "/media/expeditions/dji_20000529183135_0123_d.jpg",
+      "alt": "Close-up of pink foxglove flowers in front of tall pine trees and bracken",
+      "place": "New Forest",
+      "title": "Foxglove season",
+      "caption": "Early summer belongs to the foxgloves. They come up wherever the trees have been thinned and light reaches the ground, tall pink spikes above the bracken. Beautiful to look at, and every part of the plant is poisonous: look, don't touch."
+    },
+    {
+      "type": "image-right",
+      "height": "tall",
+      "image": "/media/expeditions/dji_20000529185735_0128_d.jpg",
+      "alt": "Runner on a quiet forest road with ponies grazing on the grass verge beside it",
+      "place": "New Forest",
+      "title": "Running with the ponies",
+      "caption": "The ponies are the real locals. They graze where they like, the verges included, and they were here long before the road. Some wear reflective collars so drivers can see them at night. On these roads you share the space and give them room."
+    }
+  ]
+}

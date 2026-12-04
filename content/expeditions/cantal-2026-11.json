@@ -1,0 +1,58 @@
+{
+  "title": "Monts du Cantal, Auvergne",
+  "slug": "cantal-2026-11",
+  "location": "Monts du Cantal, Auvergne",
+  "region": "Massif Central, France",
+  "start_date": "2026-11-06",
+  "end_date": "2026-11-08",
+  "intro": "Three days on what is left of an old volcano. Autumn still held the beech woods below, while the first snow had already settled on the ridges above them.",
+  "cover": "/media/expeditions/dji_20000120174015_0089_d.jpg",
+  "published": false,
+  "blocks": [
+    {
+      "type": "full",
+      "height": "full",
+      "image": "/media/expeditions/dji_20000120161645_0067_d.jpg",
+      "alt": "Forest track through beech trees in autumn colour, Monts du Cantal",
+      "place": "Monts du Cantal",
+      "title": "Into the beech wood",
+      "caption": "The climb starts in the forest. Early November and the beeches are at the end of their turn, half the leaves already on the track and the rest lit from behind. The ground is soft underfoot and smells of wet leaves. Somewhere above the canopy the trees stop and the volcano begins."
+    },
+    {
+      "type": "image-left",
+      "height": "tall",
+      "image": "/media/expeditions/dji_20000120174015_0089_d.jpg",
+      "alt": "Rocky trail on a ridge with snow patches, leading towards a pointed volcanic peak under a blue sky",
+      "place": "Monts du Cantal",
+      "title": "Above the treeline",
+      "caption": "Out of the trees, the ground changes to loose stone, heather and the first snow of the season lying in the hollows. The pointed peak ahead is part of the same volcano, worn down over millions of years into ridges and summits. Up here there is nothing between you and the wind."
+    },
+    {
+      "type": "image-right",
+      "height": "tall",
+      "image": "/media/expeditions/dji_20000120192044_0123_d.jpg",
+      "alt": "Two runners with poles and running vests standing on a rocky ridge in low evening sun",
+      "place": "Monts du Cantal",
+      "title": "Last light on the ridge",
+      "caption": "The sun dropped low enough to turn the grass orange and the rock pink. Faces covered against the cold, poles in hand. Once the sun goes on a November ridge the temperature drops quickly, and the light does not wait for anyone."
+    },
+    {
+      "type": "pair",
+      "height": "mid",
+      "images": [
+        {
+          "image": "/media/expeditions/dji_20261107114759_0161_d.jpg",
+          "alt": "Hillside of autumn trees in orange, red and green beneath a rocky outcrop and a sky of small white clouds"
+        },
+        {
+          "image": "/media/expeditions/dji_20261107140904_0177_d.jpg",
+          "alt": "Grassy slope with orange autumn trees in front of a wide valley and mountain ridges"
+        }
+      ],
+      "place": "Monts du Cantal",
+      "date": "2026-11-07",
+      "title": "Back down into the valleys",
+      "caption": "Lower down, the next morning, the slopes were still in full colour: orange, rust, the last green, and the rock of the old volcano breaking through above it all. Farm buildings tucked into the folds of the valleys, and the long ridges of the massif on the skyline."
+    }
+  ]
+}
