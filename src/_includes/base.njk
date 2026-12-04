@@ -29,6 +29,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Funnel+Display:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v={{ build.version }}">
+{%- if through %}
+{#- Arriving through a chamber window (through.js): hold its photo on screen
+    from the first frame, so there is no flash between the two pages. -#}
+<script>try{var t=JSON.parse(sessionStorage.getItem("{{ through }}"));if(t&&t.src&&Date.now()-t.at<5e3&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var h=document.documentElement;h.classList.add("through-in");h.style.setProperty("--through",'url("'+t.src.replace(/["\\]/g,"")+'")')}}catch(e){}</script>
+{%- endif %}
 {%- for sheet in stylesheets %}
 <link rel="stylesheet" href="{{ sheet }}?v={{ build.version }}">
 {%- endfor %}
