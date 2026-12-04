@@ -1,0 +1,22 @@
+{
+  "rooms": [
+    {
+      "img": "/assets/img/signup.jpg",
+      "alt": "Jagged rock spires in front of a snow-capped mountain",
+      "title": "Early access to new products",
+      "text": "Hear about upcoming pieces before public release. Pre-purchase before they go live."
+    },
+    {
+      "img": "/media/expeditions/dji_20260926172556_0094_d.jpg",
+      "alt": "Larch trees on a steep slope below a mountain range",
+      "title": "Behind the scenes",
+      "text": "Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output."
+    },
+    {
+      "img": "/media/expeditions/dji_20260926172630_0099_d.jpg",
+      "alt": "A group on a mountain viewpoint, one person pointing across the valley",
+      "title": "Prototype testing",
+      "text": "When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work."
+    }
+  ]
+}
