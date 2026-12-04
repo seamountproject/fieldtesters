@@ -1,0 +1,73 @@
+---
+layout: base.njk
+pagination:
+  data: expeditions.published
+  size: 1
+  alias: expedition
+permalink: "/expeditions/{{ expedition.slug }}/"
+nav: expedition
+joinHref: /?join=open
+footerLabel: Seamount Project · Field Archive
+stylesheets:
+  - /assets/css/expeditions.css
+scripts:
+  - /assets/js/lightbox.js
+  - /assets/js/chamber.js
+eleventyComputed:
+  title: "Seamount — {{ expedition.title }}"
+  description: "{{ expedition.intro or ('Field notes and photos from ' + expedition.title + ', ' + (expedition.start_date | formatDateRange(expedition.end_date)) + '.') }}"
+---
+{#- One expedition, inside its chamber: the window's photo full width, then the
+    journal set out as field notes (Design System: "Field notes journal"). -#}
+{%- set cover = expedition | coverPhoto %}
+{%- set all = expeditions.published %}
+{%- set next = all[(pagination.pageNumber + 1) % all.length] %}
+{%- set place = expedition.location.split(",")[0] %}
+<main class="chamber-page" data-slug="{{ expedition.slug }}">
+  {%- if cover %}
+  <div class="ch-hero">
+    <div class="ch-pic"><img src="{{ cover.image }}" alt="{{ cover.alt }}" sizes="100vw" loading="eager" fetchpriority="high"></div>
+    <div class="ch-veil"></div>
+  </div>
+  {%- endif %}
+
+  <div class="ch-body{% if not cover %} no-hero{% endif %}">
+    <div class="spine" aria-hidden="true">Field Archive · No. {{ expedition.number | pad(3) }} · {{ place }}</div>
+    <div class="ch-head">
+      <p class="note"><span class="no">No. {{ expedition.number | pad(3) }}</span> · {{ expedition.start_date | formatDateRange(expedition.end_date) }}{% if expedition.region %} · {{ expedition.region }}{% endif %}</p>
+      <h1>{{ expedition.title }}</h1>
+      {%- if expedition.intro %}
+      <p class="ch-intro">{{ expedition.intro }}</p>
+      {%- endif %}
+    </div>
+
+    <section class="sheet" id="{{ expedition.slug }}" aria-label="Field notes">
+      {%- for block in expedition.blocks %}
+      {%- set entry = loop.index %}
+      {% include "expedition-block.njk" %}
+      {%- endfor %}
+    </section>
+
+    <div class="ch-end">
+      <div class="colophon">
+        {%- set coords = expedition.lat | formatCoords(expedition.lon, expedition.elevation_m) %}
+        <span>{{ coords or expedition.location }}</span>
+        <span>Archived by the Seamount field testers</span>
+      </div>
+      {%- if all.length > 1 %}
+      <p class="next"><span class="next-note">Next window</span>
+        <a href="/expeditions/{{ next.slug }}/">{{ next.title }} <span class="arrow" aria-hidden="true">↗</span></a></p>
+      {%- endif %}
+      <a href="/expeditions/" class="btn btn-secondary" data-chamber-back>Back to all expeditions</a>
+    </div>
+  </div>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
+    <figure class="lb-figure">
+      <figcaption class="lb-caption"><span class="lb-text"></span><span class="lb-count"></span></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="lb-close" data-lb-close aria-label="Close photo viewer">&times;</button>
+  </dialog>
+</main>

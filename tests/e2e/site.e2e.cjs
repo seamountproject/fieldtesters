@@ -380,29 +380,68 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
 
   console.log("Expeditions");
 
-  await check("Vallandry renders 5 photos; the first loads eagerly; nav shows 2026", async () => {
+  const vallandry = `${base}expeditions/vallandry-2026-09/`;
+
+  await check("the index shows one window per expedition, newest first; nav shows 2026", async () => {
     const page = await newPage();
     await page.goto(`${base}expeditions/`);
-    const loading = await page.$$eval("#vallandry-2026-09 img", (imgs) => imgs.map((i) => i.getAttribute("loading")));
-    assert(loading.length === 5, `${loading.length} photos`);
-    assert(loading[0] === "eager" && loading.slice(1).every((l) => l === "lazy"), loading.join());
-    const years = await page.$$eval(".header-nav a", (as) => as.map((a) => a.textContent.trim()));
-    assert(years.join() === "2026", years.join());
-    const largest = await page.$eval("#vallandry-2026-09 img", (img) => img.getAttribute("srcset"));
-    assert(/-2400\.jpeg 2400w/.test(largest), "no 2400 px candidate");
+    const wins = await page.$$eval(".win", (as) => as.map((a) => [a.dataset.slug, a.getAttribute("href"), a.querySelector("img").getAttribute("loading")]));
+    assert(wins.length === 4, `${wins.length} windows`);
+    assert(wins[0][2] === "eager" && wins.slice(1).every((w) => w[2] === "lazy"), wins.map((w) => w[2]).join());
+    assert(wins.every(([slug, href]) => href === `${PREFIX}expeditions/${slug}/`), "window links");
+    const years = await page.$$eval(".header-nav a", (as) => as.map((a) => [a.textContent.trim(), a.getAttribute("href")]));
+    assert(years.join() === "2026,#year-2026", years.join());
   });
 
-  await check("every photo on Expeditions actually loads", async () => {
+  await check("an old #slug link opens that expedition's own page", async () => {
+    const page = await newPage();
+    await page.goto(`${base}expeditions/#vallandry-2026-09`);
+    await page.waitForURL((u) => u.pathname === `${PREFIX}expeditions/vallandry-2026-09/`);
+  });
+
+  await check("choosing a window zooms in and opens its page; All expeditions comes back out", async () => {
     const page = await newPage();
     await page.goto(`${base}expeditions/`);
-    await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
-    });
-    await page.waitForTimeout(800);
-    // Gallery photos only: the lightbox's own <img> has no src until it opens.
-    const broken = await page.$$eval(".gallery img", (imgs) => imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt));
-    assert(broken.length === 0, `not loaded: ${broken.join(", ")}`);
-    assert((await page.$$(".gallery img")).length === 5, "gallery photos not found");
+    await page.click('.win[data-slug="vallandry-2026-09"]');
+    await page.waitForURL((u) => u.pathname === `${PREFIX}expeditions/vallandry-2026-09/`, { timeout: 5000 });
+    await page.waitForTimeout(2000);
+    const shown = await page.$eval(".ch-body", (b) => getComputedStyle(b).opacity);
+    assert(shown === "1", `notes opacity ${shown}`);
+    await page.click("header [data-chamber-back]");
+    await page.waitForURL((u) => u.pathname === `${PREFIX}expeditions/`, { timeout: 5000 });
+    await page.waitForTimeout(1600);
+    const state = await page.$eval(".chambers-page", (m) => getComputedStyle(m).transform);
+    assert(state === "none", `index still zoomed: ${state}`);
+    assert(page.errors.length === 0, page.errors.join());
+  });
+
+  await check("Vallandry's page: the hero loads eagerly with a 2400 px file; 4 journal photos load lazily", async () => {
+    const page = await newPage();
+    await page.goto(vallandry);
+    const hero = await page.$eval(".ch-hero img", (i) => [i.getAttribute("loading"), i.getAttribute("srcset")]);
+    assert(hero[0] === "eager", `hero loading ${hero[0]}`);
+    assert(/-2400\.jpeg 2400w/.test(hero[1]), "no 2400 px candidate");
+    // The first block shows the hero photo, so it keeps its words only.
+    const loading = await page.$$eval("#vallandry-2026-09 img", (imgs) => imgs.map((i) => i.getAttribute("loading")));
+    assert(loading.length === 4 && loading.every((l) => l === "lazy"), loading.join());
+    const numbers = await page.$$eval(".stamp-n", (ns) => ns.map((n) => n.textContent));
+    assert(numbers.join() === "01,02,03,04", numbers.join());
+  });
+
+  await check("every photo on an expedition's page and the index actually loads", async () => {
+    for (const url of [`${base}expeditions/`, vallandry]) {
+      const page = await newPage();
+      await page.goto(url);
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 300) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      });
+      await page.waitForTimeout(800);
+      // Page photos only: the lightbox's own <img> has no src until it opens.
+      const imgs = "main img:not(.lb-img)";
+      const broken = await page.$$eval(imgs, (list) => list.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt || i.src));
+      assert(broken.length === 0, `${url} not loaded: ${broken.join(", ")}`);
+      assert((await page.$$(imgs)).length === (url === vallandry ? 5 : 4), `${url}: photos not found`);
+    }
   });
 
   console.log("Lightbox");
@@ -416,7 +455,7 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
   }));
   const sectionAlts = (page) => page.$$eval("#vallandry-2026-09 .photo-btn img", (imgs) => imgs.map((i) => i.alt));
   async function openFirst(page) {
-    await page.goto(`${base}expeditions/`);
+    await page.goto(vallandry);
     await page.click("#vallandry-2026-09 .photo-btn >> nth=0");
     await settle(page);
   }
@@ -544,7 +583,8 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     ["landing", base, null],
     ["landing with pop-up", `${base}?join=1`, null],
     ["expeditions", `${base}expeditions/`, null],
-    ["expeditions with lightbox", `${base}expeditions/`, async (page) => { await page.click(".photo-btn >> nth=1"); await settle(page); }],
+    ["expedition page", `${base}expeditions/vallandry-2026-09/`, null],
+    ["expedition page with lightbox", `${base}expeditions/vallandry-2026-09/`, async (page) => { await page.click(".photo-btn >> nth=1"); await settle(page); }],
     ["privacy", `${base}privacy/`, null],
   ]) {
     const page = await newPage();

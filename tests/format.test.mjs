@@ -1,6 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatDate, formatDateRange, formatMonthYear, formatCoords } from "../lib/format.js";
+import { formatDate, formatDateRange, formatMonthYear, formatCoords, pad, spell } from "../lib/format.js";
+
+test("pad gives record and entry numbers their leading zeros", () => {
+  assert.equal(pad(4, 3), "004");
+  assert.equal(pad(1), "01");
+  assert.equal(pad(12), "12");
+  assert.equal(pad(1234, 3), "1234");
+});
+
+test("spell writes small counts as words", () => {
+  assert.equal(spell(5), "five");
+  assert.equal(spell(10), "ten");
+  assert.equal(spell(12), "12");
+});
 
 test("formatDate prints day, short month and year", () => {
   assert.equal(formatDate("2026-09-26"), "26 Sep 2026");

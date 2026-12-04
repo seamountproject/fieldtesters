@@ -34,11 +34,21 @@ test("loads published expeditions newest first, with years and latest", () => {
   });
   const result = loadExpeditions(dir);
   assert.deepEqual(result.published.map((e) => e.slug), ["b-2026-10", "a-2026-09", "c-2025-06"]);
-  assert.deepEqual(result.years, [
-    { year: 2026, anchor: "b-2026-10" },
-    { year: 2025, anchor: "c-2025-06" },
+  assert.deepEqual(result.years.map(({ year, anchor, expeditions }) => ({ year, anchor, slugs: expeditions.map((e) => e.slug) })), [
+    { year: 2026, anchor: "year-2026", slugs: ["b-2026-10", "a-2026-09"] },
+    { year: 2025, anchor: "year-2025", slugs: ["c-2025-06"] },
   ]);
   assert.equal(result.latest.slug, "b-2026-10");
+});
+
+test("record numbers count up from the earliest published expedition", () => {
+  const dir = dirWith({
+    "a.json": expedition("a", { start_date: "2026-09-26" }),
+    "b.json": expedition("b", { start_date: "2026-10-04" }),
+    "c.json": expedition("c", { start_date: "2025-06-01" }),
+    "d.json": expedition("d", { start_date: "2024-01-01", published: false }),
+  });
+  assert.deepEqual(loadExpeditions(dir).published.map((e) => [e.slug, e.number]), [["b", 3], ["a", 2], ["c", 1]]);
 });
 
 test("same start date sorts by title", () => {
@@ -118,7 +128,30 @@ test("validates drafts too, so a broken draft can't hide", () => {
   assert.throws(() => loadExpeditions(dir), /x\.json/);
 });
 
-import { firstImage } from "../lib/expeditions.js";
+import { firstImage, photos, coverPhoto } from "../lib/expeditions.js";
+
+const trip = {
+  title: "Ridge",
+  blocks: [
+    { type: "text", title: "Intro" },
+    { type: "full", image: "/a.jpg", alt: "A" },
+    { type: "pair", images: [{ image: "/b.jpg", alt: "B" }, { image: "/c.jpg", alt: "C" }] },
+  ],
+};
+
+test("photos lists every photo in page order with its alt text", () => {
+  assert.deepEqual(photos(trip), [{ image: "/a.jpg", alt: "A" }, { image: "/b.jpg", alt: "B" }, { image: "/c.jpg", alt: "C" }]);
+});
+
+test("coverPhoto is the CMS cover with the alt text of the block that shows it", () => {
+  assert.deepEqual(coverPhoto({ ...trip, cover: "/c.jpg" }), { image: "/c.jpg", alt: "C" });
+});
+
+test("coverPhoto falls back to the first photo, and describes a cover used nowhere else", () => {
+  assert.deepEqual(coverPhoto(trip), { image: "/a.jpg", alt: "A" });
+  assert.deepEqual(coverPhoto({ ...trip, cover: "/z.jpg" }), { image: "/z.jpg", alt: "A view from Ridge" });
+  assert.equal(coverPhoto({ title: "Words", blocks: [{ type: "text", title: "Only words" }] }), null);
+});
 
 test("firstImage finds the first photo on the page, skipping text blocks", () => {
   const list = [

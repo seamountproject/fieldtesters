@@ -23,7 +23,7 @@ The left sidebar shows **Expeditions**, **What's new (landing page)**,
 2. Fill in the top fields:
    - **Title**: shown as the heading, e.g. *Vallandry, French Alps*.
    - **Slug**: lowercase, numbers and hyphens, e.g. `chamonix-2026-11`. It
-     becomes the link to this expedition (`…/expeditions/#chamonix-2026-11`)
+     becomes the link to this expedition's page (`…/expeditions/chamonix-2026-11/`)
      and the file name. **Don't change it later.** The build checks that the
      slug and the file name match, and a mismatch stops the update.
    - **Location**, **Start date** (required). **End date**: leave empty for a
@@ -31,21 +31,26 @@ The left sidebar shows **Expeditions**, **What's new (landing page)**,
    - **Latitude / Longitude / Elevation**: optional. Shown as
      `45.5°N · 6.7°E · 1800m`. South and west are negative numbers.
    - **Intro**: an optional short paragraph under the heading.
+   - **Cover image**: the photo behind the expedition's window on the
+     Expeditions page and across the top of its own page. Leave it empty to
+     use the first photo. If it's also used in a block, that block shows its
+     text only, so the photo isn't shown twice.
    - **Published**: leave **off** while you work. Drafts never appear on the site.
 3. Add **Blocks**, in the order they should appear. Drag to reorder. 📷
 
 | Block | What it shows |
 | --- | --- |
-| Full-width photo | One wide photo, text underneath |
+| Full-width photo | One photo on the left, slightly larger, text on the right |
 | Photo left, text right | Photo on the left, text on the right |
 | Text left, photo right | Text on the left, photo on the right |
 | Two photos side by side | Exactly two photos, text underneath |
 | Text only | A title and/or a paragraph, no photo |
 
-Each block can have **Place**, **Date**, **Title**, **Caption** and a
-**Coordinates line** (free text, e.g. `45.51°N · 6.68°E · 1930m`). **Height**
-sets how tall the photo frame is: *full* 560 px, *tall* 520 px, *mid* 380 px,
-*short* 280 px. Phones get shorter frames automatically.
+Every photo on an expedition's page is shown square, cropped from the centre,
+so keep the subject near the middle. Each block can have **Place**, **Date**,
+**Title**, **Caption** and a **Coordinates line** (free text, e.g.
+`45.51°N · 6.68°E · 1930m`). Blocks are numbered 01, 02… in order, with the
+date and place beside the number. **Height** is no longer used by the page.
 
 ## 3. Add photos
 

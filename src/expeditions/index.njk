@@ -9,12 +9,13 @@ footerLabel: Seamount Project · Field Archive
 stylesheets:
   - /assets/css/expeditions.css
 scripts:
-  - /assets/js/lightbox.js
+  - /assets/js/chambers.js
 ---
-{%- set eagerImage = expeditions.published | firstImage -%}
-<main>
-<!-- Page hero -->
-<div class="page-hero">
+{#- The index: one glass window per expedition, grouped by year. Each window
+    links to the expedition's own page; chambers.js zooms through the glass
+    on the way (Design System: "Chamber windows"). -#}
+<main class="chambers-page">
+<div class="page-hero" data-fade>
   <div>
     <p class="page-eyebrow">Seamount · Field Archive</p>
     <h1 class="page-title">Expeditions.</h1>
@@ -22,44 +23,35 @@ scripts:
   <p class="page-desc">Dispatches from the field. Places we've been, things we've observed, conditions we've run in.</p>
 </div>
 
-<div class="gallery">
-{%- for expedition in expeditions.published %}
-  <section class="expedition" id="{{ expedition.slug }}" aria-labelledby="{{ expedition.slug }}-title">
-    <div class="expedition-header">
-      <div class="entry-meta">
-        <span class="entry-location">{{ expedition.location }}</span>
-        <span class="entry-date">{{ expedition.start_date | formatDateRange(expedition.end_date) }}</span>
-      </div>
-      <h2 class="expedition-title" id="{{ expedition.slug }}-title">{{ expedition.title }}</h2>
-      {%- set coords = expedition.lat | formatCoords(expedition.lon, expedition.elevation_m) %}
-      {%- if coords %}
-      <div class="entry-coord">{{ coords }}</div>
-      {%- endif %}
-      {%- if expedition.intro %}
-      <p class="entry-caption expedition-intro">{{ expedition.intro }}</p>
-      {%- endif %}
-    </div>
-    {%- for block in expedition.blocks %}
-    {% include "expedition-block.njk" %}
-    {%- endfor %}
-  </section>
+<div class="chambers-body">
+{%- for group in expeditions.years %}
+  <h2 class="year" id="{{ group.anchor }}" data-fade><span>{{ group.year }}</span></h2>
+  <div class="chambers">
+  {%- for expedition in group.expeditions %}
+    {%- set cover = expedition | coverPhoto %}
+    {%- set count = (expedition | photos).length %}
+    <a class="win" href="/expeditions/{{ expedition.slug }}/" id="{{ expedition.slug }}" data-slug="{{ expedition.slug }}">
+      <span class="pane">
+        <img src="{{ cover.image }}" alt="" role="presentation" sizes="(max-width: 520px) 100vw, (max-width: 1020px) 50vw, 25vw"{% if expedition == expeditions.latest %} loading="eager" fetchpriority="high"{% endif %}>
+        <span class="dim"></span>
+        <span class="glass"></span>
+      </span>
+      <span class="win-label">
+        <span class="note"><span class="no">No. {{ expedition.number | pad(3) }}</span> · {{ expedition.start_date | formatDateRange(expedition.end_date) }}</span>
+        <span class="win-title">{{ expedition.title }}</span>
+        <span class="win-meta">{% if expedition.region %}{{ expedition.region }} <span class="count">· {{ count | spell }} photos</span>{% else %}<span class="count">{{ count | spell | capitalize }} photos</span>{% endif %}</span>
+      </span>
+    </a>
+  {%- endfor %}
+  </div>
 {%- endfor %}
-</div>
 
-<div class="load-more-wrap">
+  <p class="chambers-foot" data-fade>
   {%- if expeditions.latest %}
-  <p class="load-more-note">{{ expeditions.latest.location }} · {{ expeditions.latest.start_date | formatMonthYear }} — more expeditions coming.</p>
+    {{ expeditions.latest.location }} · {{ expeditions.latest.start_date | formatMonthYear }} — more expeditions coming.
   {%- else %}
-  <p class="load-more-note">First dispatches coming soon.</p>
+    First dispatches coming soon.
   {%- endif %}
+  </p>
 </div>
-
-<dialog id="lightbox" class="lightbox" aria-label="Photo viewer">
-  <figure class="lb-figure">
-    <figcaption class="lb-caption"><span class="lb-text"></span><span class="lb-count"></span></figcaption>
-  </figure>
-  <button type="button" class="lb-btn lb-prev" data-lb-prev aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button type="button" class="lb-btn lb-next" data-lb-next aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button type="button" class="lb-close" data-lb-close aria-label="Close photo viewer">&times;</button>
-</dialog>
 </main>
