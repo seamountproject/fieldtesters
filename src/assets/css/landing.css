@@ -216,12 +216,34 @@
 .invite-copied { display: none; margin-top: 10px; font-size: 13px; font-style: italic; color: var(--ink); text-align: right; }
 
 /* ── What's new ── */
+/* A full-width window: the real photo, graded into the palette, dissolves into the
+   page (a mask, so the ambient light shows through) on the side where the text sits.
+   The photo is landscape; nothing crops it to a portrait card. */
 .section-new {
-  padding: clamp(80px, 10vw, 140px) 40px;
-  display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 400px);
-  justify-content: center; align-items: center;
-  gap: clamp(28px, 5vw, 72px);
+  position: relative;
+  margin: clamp(48px, 7vw, 100px) 0;
+  height: min(78vh, 720px); min-height: 520px;
 }
+.new-photo { position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(270deg, transparent 18%, rgba(0,0,0,.12) 36%, #000 70%), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(270deg, transparent 18%, rgba(0,0,0,.12) 36%, #000 70%), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.text-left .new-photo {
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, rgba(0,0,0,.12) 36%, #000 70%), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent 18%, rgba(0,0,0,.12) 36%, #000 70%), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+.new-photo picture { display: block; height: 100%; }
+/* Grade: a little less saturation and brightness, and the top darkened so a flat sky doesn't glare. */
+.new-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.86) contrast(1.06) brightness(.94); }
+.new-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(var(--paper-rgb), .38), rgba(var(--paper-rgb), 0) 42%), linear-gradient(100deg, rgba(var(--lichen-rgb), .10), rgba(var(--ember-rgb), .12)); }
+.section-new .wall-label {
+  position: absolute; z-index: 1; top: 50%; transform: translateY(-50%);
+  right: max(40px, calc((100% - 1200px) / 2 + 40px)); width: min(420px, 34%);
+}
+.text-left .wall-label { right: auto; left: max(40px, calc((100% - 1200px) / 2 + 40px)); }
 
 /* ── Contact ── */
 .section-contact {
@@ -249,8 +271,12 @@
   .room .wall-label p:not(.note) { font-size: 15px; }
   .invite-band { margin: 56px 16px 0; grid-template-columns: 1fr; }
   .invite-copied { text-align: left; }
-  .section-new { padding: 72px 20px; grid-template-columns: minmax(0, 340px); }
-  .section-new .photo { width: min(80vw, 340px); }
+  /* Phones: the photo on top (4:3), fading into the page below it, then the text. */
+  .section-new { height: auto; min-height: 0; margin: 56px 0; }
+  .new-photo, .text-left .new-photo { position: relative; aspect-ratio: 4 / 3;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 15%, #000 60%, transparent);
+    mask-image: linear-gradient(180deg, transparent, #000 15%, #000 60%, transparent); }
+  .section-new .wall-label, .text-left .wall-label { position: relative; top: auto; right: auto; left: auto; width: auto; transform: none; margin: -12px 20px 0; }
   .section-contact { margin: 0 20px 64px; }
 }
 @supports (animation-timeline: view()) {

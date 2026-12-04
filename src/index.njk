@@ -82,9 +82,10 @@ scripts:
 </section>
 
 <!-- What's new -->
-<section class="section-new" id="new" aria-labelledby="new-title">
-  <div class="photo reveal"><img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="(max-width: 720px) 80vw, 440px"></div>
-  <div class="wall-label reveal">
+{#- A full-width window: the photo dissolves into the page on the side where the text sits (text_side in whatsnew.json). -#}
+<section class="section-new{% if whatsnew.text_side == 'left' %} text-left{% endif %}" id="new" aria-labelledby="new-title">
+  <div class="new-photo"><img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="100vw" eleventy:widths="800,1600,2400"></div>
+  <div class="wall-label">
     <p class="note">What's new · {{ whatsnew.label }}</p>
     <h2 id="new-title">{{ whatsnew.name }}</h2>
     <p>{{ whatsnew.description }}</p>

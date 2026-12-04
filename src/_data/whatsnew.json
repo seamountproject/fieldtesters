@@ -4,6 +4,7 @@
   "description": "Our first technical base layer, inspired by mountain goats that use thermal regulation strategies to survive at altitude. Built for the conditions where most gear gives up.",
   "image": "/assets/img/oreamnos.jpg",
   "image_alt": "Oreamnos Base Layer",
+  "text_side": "right",
   "link_url": "https://seamountlab.com/products/oreamnos-base-layer",
   "link_label": "View product"
 }
