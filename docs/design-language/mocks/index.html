@@ -642,6 +642,11 @@ img { display:block; max-width:100%; }
 .v7 .win:hover .glass::before { transform:translateX(18%); }
 .v7 .win-title { font:400 22px/1.15 var(--type-override, var(--f-funnel)); letter-spacing:-.015em; margin:2px 0 0; }
 .v7 .win-meta { margin:0; color:var(--dim); font-size:14px; }
+/* through the window: the full-screen photo layer, only ever shown smaller than itself */
+.v7-through { position:fixed; inset:0; z-index:80; pointer-events:none; overflow:hidden; background:#121210; contain:strict; will-change:clip-path, opacity; }
+.v7-through.under { z-index:auto; }
+.v7-through-pic { position:absolute; transform-origin:50% 50%; will-change:transform; }
+.v7-through-pic img { position:absolute; inset:0; width:100%; height:100%; display:block; filter:saturate(.88); }
 /* the chamber: one expedition, as field notes */
 .v7-chamber { display:none; position:relative; }
 .v7-chamber.on { display:block; }
@@ -1087,47 +1092,93 @@ img { display:block; max-width:100%; }
   }
   addEventListener('hashchange', route); route();
 
-  // ── 7 · chamber windows: zoom through the clicked pane, open the field notes, and back.
+  // ── 7 · chamber windows: open the clicked window into the field notes, and back.
+  // The photo travels on a full-screen layer that is only ever shown smaller than
+  // itself (clip-path to the window's shape, scale below 1), so it stays sharp;
+  // the room behind falls away. Same technique as the site's through.js.
   (() => {
     const view = document.getElementById('v-chambers'); if (!view) return;
     const index = document.getElementById('v7-index'), chamber = document.getElementById('v7-chamber');
     const hero = document.getElementById('v7-hero'), title = document.getElementById('v7-title');
+    const heroBox = hero.parentElement, veil = heroBox.querySelector('.ch-veil');
     const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const EASE = 'cubic-bezier(.66,0,.2,1)';
-    let last = null;
-    const zoom = pane => {
-      const r = pane.getBoundingClientRect(), s = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.06;
-      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      // index uses transform-origin 0 0 relative to its own box
-      const box = index.getBoundingClientRect();
-      const ox = cx - box.left, oy = cy - box.top;
-      return `translate(${innerWidth / 2 - ox * s - box.left}px, ${innerHeight / 2 - oy * s - box.top}px) scale(${s})`;
+    const EASE = 'cubic-bezier(.7,0,.16,1)', SETTLE = 'cubic-bezier(.22,.7,.12,1)', D = 1050;
+    const FULL = 'inset(0px 0px 0px 0px round 0px)';
+    const vp = () => ({ width: document.documentElement.clientWidth, height: innerHeight });
+    const cov = (w, h, p) => Math.max(w / p.width, h / p.height);
+    const crop = (b, v, p) => `translate(${b.left + b.width / 2 - v.width / 2}px, ${b.top + b.height / 2 - v.height / 2}px) scale(${cov(b.width, b.height, p) / cov(v.width, v.height, p)})`;
+    const clip = (b, v, r = 0) => `inset(${Math.max(0, b.top)}px ${Math.max(0, v.width - b.right)}px ${Math.max(0, v.height - b.bottom)}px ${Math.max(0, b.left)}px round ${r}px)`;
+    const layer = (img, v, into) => {
+      const p = { width: img.naturalWidth || 4, height: img.naturalHeight || 3 }, s = cov(v.width, v.height, p), w = p.width * s, h = p.height * s;
+      const el = document.createElement('div'); el.className = 'v7-through' + (into ? ' under' : '');
+      el.innerHTML = `<div class="v7-through-pic" style="width:${w}px;height:${h}px;left:${(v.width - w) / 2}px;top:${(v.height - h) / 2}px"><img src="${img.src}" alt=""></div>`;
+      (into || document.body)[into ? 'prepend' : 'append'](el);
+      return { el, pic: el.firstChild, p };
     };
-    const open = win => {
+    const rise = [veil, ...chamber.querySelectorAll('[data-in], .ch-back, .sheet')];
+    let last = null, busy = false;
+
+    // The room around a window: closer and gone, or back again.
+    const room = (win, dir) => {
+      const r = win.querySelector('.pane').getBoundingClientRect(), b = index.getBoundingClientRect();
+      index.style.transformOrigin = `${r.left + r.width / 2 - b.left}px ${r.top + r.height / 2 - b.top}px`;
+      const k = [{ transform: 'none', opacity: 1 }, { transform: 'scale(1.12)', opacity: 0 }];
+      return index.animate(dir < 0 ? k.reverse() : k, { duration: D * 0.8, easing: dir < 0 ? 'cubic-bezier(.25,1,.5,1)' : 'cubic-bezier(.5,0,.75,0)', delay: dir < 0 ? D * 0.2 : 0, fill: 'both' });
+    };
+
+    const show = win => {
       hero.src = win.querySelector('img').src; title.textContent = win.querySelector('.win-title').textContent;
       index.style.display = 'none'; chamber.classList.add('on'); scrollTo(0, 0);
-      if (still()) return;
-      hero.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)' });
-      chamber.querySelectorAll('.ch-veil, [data-in], .ch-back').forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1100, delay: 450, easing: 'ease-out', fill: 'backwards' }));
     };
+
     view.querySelectorAll('[data-win]').forEach(win => win.addEventListener('click', e => {
-      e.preventDefault(); last = win;
-      if (still()) return open(win);
-      const pane = win.querySelector('.pane');
-      const others = [...view.querySelectorAll('[data-fade], .win')].filter(el => el !== win);
-      others.concat([win.querySelector('.win-label'), pane.querySelector('.dim'), pane.querySelector('.glass')]).forEach(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out', fill: 'forwards' }));
-      index.animate([{ transform: 'none' }, { transform: zoom(pane) }], { duration: 1100, easing: EASE, fill: 'forwards' })
-        .finished.then(() => { open(win); index.getAnimations({ subtree: true }).forEach(a => a.cancel()); });
+      e.preventDefault(); if (busy) return; last = win;
+      if (still()) return show(win);
+      busy = true;
+      const v = vp(), pane = win.querySelector('.pane'), thumb = pane.querySelector('img');
+      const L = layer(thumb, v), t = { duration: D, easing: EASE, fill: 'both' };
+      L.el.animate([{ clipPath: clip(pane.getBoundingClientRect(), v, 18) }, { clipPath: FULL }], t);
+      L.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, fill: 'both' });
+      const room$ = room(win, 1);
+      L.pic.animate([{ transform: crop(thumb.getBoundingClientRect(), v, L.p) }, { transform: 'none' }], t).finished.then(() => {
+        show(win); room$.cancel(); index.style.transformOrigin = '';
+        // Settle into the hero: the layer moves under the notes and shrinks to the hero's box.
+        const H = layer(hero, v, heroBox); L.el.remove(); hero.style.visibility = 'hidden';
+        const box = heroBox.getBoundingClientRect(), s = { duration: 1300, easing: SETTLE, fill: 'both' };
+        H.el.animate([{ clipPath: FULL }, { clipPath: clip(box, v) }], s);
+        rise.forEach(el => el.animate([{ opacity: 0, transform: el === veil ? 'none' : 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: el === veil ? 150 : 420, easing: SETTLE, fill: 'both' }));
+        H.pic.animate([{ transform: 'none' }, { transform: crop(box, v, H.p) }], s).finished.then(() => {
+          hero.style.visibility = ''; H.el.remove(); busy = false;
+          chamber.getAnimations({ subtree: true }).forEach(a => a.cancel());
+        });
+      });
     }));
+
     const back = e => {
-      e.preventDefault();
+      e.preventDefault(); if (busy) return;
       const done = () => { chamber.classList.remove('on'); index.style.display = ''; if (last) last.scrollIntoView({ block: 'center' }); };
-      if (still()) return done();
-      chamber.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: 'ease-in' }).finished.then(() => {
-        done(); if (!last) return;
-        const pane = last.querySelector('.pane'), z = zoom(pane);
-        index.animate([{ transform: z }, { transform: 'none' }], { duration: 1100, easing: EASE });
-        [...view.querySelectorAll('[data-fade], .win')].filter(el => el !== last).concat([last.querySelector('.win-label')]).forEach(el => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 400, easing: 'ease-out', fill: 'backwards' }));
+      if (still() || !last) return done();
+      busy = true;
+      const v = vp(), box = heroBox.getBoundingClientRect(), L = layer(hero, v);
+      const fades = rest => rest.map(el => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-in', fill: 'forwards' }).finished);
+      const g = { duration: 800, easing: EASE, fill: 'both' };
+      const steps = fades(rise);
+      if (box.bottom > 80) {
+        steps.push(L.el.animate([{ clipPath: clip(box, v) }, { clipPath: FULL }], g).finished);
+        steps.push(L.pic.animate([{ transform: crop(box, v, L.p) }, { transform: 'none' }], g).finished);
+      } else steps.push(L.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 520, fill: 'both' }).finished);
+      Promise.all(steps).then(() => {
+        chamber.getAnimations({ subtree: true }).forEach(a => a.cancel());
+        done();
+        // Shrink the photo back into its window while the room returns.
+        const pane = last.querySelector('.pane'), thumb = pane.querySelector('img'), t = { duration: D, easing: EASE, fill: 'both' };
+        L.el.getAnimations().forEach(a => a.cancel()); L.pic.getAnimations().forEach(a => a.cancel());
+        L.el.animate([{ clipPath: FULL }, { clipPath: clip(pane.getBoundingClientRect(), v, 18) }], t);
+        L.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, delay: D - 160, fill: 'both' });
+        const room$ = room(last, -1);
+        L.pic.animate([{ transform: 'none' }, { transform: crop(thumb.getBoundingClientRect(), v, L.p) }], t).finished.then(() => {
+          L.el.remove(); room$.cancel(); index.style.transformOrigin = ''; busy = false;
+        });
       });
     };
     view.querySelectorAll('#v7-back, [data-back]').forEach(a => a.addEventListener('click', back));

@@ -412,6 +412,8 @@ function assert(condition, message) { if (!condition) throw new Error(message); 
     await page.waitForTimeout(1600);
     const state = await page.$eval(".chambers-page", (m) => getComputedStyle(m).transform);
     assert(state === "none", `index still zoomed: ${state}`);
+    assert(await page.$(".through") === null, "photo layer left on the index");
+    assert(!(await page.$eval("html", (h) => h.classList.contains("through-in"))), "cover left on");
     assert(page.errors.length === 0, page.errors.join());
   });
 

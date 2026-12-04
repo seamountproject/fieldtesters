@@ -1,30 +1,34 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { zoomInto } from "../src/assets/js/chambers.js";
-import { startFrom } from "../src/assets/js/chamber.js";
+import { crop, clip, FULL } from "../src/assets/js/through.js";
 
 const view = { width: 1440, height: 900 };
+const photo = { width: 2400, height: 1350 };
+const parse = (t) => /translate\((.+)px, (.+)px\) scale\((.+)\)/.exec(t).slice(1).map(Number);
 
-test("zoomInto centres the window and scales it past the edges of the view", () => {
+test("crop shows the full-screen photo as a small window would, scaled down, never up", () => {
   const pane = { left: 100, top: 300, width: 280, height: 350 };
-  const z = zoomInto(pane, view);
-  assert.equal(z.cx, 240);
-  assert.equal(z.cy, 475);
-  assert.equal(z.x, 720 - 240);
-  assert.equal(z.y, 450 - 475);
-  // Width is the tighter side: 1440 / 280, plus the margin.
-  assert.ok(Math.abs(z.scale - (1440 / 280) * 1.06) < 1e-9);
-  assert.ok(pane.width * z.scale > view.width && pane.height * z.scale > view.height);
+  const [x, y, s] = parse(crop(pane, view, photo));
+  assert.equal(x, 240 - 720);
+  assert.equal(y, 475 - 450);
+  // The 4:5 pane covers the photo at 350/1350; the screen at 900/1350.
+  assert.ok(Math.abs(s - 350 / 900) < 1e-4);
+  assert.ok(s < 1);
 });
 
-test("startFrom makes the hero photo match the zoomed window, then 'none' is its resting place", () => {
-  const photo = { width: 4000, height: 3000 };
-  const hero = { left: 0, top: 52, width: 1440, height: 738 };
-  // A 4:5 window zoomed to 1526 × 1908 shows the photo at 1908 / 3000 of its size.
-  const t = startFrom({ w: 1526.4, h: 1908 }, hero, photo, view);
-  const [, x, y, s] = /translate\((.+)px, (.+)px\) scale\((.+)\)/.exec(t).map(Number);
+test("crop of the whole screen is no change at all", () => {
+  assert.deepEqual(parse(crop({ left: 0, top: 0, ...view }, view, photo)), [0, 0, 1]);
+});
+
+test("crop of a full-width hero scales down a little and moves up", () => {
+  const [x, y, s] = parse(crop({ left: 0, top: 0, width: 1440, height: 738 }, view, photo));
   assert.equal(x, 0);
-  assert.equal(y, 450 - (52 + 369));
-  // The hero box covers the photo at max(1440/4000, 738/3000) = 0.36.
-  assert.ok(Math.abs(s - (1908 / 3000) / 0.36) < 1e-9);
+  assert.equal(y, 369 - 450);
+  assert.ok(s <= 1);
+});
+
+test("clip cuts the layer to the box with rounded corners, clamped to the screen", () => {
+  assert.equal(clip({ left: 100, top: 300, width: 280, height: 350 }, view, 18), "inset(300px 1060px 250px 100px round 18px)");
+  assert.equal(clip({ left: 0, top: -200, width: 1440, height: 738 }, view), "inset(0px 0px 362px 0px round 0px)");
+  assert.equal(FULL, "inset(0px 0px 0px 0px round 0px)");
 });
