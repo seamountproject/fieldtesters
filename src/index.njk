@@ -30,14 +30,8 @@ scripts:
 <!-- What you get: the rotunda. You stand in the middle of the lab and the program
      is in a ring around you; scrolling turns you from one room to the next (CSS only).
      Without scroll-driven animations or with reduced motion it is a list. -->
-{%- set rooms = [
-  { img: "/assets/img/signup.jpg", alt: "Jagged rock spires in front of a snow-capped mountain",
-    title: "Early access to new products", text: "Hear about upcoming pieces before public release. Pre-purchase before they go live." },
-  { img: "/media/expeditions/dji_20260926172556_0094_d.jpg", alt: "Larch trees on a steep slope below a mountain range",
-    title: "Behind the scenes", text: "Materials we're testing, organisms we're studying, things that haven't worked yet. The process, not just the output." },
-  { img: "/media/expeditions/dji_20260926172630_0099_d.jpg", alt: "A group on a mountain viewpoint, one person pointing across the valley",
-    title: "Prototype testing", text: "When we have unfinished gear that needs real conditions, field testers are the first people we ask. Honest feedback, including the parts that don't work." }
-] %}
+{#- The three rooms come from src/_data/rotunda.json (editable in Pages CMS: "What you get (rotunda)"). -#}
+{%- set rooms = rotunda.rooms %}
 {#- Latitude rings of the wireframe sphere, every 15°: [-sin, cos] of the elevation. -#}
 {%- set rings = [[".8660",".5000"],[".7071",".7071"],[".5000",".8660"],[".2588",".9659"],["-.2588",".9659"],["-.5000",".8660"],["-.7071",".7071"],["-.8660",".5000"]] %}
 {%- set roomSizes = "(max-width: 720px) 86vw, 560px" %}
@@ -88,9 +82,10 @@ scripts:
 </section>
 
 <!-- What's new -->
-<section class="section-new" id="new" aria-labelledby="new-title">
-  <div class="photo reveal"><img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="(max-width: 720px) 80vw, 440px"></div>
-  <div class="wall-label reveal">
+{#- A full-width window: the photo dissolves into the page on the side where the text sits (text_side in whatsnew.json). -#}
+<section class="section-new{% if whatsnew.text_side == 'left' %} text-left{% endif %}" id="new" aria-labelledby="new-title">
+  <div class="new-photo"><img class="product-img" src="{{ whatsnew.image }}" alt="{{ whatsnew.image_alt }}" sizes="100vw" eleventy:widths="800,1600,2400"></div>
+  <div class="wall-label">
     <p class="note">What's new · {{ whatsnew.label }}</p>
     <h2 id="new-title">{{ whatsnew.name }}</h2>
     <p>{{ whatsnew.description }}</p>

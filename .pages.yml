@@ -169,5 +169,22 @@ content:
       - { name: description, label: Description, type: text, required: true }
       - { name: image, label: Product photo, type: image, required: true, options: { media: site } }
       - { name: image_alt, label: Photo alt text, type: string, required: true }
+      - { name: text_side, label: Text side, type: select, required: true, default: right, description: "The photo fills the width and fades into the page on this side, under the text. Pick the side where the photo has sky or empty ground, not the subject.", options: { values: [right, left] } }
       - { name: link_url, label: Product link, type: string, required: true }
       - { name: link_label, label: Link text, type: string, required: true, default: View product }
+
+  - name: rotunda
+    label: What you get (rotunda)
+    type: file
+    path: src/_data/rotunda.json
+    fields:
+      - name: rooms
+        label: Rooms
+        type: object
+        description: Exactly three rooms, in the order they turn past. Each photo is shown upright at 4:5, so pick one that still works cropped to a portrait frame.
+        list: { min: 3, max: 3 }
+        fields:
+          - { name: img, label: Photo, type: image, required: true, options: { media: expeditions } }
+          - { name: alt, label: Alt text, type: string, required: true, description: "Describe the photo for people who can't see it." }
+          - { name: title, label: Title, type: string, required: true }
+          - { name: text, label: Text, type: text, required: true }

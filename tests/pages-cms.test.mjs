@@ -113,3 +113,22 @@ test("What's new file entry edits every key of whatsnew.json", () => {
   const library = config.media.find((m) => m.name === image.options.media);
   assert.ok(data.image.startsWith(`${library.output}/`), "product image not in its media library");
 });
+
+test("Rotunda file entry edits exactly three rooms, every key, photos from a media library", () => {
+  const file = config.content.find((item) => item.name === "rotunda");
+  assert.equal(file.type, "file");
+  assert.equal(file.path, "src/_data/rotunda.json");
+  const data = JSON.parse(readFileSync(new URL("../src/_data/rotunda.json", import.meta.url), "utf8"));
+  assert.deepEqual(Object.keys(data), ["rooms"]);
+  const rooms = file.fields.find((f) => f.name === "rooms");
+  // The ring is built for three rooms (72° apart, a 144° turn).
+  assert.deepEqual(rooms.list, { min: 3, max: 3 });
+  assert.equal(data.rooms.length, 3);
+  const outputs = config.media.map((m) => `${m.output}/`);
+  for (const room of data.rooms) {
+    assert.deepEqual(Object.keys(room).sort(), names(rooms.fields));
+    assert.ok(outputs.some((o) => room.img.startsWith(o)), `${room.img} is not in a media library`);
+  }
+  const img = rooms.fields.find((f) => f.name === "img");
+  assert.ok(config.media.some((m) => m.name === img.options.media), "photo field points at an unknown library");
+});
