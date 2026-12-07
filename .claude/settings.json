@@ -1,0 +1,18 @@
+{
+  "extraKnownMarketplaces": {
+    "heydamir": {
+      "source": { "source": "github", "repo": "heydamir/unslop" }
+    },
+    "ponytail": {
+      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+    },
+    "claude-plugins-official": {
+      "source": { "source": "github", "repo": "anthropics/claude-plugins-official" }
+    }
+  },
+  "enabledPlugins": {
+    "unslop@heydamir": true,
+    "ponytail@ponytail": true,
+    "claude-code-setup@claude-plugins-official": true
+  }
+}
