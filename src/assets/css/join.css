@@ -211,7 +211,7 @@ html.join-open { overflow: hidden; }
 .form-submit {
   display: block;
   width: 100%;
-  background: var(--grad);
+  background: var(--lichen);
   border: none;
   color: var(--moss-0);
   font-family: 'Funnel Sans', sans-serif;
@@ -222,7 +222,7 @@ html.join-open { overflow: hidden; }
   transition: background 0.2s;
   margin-bottom: 16px;
 }
-.form-submit:hover { filter: brightness(1.08); }
+.form-submit:hover { background: var(--ink); }
 .form-submit:disabled { background: var(--dim); cursor: wait; }
 
 .form-error {

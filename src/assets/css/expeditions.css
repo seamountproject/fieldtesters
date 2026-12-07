@@ -323,6 +323,3 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .lb-next { right: 0; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ambient i { animation: none; }
-}
