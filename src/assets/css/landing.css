@@ -35,7 +35,7 @@
   color: var(--ink);
   margin-bottom: 28px;
 }
-.hero-title em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-title em { font-style: normal; color: var(--lichen); }
 
 .hero-row {
   display: flex; flex-wrap: wrap; gap: 20px 40px;
@@ -46,10 +46,7 @@
 .hero-cue span {
   width: 1px; height: 46px;
   background: linear-gradient(var(--ink), transparent);
-  transform-origin: top;
-  animation: cue 3s var(--ease-organic) infinite;
 }
-@keyframes cue { 0%, 100% { transform: scaleY(1); opacity: 1; } 50% { transform: scaleY(.6); opacity: .5; } }
 
 /* ── Rotunda (#what) ── */
 /* Default: a calm list of rooms. */
@@ -188,23 +185,11 @@
   margin: clamp(72px, 10vw, 140px) 40px 0;
   padding: clamp(32px, 5vw, 64px);
   border-radius: clamp(28px, 4vw, 56px);
-  background: radial-gradient(120% 120% at 85% 0%, #2a2817, #12110c 60%);
+  background: var(--moss-2);
   box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .08);
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: 28px; align-items: end;
 }
-.invite-glow {
-  position: absolute; width: min(480px, 70vw); aspect-ratio: 1;
-  right: -120px; top: -200px; pointer-events: none;
-  background: radial-gradient(circle at 40% 40%, rgba(var(--ember-rgb), .22), rgba(var(--lichen-rgb), .03) 65%);
-  border-radius: 58% 42% 46% 54% / 52% 60% 40% 48%;
-  animation: morph 24s var(--ease-organic) infinite;
-}
-@keyframes morph {
-  0%, 100% { border-radius: 58% 42% 46% 54% / 52% 60% 40% 48%; transform: rotate(0deg); }
-  50% { border-radius: 44% 56% 60% 40% / 46% 42% 58% 54%; transform: rotate(20deg); }
-}
-.invite-copy, .invite-action { position: relative; }
 .invite-text {
   font-family: 'Funnel Display', sans-serif;
   font-weight: 300; font-size: clamp(30px, 4vw, 52px);
@@ -293,6 +278,3 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-cue span, .invite-glow { animation: none; }
-}
