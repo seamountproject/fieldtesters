@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" color="#14150c"><defs><mask id="vm1"><rect width="100" height="100" fill="#fff"/><ellipse cx="50" cy="66" rx="17" ry="11" fill="#000"/><ellipse cx="50" cy="66" rx="10" ry="4.5" fill="#fff"/></mask></defs>
+<path d="M6,86C26,81 34,57 39,25Q50,31 61,25C66,57 74,81 94,86Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round" mask="url(#vm1)"/></svg>
