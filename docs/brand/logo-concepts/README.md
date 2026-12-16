@@ -16,3 +16,7 @@ Today's logo is a volcano whose central circle and gap are the lava chamber. The
 | 5 Seamount | Summit above the sea line, chamber below. |
 
 Each has a `-mark.svg` (100 × 100 viewBox, drawn in `currentColor`) and a `-lockup.svg` with SEAMOUNT outlined from Funnel Display (SIL Open Font License). Drafts only: a heavier cut for 16 px and knitting is still to draw.
+
+## S3 with a lean at the summit
+
+`s3-rim-soft-*` (S3.1 soft lean), `s3-rim-*` (S3.2 lean) and `s3-rim-shoulder-*` (S3.3 lean and shoulder): S3 Dikes with a lighter version of today's asymmetry at the summit.
