@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" color="#14150c"><defs><clipPath id="vc5"><rect width="100" height="40"/></clipPath></defs>
-<path d="M6,86C26,81 34,57 39,25Q50,31 61,25C66,57 74,81 94,86Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round" clip-path="url(#vc5)"/>
-<path d="M6,86C26,81 34,57 39,25Q50,31 61,25C66,57 74,81 94,86Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-<path d="M4,40H96" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-<ellipse cx="50" cy="68" rx="11" ry="5.5" fill="currentColor"/></svg>

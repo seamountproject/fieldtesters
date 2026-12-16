@@ -1,25 +1,18 @@
-# Seamount logo concepts (December 2026)
+# Seamount logo sketches: volcano with its lava chamber
 
-Five draft directions to replace the current mark. Review board: https://claude.ai/artifact/VqcFqHrnX5VAFcgRasipPW (private to the owner).
+Review board: https://claude.ai/artifact/VqcFqHrnX5VAFcgRasipPW (private to the owner).
 
-| Concept | Idea |
+Today's logo is a volcano whose central circle and gap are the lava chamber. These sketches keep that meaning in two families:
+
+- `a-*`: the original silhouette (peak left of centre, a step in the left slope).
+- `s-*`: straight slopes, corrected (one soft crater dip, chamber lower and wider).
+
+| Sketch | Idea |
 | --- | --- |
-| 01 Waterline (recommended) | Only the tip of the mountain breaks the sea surface; the rest is hidden below. |
-| 02 Arch | Today's mountain and arch, without the summit bump, struts or squared wordmark. |
-| 03 Line | One stroke: swell, summit, swell. |
-| 04 Contour | The seamount from above, as depth lines on a bathymetric chart. |
-| 05 Seal | Summit on the waterline inside a circle, for labels and patches. |
+| 1 Chamber | A ring of lava around a cooler core. |
+| 2 Conduit (recommended, on the original silhouette) | The chamber and one vent rising to the summit. |
+| 3 Dikes | Closest to today: the chamber and two struts. |
+| 4 Outline | Volcano, vent and chamber in one line weight. |
+| 5 Seamount | Summit above the sea line, chamber below. |
 
-Each concept has a `-mark.svg` (100 × 100 viewBox, drawn in `currentColor`) and a `-lockup.svg` with the name outlined from Funnel Display (SIL Open Font License). Drafts only: stroke weights still need a heavier small-size cut before production or knitting.
-
-## Volcano directions (lava chamber kept)
-
-Today's logo is a volcano whose central circle and gap are the lava chamber. These five keep that meaning (`volcano-*-mark.svg`, `volcano-*-lockup.svg`):
-
-| Concept | Idea |
-| --- | --- |
-| V1 Conduit (recommended) | Chamber plus the one vent that rises to the crater. |
-| V2 Dikes | Closest to today: chamber plus two dikes; summit bump and middle strut removed. |
-| V3 Chamber | Solid volcano with the chamber as a ring around a core. |
-| V4 Outline | Volcano, vent and chamber in one line; also reads as a lab flask. |
-| V5 Seamount | Undersea volcano: summit above the waterline, chamber below. |
+Each has a `-mark.svg` (100 × 100 viewBox, drawn in `currentColor`) and a `-lockup.svg` with SEAMOUNT outlined from Funnel Display (SIL Open Font License). Drafts only: a heavier cut for 16 px and knitting is still to draw.
