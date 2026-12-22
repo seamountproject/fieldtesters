@@ -1,0 +1,2 @@
+{#- Brand colours as CSS custom properties, from docs/brand/palette.json. -#}
+<style>:root{ {%- for c in brand.all %}--brand-{{ c.id }}:{{ c.hex }};--brand-{{ c.id }}-rgb:{{ c.rgb }};{% endfor -%} }</style>

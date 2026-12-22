@@ -12,7 +12,7 @@
 
 .page-eyebrow {
   font-size: 16px; font-style: italic;
-  color: var(--lichen); margin-bottom: 14px;
+  color: var(--note); margin-bottom: 14px;
 }
 
 .privacy-title {
@@ -46,7 +46,7 @@
   color: var(--mid);
 }
 
-.privacy-body a { color: var(--lichen); }
+.privacy-body a { color: var(--note); }
 .privacy-body code { font-size: 13px; color: var(--ink); }
 
 @media (max-width: 720px) {

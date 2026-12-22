@@ -20,6 +20,8 @@ export default function (eleventyConfig) {
 
   // Expedition files live outside src/ (Pages CMS edits content/); rebuild on change.
   eleventyConfig.addWatchTarget("content/");
+  // Brand colours live in docs/brand/palette.json (src/_data/brand.js reads it).
+  eleventyConfig.addWatchTarget("docs/brand/");
 
   // Social preview image: 1200 × 630 crop of the hero, metadata stripped.
   eleventyConfig.on("eleventy.before", async ({ directories }) => {

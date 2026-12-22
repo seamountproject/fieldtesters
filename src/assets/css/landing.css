@@ -35,7 +35,7 @@
   color: var(--ink);
   margin-bottom: 28px;
 }
-.hero-title em { font-style: normal; color: var(--lichen); }
+.hero-title em { font-style: normal; color: var(--note); }
 
 .hero-row {
   display: flex; flex-wrap: wrap; gap: 20px 40px;
@@ -121,7 +121,7 @@
       position: absolute; width: var(--w); aspect-ratio: 4 / 5;
       left: calc(var(--w) / -2); top: calc(var(--R) * var(--lift));
       overflow: hidden; border-radius: calc(var(--w) * .035);
-      background: var(--moss-2);
+      background: var(--raised);
       box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .18), 0 calc(var(--w) * .1) calc(var(--w) * .2) calc(var(--w) * -.08) var(--glow);
       backface-visibility: hidden;
       transform: rotateY(calc(var(--a) * 1deg)) translateZ(calc(var(--R) * -.8));
@@ -185,7 +185,7 @@
   margin: clamp(72px, 10vw, 140px) 40px 0;
   padding: clamp(32px, 5vw, 64px);
   border-radius: clamp(28px, 4vw, 56px);
-  background: var(--moss-2);
+  background: var(--raised);
   box-shadow: 0 0 0 1px rgba(var(--ink-rgb), .08);
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: 28px; align-items: end;
@@ -196,8 +196,8 @@
   line-height: 1.04; letter-spacing: -0.02em;
   color: var(--ink); margin: 10px 0 14px;
 }
-.invite-text strong { font-weight: 400; color: var(--lichen); }
-.invite-body { max-width: 46ch; font-size: 15.5px; line-height: 1.6; color: #c9c7bb; }
+.invite-text strong { font-weight: 400; color: var(--note); }
+.invite-body { max-width: 46ch; font-size: 15.5px; line-height: 1.6; color: var(--soft); }
 .invite-copied { display: none; margin-top: 10px; font-size: 13px; font-style: italic; color: var(--ink); text-align: right; }
 
 /* ── What's new ── */
@@ -223,7 +223,7 @@
 /* Grade: a little less saturation and brightness, and the top darkened so a flat sky doesn't glare. */
 .new-photo img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.86) contrast(1.06) brightness(.94); }
 .new-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(var(--paper-rgb), .38), rgba(var(--paper-rgb), 0) 42%), linear-gradient(100deg, rgba(var(--lichen-rgb), .10), rgba(var(--ember-rgb), .12)); }
+  background: linear-gradient(180deg, rgba(var(--paper-rgb), .38), rgba(var(--paper-rgb), 0) 42%), linear-gradient(100deg, rgba(var(--note-rgb), .10), rgba(var(--heat-rgb), .12)); }
 .section-new .wall-label {
   position: absolute; z-index: 1; top: 50%; transform: translateY(-50%);
   right: max(40px, calc((100% - 1200px) / 2 + 40px)); width: min(420px, 34%);

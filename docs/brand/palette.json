@@ -1,0 +1,25 @@
+{
+  "name": "Basalt",
+  "status": "Fixed",
+  "decided": "2026-12-22",
+  "about": "The only place Seamount colour values are written. Everything else (site CSS, moodboard skill, Notion, the brief, the moodboard canvas) uses these names and reads or links this file. Change a colour here and nowhere else.",
+  "colours": [
+    { "id": "basalt", "name": "Basalt", "hex": "#15171A", "harsh": { "share": 50, "job": "Ground" }, "calm": { "share": 10, "job": "Type" } },
+    { "id": "night", "name": "Night", "hex": "#172131", "harsh": { "share": 16, "job": "Shadows, night" }, "calm": { "share": 4, "job": "Deep shadow, one band" } },
+    { "id": "lava", "name": "Lava", "hex": "#E0583F", "harsh": { "share": 14, "job": "Accent: heat, light, action" }, "calm": { "share": 3, "job": "The sun dot: one per view" } },
+    { "id": "ash", "name": "Ash", "hex": "#DDE3DA", "harsh": { "share": 11, "job": "Type" }, "calm": { "share": 38, "job": "Ground, paper" } },
+    { "id": "pumice", "name": "Pumice", "hex": "#8F968A", "harsh": { "share": 6, "job": "Secondary type" }, "calm": { "share": 3, "job": "Hairlines, never text" } },
+    { "id": "moss", "name": "Moss", "hex": "#9DB8B4", "harsh": { "share": 2, "job": "Seed: one cool trace" }, "calm": { "share": 20, "job": "Colour fields, tags, photo tone" } },
+    { "id": "vent", "name": "Vent", "hex": "#1D6467", "harsh": { "share": 1, "job": "Rare, fills only" }, "calm": { "share": 22, "job": "Colour fields, buttons, headlines" } }
+  ],
+  "tints": [
+    { "id": "paper",       "name": "Paper",       "hex": "#EEF1EA", "job": "light ground for print and the calm side, when Ash is too grey" },
+    { "id": "ember",       "name": "Ember",       "hex": "#8E2F22", "job": "deep Lava: Lava-family text on light grounds (Lava itself is too light there)" },
+    { "id": "pumice-dark", "name": "Pumice dark", "hex": "#5A6157", "job": "small grey text on light grounds" }
+  ],
+  "rules": [
+    "Seven colours. Tints are derived for legibility only, never used as brand colours.",
+    "Harsh leads events, calm leads products. Same colours, different shares and jobs.",
+    "Text reaches WCAG 4.5:1. Lava and Vent text on the wrong ground fails: check it (the site test tests/brand.test.mjs does this for the site)."
+  ]
+}

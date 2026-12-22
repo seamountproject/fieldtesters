@@ -15,7 +15,7 @@ Today's logo is a volcano whose central circle and gap are the lava chamber. The
 | 4 Outline | Volcano, vent and chamber in one line weight. |
 | 5 Seamount | Summit above the sea line, chamber below. |
 
-Each has a `-mark.svg` (100 × 100 viewBox, drawn in `currentColor`) and a `-lockup.svg` with SEAMOUNT outlined from Funnel Display (SIL Open Font License). Drafts only: a heavier cut for 16 px and knitting is still to draw.
+Each has a `-mark.svg` (100 × 100 viewBox, drawn in `currentColor`, so it takes whatever brand colour it sits in: pick one from `docs/brand/palette.json`) and a `-lockup.svg` with SEAMOUNT outlined from Funnel Display (SIL Open Font License). Drafts only: a heavier cut for 16 px and knitting is still to draw.
 
 ## S3 with a lean at the summit
 

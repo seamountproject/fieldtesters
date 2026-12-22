@@ -44,7 +44,7 @@ html.join-open { overflow: hidden; }
   flex-direction: column;
   justify-content: space-between;
   border-right: 1px solid var(--border);
-  background: var(--moss-0);
+  background: var(--on-note);
 }
 
 .jd-left picture,
@@ -75,7 +75,7 @@ html.join-open { overflow: hidden; }
 
 .big-label {
   font-size: 16px; font-style: italic;
-  color: var(--lichen);
+  color: var(--note);
   margin-bottom: 20px;
 }
 
@@ -98,7 +98,7 @@ html.join-open { overflow: hidden; }
 
 .body-text {
   font-size: 14px; line-height: 1.74;
-  color: #c9c7bb;
+  color: var(--soft);
   max-width: 340px; font-weight: 300;
 }
 
@@ -111,7 +111,7 @@ html.join-open { overflow: hidden; }
 
 .coord-line {
   font-size: 13px; font-style: italic;
-  color: #c9c7bb;
+  color: var(--soft);
 }
 
 /* ── Right: form ── */
@@ -154,7 +154,7 @@ html.join-open { overflow: hidden; }
 .form-field label {
   display: block;
   font-size: 13px; font-style: italic;
-  color: var(--lichen);
+  color: var(--note);
   padding: 16px 0 0;
 }
 
@@ -191,7 +191,7 @@ html.join-open { overflow: hidden; }
 .form-consent input {
   width: 16px; height: 16px;
   margin-top: 2px;
-  accent-color: var(--lichen);
+  accent-color: var(--note);
 }
 .form-consent label {
   font-size: 12px; line-height: 1.6;
@@ -211,9 +211,9 @@ html.join-open { overflow: hidden; }
 .form-submit {
   display: block;
   width: 100%;
-  background: var(--lichen);
+  background: var(--note);
   border: none;
-  color: var(--moss-0);
+  color: var(--on-note);
   font-family: 'Funnel Sans', sans-serif;
   font-size: 15px; font-weight: 400;
   padding: 17px 24px;
@@ -249,7 +249,7 @@ html.join-open { overflow: hidden; }
   align-items: baseline; gap: 16px;
 }
 .meta-key { font-size: 11px; color: var(--mid); font-weight: 300; }
-.meta-val { font-size: 12px; font-weight: 500; color: var(--lichen); text-align: right; }
+.meta-val { font-size: 12px; font-weight: 500; color: var(--note); text-align: right; }
 
 /* ── Success state ── */
 .jd-success-title {
@@ -260,7 +260,7 @@ html.join-open { overflow: hidden; }
   margin-bottom: 20px;
 }
 .jd-success-title:focus { outline: none; }
-.jd-success-title em { font-style: normal; color: var(--lichen); }
+.jd-success-title em { font-style: normal; color: var(--note); }
 
 .jd-success-body {
   font-size: 14px; line-height: 1.74;

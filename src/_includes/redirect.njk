@@ -15,8 +15,8 @@
 <meta http-equiv="refresh" content="0; url={{ redirectTo }}">
 <script type="module" src="/assets/js/redirect.js?v={{ build.version }}"></script>
 <style>
-  body { font-family: system-ui, sans-serif; background: #f0ede6; color: #181816; padding: 40px 20px; }
-  a { color: #181816; }
+  body { font-family: system-ui, sans-serif; background: {{ brand.byId.paper.hex }}; color: {{ brand.byId.basalt.hex }}; padding: 40px 20px; }
+  a { color: {{ brand.byId.basalt.hex }}; }
 </style>
 </head>
 <body data-redirect-to="{{ redirectTo | url }}" data-merge-query="{{ 'true' if mergeQuery else 'false' }}">
