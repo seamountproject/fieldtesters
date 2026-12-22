@@ -36,8 +36,12 @@ Each section below says what it must contain and what "done" looks like.
   anything with AI tells (plastic skin, impossible light, melted detail).
 - Use our own photos first (for example `src/assets/img/oreamnos.jpg`), then
   references.
-- Grade every image to its side with `scripts/grade.py`. An ungraded image
-  fights the palette, and the grade is how the brand shows.
+- **Harsh images are made:** grade them with `scripts/grade.py harsh`.
+- **Calm images are found:** never grade or tint them. Pick photos whose own
+  colours already sit in the palette and check each one with
+  `scripts/palette_fit.py` (thresholds in `references/brand.md`). A tinted calm
+  photo looks dull; the user rejected that. Show a few kept and rejected
+  candidates with their colour bars so the rule stays visible.
 - Label each image with a code (H1, C1, S1…) and keep an image list on the
   board: subject, source, "maker unknown, reference only" for anything that
   isn't ours.
@@ -96,4 +100,8 @@ Each section below says what it must contain and what "done" looks like.
 
 - `references/brand.md`: the current brand decisions (palette shares, fonts,
   grades, spacing, roles). Update it when the user confirms a new decision.
-- `scripts/grade.py`: `python3 grade.py calm|harsh <src> <dst>`.
+- `scripts/grade.py`: `python3 grade.py harsh <src> <dst>` (the calm mode is
+  kept only to show the rejected round-2 look).
+- `scripts/palette_fit.py`: `python3 palette_fit.py <img>...` prints fit, off,
+  pop (colourfulness) and contrast; `chips(path)` gives the five main colours and their
+  nearest palette names.

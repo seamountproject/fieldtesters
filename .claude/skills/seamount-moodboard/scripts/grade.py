@@ -2,7 +2,8 @@
 
 Usage: python3 grade.py calm|harsh <src> <dst>
 
-calm  : light tone. Saturation ~38%, a gradient map toward Moss (#9DB8B4),
+calm  : REJECTED in round 3 (calm photos are now chosen, not graded; see
+        palette_fit.py). Kept to show the old look. Light tone. Saturation ~38%, a gradient map toward Moss (#9DB8B4),
         lifted blacks, whites capped near Ash. No grain. For product-led work.
 harsh : a feeling, not a subject. Warm hues kept and nudged toward Lava,
         everything else desaturated, S-curve, crushed blacks with Night
