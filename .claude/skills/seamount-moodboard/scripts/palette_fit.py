@@ -10,8 +10,12 @@ import sys
 import numpy as np
 from PIL import Image
 
-PAL = {"Basalt": "#15171A", "Night": "#172131", "Ash": "#DDE3DA", "Pumice": "#8F968A",
-       "Vent": "#1D6467", "Moss": "#9DB8B4", "Lava": "#E0583F"}
+# Round 4 palette (proposed): eight colours, green-led.
+PAL = {"Basalt": "#15171A", "Spruce": "#2A2F1C", "Moss": "#56622A", "Fern": "#A4B23F",
+       "Pumice": "#8F968A", "Ash": "#DDE3DA", "Vent": "#1D6467", "Lava": "#E0583F"}
+# Round 3 palette, kept so a photo can be compared old vs new: palette_fit.py --old <img>
+PAL_R3 = {"Basalt": "#15171A", "Night": "#172131", "Ash": "#DDE3DA", "Pumice": "#8F968A",
+          "Vent": "#1D6467", "Moss": "#9DB8B4", "Lava": "#E0583F"}
 
 
 def lab(rgb):
@@ -45,7 +49,12 @@ def score(path):
 
 
 if __name__ == "__main__":
-    for p in sys.argv[1:]:
+    args = sys.argv[1:]
+    if args and args[0] == "--old":
+        PAL = PAL_R3
+        P = lab(np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in PAL.values()], float))
+        args = args[1:]
+    for p in args:
         f, o, pp, c = score(p)
         print(f"{p}\tfit {f:.2f}\toff {o:.2f}\tpop {pp:.0f}\tcon {c:.2f}")
 

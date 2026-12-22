@@ -54,7 +54,7 @@ Each section below says what it must contain and what "done" looks like.
   test results: use [PLACEHOLDERS].
 
 ### 3. Colour palette
-- The seven Basalt colours with hex, the share of each per side, and the job
+- The palette colours (eight since round 4, see `references/brand.md`) with hex, the share of each per side, and the job
   of each colour on each side. Show the shares as a bar, not just numbers.
 - A contrast check (WCAG 4.5:1 for text) for every text/ground pair you use.
 
