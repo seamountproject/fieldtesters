@@ -10,9 +10,12 @@ import sys
 import numpy as np
 from PIL import Image
 
-# Round 4 palette (proposed): eight colours, green-led.
-PAL = {"Basalt": "#15171A", "Spruce": "#2A2F1C", "Moss": "#56622A", "Fern": "#A4B23F",
-       "Pumice": "#8F968A", "Ash": "#DDE3DA", "Vent": "#1D6467", "Lava": "#E0583F"}
+# Round 5 palette (proposed): the life of a seamount, measured from photos of each stage.
+PAL = {"Lava": "#E4531D", "Basalt": "#15171A", "Lichen": "#DCE0DB", "Fern": "#98A832", "Moss": "#56622A",
+       "Canopy": "#2C3A2A", "Oxide": "#9A4731", "Deep": "#165A66", "Pumice": "#888B86"}
+# Round 4 palette, kept for comparison: palette_fit.py --r4 <img>
+PAL_R4 = {"Basalt": "#15171A", "Spruce": "#2A2F1C", "Moss": "#56622A", "Fern": "#A4B23F",
+          "Pumice": "#8F968A", "Ash": "#DDE3DA", "Vent": "#1D6467", "Lava": "#E0583F"}
 # Round 3 palette, kept so a photo can be compared old vs new: palette_fit.py --old <img>
 PAL_R3 = {"Basalt": "#15171A", "Night": "#172131", "Ash": "#DDE3DA", "Pumice": "#8F968A",
           "Vent": "#1D6467", "Moss": "#9DB8B4", "Lava": "#E0583F"}
@@ -50,8 +53,8 @@ def score(path):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args and args[0] == "--old":
-        PAL = PAL_R3
+    if args and args[0] in ("--old", "--r4"):
+        PAL = PAL_R3 if args[0] == "--old" else PAL_R4
         P = lab(np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in PAL.values()], float))
         args = args[1:]
     for p in args:
